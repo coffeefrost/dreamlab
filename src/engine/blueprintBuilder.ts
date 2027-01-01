@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type { BlueprintMaterialDef, BlueprintPart, EntityBlueprint, WorldEntityInstance } from '../shared/types';
-import { getContactShadowTexture, getGlowHaloTexture, getProceduralTextures } from './proceduralTextures';
+import { rescueStencil, getContactShadowTexture, getGlowHaloTexture, getProceduralTextures } from './proceduralTextures';
 
 export interface BuiltEntityRig {
   root: THREE.Group;
@@ -688,9 +688,10 @@ function buildSpokeWheelGroup(
 function buildMaterial(
   def: BlueprintMaterialDef,
   anisotropy: number,
-  isSoftwareGl: boolean
+  isSoftwareGl: boolean,
+  weathered: boolean
 ): THREE.MeshPhysicalMaterial | THREE.MeshStandardMaterial {
-  const texSet = getProceduralTextures(def.textureType, anisotropy);
+  const texSet = getProceduralTextures(def.textureType, anisotropy, weathered);
   const useClearcoat = !isSoftwareGl && (def.clearcoat ?? 0) > 0;
   const transparent = (def.opacity ?? 1) < 0.99;
 
@@ -787,8 +788,12 @@ export function buildEntityRig(
   root.add(content);
 
   const disposables: Array<{ dispose: () => void }> = [];
+  const geometryCache = new Map<string, THREE.BufferGeometry>();
+  const doubleSided = new Map<THREE.Material, THREE.Material>();
+  const weathered = /weathered|worn|industrial/i.test(bp.prompt);
+  let stencil: THREE.MeshStandardMaterial | undefined;
   const materials = bp.materialPalette.map((def) => {
-    const m = buildMaterial(def, anisotropy, isSoftwareGl);
+    const m = buildMaterial(def, anisotropy, isSoftwareGl, weathered);
     disposables.push(m);
     return m;
   });
@@ -813,6 +818,7 @@ export function buildEntityRig(
         if (child instanceof THREE.Mesh) {
           child.castShadow = !isSoftwareGl && (p.castShadow ?? true);
           child.receiveShadow = !isSoftwareGl;
+          child.userData.partId = p.id;
           child.userData.instanceId = instance.instanceId;
           child.userData.role = p.role ?? 'static';
         }
@@ -824,28 +830,42 @@ export function buildEntityRig(
         if (child instanceof THREE.Mesh) {
           child.castShadow = false;
           child.receiveShadow = !isSoftwareGl;
+          child.userData.partId = p.id;
           child.userData.instanceId = instance.instanceId;
           child.userData.role = p.role ?? 'static';
         }
       });
       obj = tankGroup;
     } else {
-      const geo = buildGeometry(p);
-      if (p.mirrorX) {
-        flipGeometryX(geo);
+      const decal = p.shape === 'box' && /^stencil_07(?:_|$)/.test(p.id);
+      const key = JSON.stringify([p.shape,p.dims,p.bevel,p.pts,p.mirrorX,Math.abs(p.rotation[0])>1,decal]);
+      let geo = geometryCache.get(key);
+      if (!geo) {
+        geo = decal ? new THREE.PlaneGeometry(p.dims[0], p.dims[1]) : buildGeometry(p);
+        if (p.mirrorX && !decal) flipGeometryX(geo);
+        geometryCache.set(key,geo);
+        disposables.push(geo);
       }
-      disposables.push(geo);
-      // Ensure custom sculpted hulls/silhouettes never disappear from winding edge cases
-      const useMat =
-        (p.shape === 'loft' || p.shape === 'poly_extrude' || p.shape === 'lathe_custom' || p.shape === 'lathe_dome' || p.shape === 'wing_swept') &&
-        mat.side !== THREE.DoubleSide
-          ? (() => {
-              const cloned = mat.clone();
-              cloned.side = THREE.DoubleSide;
-              disposables.push(cloned);
-              return cloned;
-            })()
-          : mat;
+      let useMat: THREE.Material = mat;
+      if (decal) {
+        if (!stencil) {
+          stencil = new THREE.MeshStandardMaterial({
+            map: rescueStencil(anisotropy), alphaTest: .44, roughness: .72,
+            polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+          });
+          disposables.push(stencil);
+        }
+        useMat = stencil;
+      } else if (['loft','poly_extrude','lathe_custom','lathe_dome','wing_swept'].includes(p.shape)
+        && mat.side !== THREE.DoubleSide) {
+        if (!doubleSided.has(mat)) {
+          const clone = mat.clone();
+          clone.side = THREE.DoubleSide;
+          doubleSided.set(mat,clone);
+          disposables.push(clone);
+        }
+        useMat = doubleSided.get(mat)!;
+      }
       const mesh = new THREE.Mesh(geo, useMat);
       mesh.castShadow = !isSoftwareGl && (p.castShadow ?? true) && !((matDef?.opacity ?? 1) < 0.7);
       mesh.receiveShadow = !isSoftwareGl;
@@ -853,6 +873,7 @@ export function buildEntityRig(
     }
 
     obj.name = p.name;
+    obj.userData.partId = p.id;
     obj.position.set(p.position[0], p.position[1], p.position[2]);
     obj.rotation.set(p.rotation[0], p.rotation[1], p.rotation[2]);
     obj.userData.instanceId = instance.instanceId;

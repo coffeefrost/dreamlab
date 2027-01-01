@@ -303,14 +303,16 @@ export function getArenaGroundTextures(anisotropy: number): ProceduralTextureSet
 
 export function getProceduralTextures(
   type: MaterialTextureType | undefined,
-  anisotropy: number
+  anisotropy: number,
+  weathered = false
 ): ProceduralTextureSet | null {
   if (!type) return null;
-  const key = `mat_v2_${type}`;
+  const enamel = weathered && type === 'painted';
+  const key = enamel ? 'enamel' : `mat_v2_${type}`;
   const cached = cache.get(key);
   if (cached) return cached;
 
-  const size = 256;
+  const size = enamel ? 512 : 256;
   const [c, ctx] = makeCanvas(size, size);
   const [b, bctx] = makeCanvas(size, size);
   const [r, rctx] = makeCanvas(size, size);
@@ -319,7 +321,49 @@ export function getProceduralTextures(
   rctx.fillStyle = '#8A8A8A';
   rctx.fillRect(0, 0, size, size);
 
-  switch (type) {
+  if (enamel) {
+    // Use one deterministic pattern in all three channels, so a scratch
+    // catches light exactly where pigment has worn off.
+    const layers = [ctx, bctx, rctx];
+    layers.forEach((layer, channel) => {
+      layer.fillStyle = ['#fafaf8', '#808080', '#c5c5c5'][channel];
+      layer.fillRect(0,0,size,size);
+      let seed = 1;
+      const rand = () => hash(seed++);
+      for (let i=0; i<2700; ++i) {
+        const x = rand()*size, y = rand()*size;
+        const width = rand();
+        layer.globalAlpha = i<240 ? .028 : .19 + .4*rand();
+        layer.fillStyle = ['#635345','#505050','#ffffff'][channel];
+        if (i<240) {
+          layer.beginPath();
+          layer.arc(x,y,4+width*32,0,Math.PI*2);
+          layer.fill();
+        } else {
+          layer.save();
+          layer.translate(x,y);
+          layer.rotate(rand()-.5);
+          layer.fillRect(0,0,1+width**10*22,.4+rand());
+          layer.restore();
+        }
+      }
+      layer.globalAlpha = .8;
+      layer.fillStyle = ['#655e55','#282828','#ffffff'][channel];
+      for (const y of [18,494]) {
+        layer.fillRect(0,y,size,1.6);
+        for (let x=24;x<size;x+=58) {
+          const cy = y<256 ? y+10 : y-10;
+          layer.beginPath();
+          layer.arc(x,cy,3.2,0,2*Math.PI);
+          layer.fill();
+          layer.save();
+          layer.fillStyle = ['#c6bfb5','#dedede','#909090'][channel];
+          layer.fillRect(x-1.6,cy-1.6,3.2,3.2);
+          layer.restore();
+        }
+      }
+    });
+  } else switch (type) {
     case 'brushed_metal': {
       ctx.fillStyle = '#E4E9F0';
       ctx.fillRect(0, 0, size, size);
@@ -684,4 +728,20 @@ export function getProceduralTextures(
   };
   cache.set(key, set);
   return set;
+}
+
+export function rescueStencil(anisotropy: number) {
+  const old = cache.get('stencil07');
+  if (old) return old.map;
+  const [canvas, ctx] = makeCanvas(384,256);
+  ctx.font = '900 300px Arial, sans-serif';
+  ctx.fillStyle = '#fff3d9';
+  ctx.textAlign = 'center';
+  ctx.fillText('07',192,236,368);
+  ctx.clearRect(96,0,9,256);
+  ctx.clearRect(258,0,8,91);
+  for (let i=0;i<1500;i++) ctx.clearRect(hash(3*i)*384,hash(3*i+1)*256,1+hash(3*i+2)**6*9,1.8);
+  const map = finalizeTexture(canvas, anisotropy, true);
+  cache.set('stencil07', { map });
+  return map;
 }
