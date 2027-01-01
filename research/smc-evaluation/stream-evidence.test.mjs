@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {summarize} from './stream-evidence.mjs';
+const b=(seq,ms,rev=1)=>({seq,ms,rev,type:"begin"}),m=(seq,ms,stage,triangles,rev=1)=>({seq,ms,rev,type:"mesh",stage,triangles}),f=(seq,ms,stage,triangles,visiblePixels,rev=1)=>({seq,ms,rev,type:"frame",stage,triangles,visiblePixels}),c=(seq,ms,stage,triangles,rev=1)=>({seq,ms,rev,type:"complete",stage,triangles}),x=(seq,ms,rev=1)=>({seq,ms,rev,type:"cancel"}),d=(seq,ms,rev=1)=>({seq,ms,rev,type:"discard"});
+const s=events=>summarize({schema:1,evidence:"synthetic",events}).revisions;
+test("empty frame then refine",()=>{let [r]=s([b(0,100),m(1,110,0,0),f(2,115,0,0,0),m(3,120,1,12),f(4,125,1,12,0),f(5,130,1,12,8),m(6,150,2,48),f(7,160,2,48,30),c(8,170,2,48)]);assert.deepEqual([r.firstMeshMs,r.firstVisibleMs,r.completionMs,r.finalTriangles],[20,30,70,48])});
+test("cancel",()=>{let [r]=s([b(0,0),m(1,2,0,1),f(2,3,0,1,1),x(3,4)]);assert.deepEqual([r.status,r.completionMs,r.firstVisibleMs],["cancelled",null,3])});
+test("discard stale",()=>{let [,r]=s([b(0,0),x(1,2),b(2,3,2),d(3,4),m(4,5,0,1,2),c(5,6,0,1,2)]);assert.deepEqual([r.discarded,r.firstVisibleMs,r.completionMs],[1,null,3])});
+test("late applied stage",()=>assert.throws(()=>s([b(0,0),x(1,2),b(2,3,2),m(3,4,0,1)]),/stale/));
+test("time reversal",()=>assert.throws(()=>s([b(0,10),m(1,9,0,1)]),/order/));
+test("old frame after new mesh",()=>assert.throws(()=>s([b(0,0),m(1,1,0,1),m(2,2,1,2),f(3,3,0,1,1)]),/frame/));
+test("empty geometry cannot be visible",()=>assert.throws(()=>s([b(0,0),m(1,1,0,0),f(2,2,0,0,1)]),/frame/));
+test("completed before visible",()=>{let [r]=s([b(0,0),m(1,1,0,1),c(2,2,0,1)]);assert.deepEqual([r.firstVisibleMs,r.completionMs],[null,2])});
+test("post-cancel completion",()=>assert.throws(()=>s([b(0,0),m(1,1,0,1),x(2,2),c(3,3,0,1)]),/stale/));
+test("unknown discarded revision",()=>assert.throws(()=>s([b(0,0),x(1,2),b(2,3,3),d(3,4,2)]),/not known stale/));
+test("empty completion",()=>assert.throws(()=>s([b(0,0),m(1,1,0,0),c(2,2,0,0)]),/completion mismatch/));
+test("discard previously completed revision",()=>{let [,r]=s([b(0,0),m(1,1,0,1),c(2,2,0,1),b(3,3,3),d(4,4,1)]);assert.equal(r.discarded,1)});
