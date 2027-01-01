@@ -1,0 +1,1742 @@
+{
+  "field-mesh-sparse-bore-16-receipt.json": {
+    "sha256": "3d6514e902595f2640d940bb7e3090ea24de1c9121ee8d79b7f1e20470de42c3",
+    "bytes": 2553,
+    "receipt": {
+      "classification": "empirical graph-restricted sparse-brick diagnostic; numeric margin heuristic; no arbitrary callback, certification or renderer claims",
+      "id": "bore",
+      "n": 16,
+      "bounds": {
+        "min": [
+          -1.91,
+          -1.83,
+          -1.77
+        ],
+        "max": [
+          1.86,
+          1.92,
+          1.97
+        ],
+        "n": 16
+      },
+      "sources": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "input": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "order": "baseline-first",
+      "rssBefore": 39395328,
+      "baseline": {
+        "extractMs": 32.896282,
+        "meshBytes": 87480,
+        "gridPoints": 4913,
+        "evaluations": 4913,
+        "activeCells": 4096,
+        "prunedCells": 0,
+        "prunedBricks": 0,
+        "positionsSha256": "0624d8015079ac48e60401ec0d0939f5f675cef2c3e6936c3d7ec0163119ea8e",
+        "indicesSha256": "035b67ad0fe81b86d6424cd10bd1098cae28f20bd78255f65990132336401013",
+        "stats": {
+          "vertices": 2430,
+          "faces": 4860,
+          "edges": 7290,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 9.183995785010142,
+          "connected": [
+            {
+              "v": 2430,
+              "e": 7290,
+              "f": 4860,
+              "volume": 9.183995785010142,
+              "euler": 0
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "extractMs": 29.989835,
+        "meshBytes": 87480,
+        "gridPoints": 4913,
+        "evaluations": 4705,
+        "activeCells": 3584,
+        "prunedCells": 512,
+        "prunedBricks": 8,
+        "positionsSha256": "0624d8015079ac48e60401ec0d0939f5f675cef2c3e6936c3d7ec0163119ea8e",
+        "indicesSha256": "035b67ad0fe81b86d6424cd10bd1098cae28f20bd78255f65990132336401013",
+        "stats": {
+          "vertices": 2430,
+          "faces": 4860,
+          "edges": 7290,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 9.183995785010142,
+          "connected": [
+            {
+              "v": 2430,
+              "e": 7290,
+              "f": 4860,
+              "volume": 9.183995785010142,
+              "euler": 0
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "fieldEvalReductionPct": 4.2336657846529615,
+      "totalMs": 182.47493499999996,
+      "rssAfter": 90046464,
+      "peakRssKiB": 88064
+    }
+  },
+  "field-mesh-sparse-bore-32-receipt.json": {
+    "sha256": "dc2f389d5c9838ea03b7fe60386835590758db7928ae68a196c34f8bfa2f8005",
+    "bytes": 2576,
+    "receipt": {
+      "classification": "empirical graph-restricted sparse-brick diagnostic; numeric margin heuristic; no arbitrary callback, certification or renderer claims",
+      "id": "bore",
+      "n": 32,
+      "bounds": {
+        "min": [
+          -1.91,
+          -1.83,
+          -1.77
+        ],
+        "max": [
+          1.86,
+          1.92,
+          1.97
+        ],
+        "n": 32
+      },
+      "sources": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "input": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "order": "candidate-first",
+      "rssBefore": 39665664,
+      "candidate": {
+        "extractMs": 145.70376,
+        "meshBytes": 359136,
+        "gridPoints": 35937,
+        "evaluations": 23579,
+        "activeCells": 15616,
+        "prunedCells": 17152,
+        "prunedBricks": 268,
+        "positionsSha256": "02accca8a6a3788a47c97b70403fd64ad833ea85ec2b95d5b1e31eda31877c40",
+        "indicesSha256": "6f78a261d17ea2e2ec09d0700c7dcec2cf18f2015949efda889ffbe1f3f2e6dd",
+        "stats": {
+          "vertices": 9976,
+          "faces": 19952,
+          "edges": 29928,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 9.323389432793352,
+          "connected": [
+            {
+              "v": 9976,
+              "e": 29928,
+              "f": 19952,
+              "volume": 9.323389432793352,
+              "euler": 0
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "extractMs": 146.78689399999996,
+        "meshBytes": 359136,
+        "gridPoints": 35937,
+        "evaluations": 35937,
+        "activeCells": 32768,
+        "prunedCells": 0,
+        "prunedBricks": 0,
+        "positionsSha256": "02accca8a6a3788a47c97b70403fd64ad833ea85ec2b95d5b1e31eda31877c40",
+        "indicesSha256": "6f78a261d17ea2e2ec09d0700c7dcec2cf18f2015949efda889ffbe1f3f2e6dd",
+        "stats": {
+          "vertices": 9976,
+          "faces": 19952,
+          "edges": 29928,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 9.323389432793352,
+          "connected": [
+            {
+              "v": 9976,
+              "e": 29928,
+              "f": 19952,
+              "volume": 9.323389432793352,
+              "euler": 0
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "fieldEvalReductionPct": 34.38795670200629,
+      "totalMs": 610.931221,
+      "rssAfter": 161460224,
+      "peakRssKiB": 157676
+    }
+  },
+  "field-mesh-sparse-cactus-32-receipt.json": {
+    "sha256": "2130237d86a84175512794a816b94fe252f83adc4323d92d3bac2c33008bd7e3",
+    "bytes": 2663,
+    "receipt": {
+      "classification": "empirical graph-restricted sparse-brick diagnostic; numeric margin heuristic; no arbitrary callback, certification or renderer claims",
+      "id": "cactus",
+      "n": 32,
+      "bounds": {
+        "min": [
+          -1.122000000000027,
+          -0.1730000000000143,
+          -1.0910000000000142
+        ],
+        "max": [
+          1.134000000000032,
+          2.8110000000000372,
+          1.1110000000000142
+        ],
+        "n": 32
+      },
+      "sources": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "input": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "order": "baseline-first",
+      "rssBefore": 39657472,
+      "baseline": {
+        "extractMs": 328.328687,
+        "meshBytes": 408240,
+        "gridPoints": 35937,
+        "evaluations": 35937,
+        "activeCells": 32768,
+        "prunedCells": 0,
+        "prunedBricks": 0,
+        "positionsSha256": "a8f948ddeffb8c26a3f597e53befc6fd97ba296aa85870723f838ad724447325",
+        "indicesSha256": "e66404bddf9f469915789abdbb222667a0ca8c0cf581596f45fb6f058c04ef9d",
+        "stats": {
+          "vertices": 11340,
+          "faces": 22680,
+          "edges": 34020,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 2.910229600295316,
+          "connected": [
+            {
+              "v": 11340,
+              "e": 34020,
+              "f": 22680,
+              "volume": 2.910229600295316,
+              "euler": 0
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "extractMs": 444.5163460000001,
+        "meshBytes": 408240,
+        "gridPoints": 35937,
+        "evaluations": 23392,
+        "activeCells": 16256,
+        "prunedCells": 16512,
+        "prunedBricks": 258,
+        "positionsSha256": "a8f948ddeffb8c26a3f597e53befc6fd97ba296aa85870723f838ad724447325",
+        "indicesSha256": "e66404bddf9f469915789abdbb222667a0ca8c0cf581596f45fb6f058c04ef9d",
+        "stats": {
+          "vertices": 11340,
+          "faces": 22680,
+          "edges": 34020,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 2.910229600295316,
+          "connected": [
+            {
+              "v": 11340,
+              "e": 34020,
+              "f": 22680,
+              "volume": 2.910229600295316,
+              "euler": 0
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "fieldEvalReductionPct": 34.9083117678159,
+      "totalMs": 1290.175762,
+      "rssAfter": 166912000,
+      "peakRssKiB": 167452
+    }
+  },
+  "field-mesh-sparse-cactus-48-receipt.json": {
+    "sha256": "4fe90bd2fcc0aba4be924caa0e6b044cfa6cae4af096bd0bc51e19bef52de5a6",
+    "bytes": 2681,
+    "receipt": {
+      "classification": "empirical graph-restricted sparse-brick diagnostic; numeric margin heuristic; no arbitrary callback, certification or renderer claims",
+      "id": "cactus",
+      "n": 48,
+      "bounds": {
+        "min": [
+          -1.122000000000027,
+          -0.1730000000000143,
+          -1.0910000000000142
+        ],
+        "max": [
+          1.134000000000032,
+          2.8110000000000372,
+          1.1110000000000142
+        ],
+        "n": 48
+      },
+      "sources": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "input": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "order": "candidate-first",
+      "rssBefore": 39657472,
+      "candidate": {
+        "extractMs": 532.9101499999999,
+        "meshBytes": 923568,
+        "gridPoints": 117649,
+        "evaluations": 61461,
+        "activeCells": 42816,
+        "prunedCells": 67776,
+        "prunedBricks": 1059,
+        "positionsSha256": "f79bbb76b17f8d50b8144e94f4edc2ccfdbef6556d6edf7263af7468e27a4e78",
+        "indicesSha256": "d7274142ff5bbe6c38ae2f79c2eafc2ec1e2d6726e6d0457dcac8e89155203a2",
+        "stats": {
+          "vertices": 25656,
+          "faces": 51308,
+          "edges": 76962,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 2.9182737422923446,
+          "connected": [
+            {
+              "v": 25656,
+              "e": 76962,
+              "f": 51308,
+              "volume": 2.9182737422923446,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "extractMs": 813.9034880000002,
+        "meshBytes": 923568,
+        "gridPoints": 117649,
+        "evaluations": 117649,
+        "activeCells": 110592,
+        "prunedCells": 0,
+        "prunedBricks": 0,
+        "positionsSha256": "f79bbb76b17f8d50b8144e94f4edc2ccfdbef6556d6edf7263af7468e27a4e78",
+        "indicesSha256": "d7274142ff5bbe6c38ae2f79c2eafc2ec1e2d6726e6d0457dcac8e89155203a2",
+        "stats": {
+          "vertices": 25656,
+          "faces": 51308,
+          "edges": 76962,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 2.9182737422923446,
+          "connected": [
+            {
+              "v": 25656,
+              "e": 76962,
+              "f": 51308,
+              "volume": 2.9182737422923446,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "fieldEvalReductionPct": 47.75901197630239,
+      "totalMs": 2011.991547,
+      "rssAfter": 284889088,
+      "peakRssKiB": 278212
+    }
+  },
+  "field-mesh-sparse-ladder-32-receipt.json": {
+    "sha256": "58cf5f1ae05ed367cdaf4ef5d4fdbb304a0cfeb499cc13e87c00f0cc9a140a7b",
+    "bytes": 2633,
+    "receipt": {
+      "classification": "empirical graph-restricted sparse-brick diagnostic; numeric margin heuristic; no arbitrary callback, certification or renderer claims",
+      "id": "ladder",
+      "n": 32,
+      "bounds": {
+        "min": [
+          -1.137,
+          -0.1697605411900014,
+          -1.3002012300256183
+        ],
+        "max": [
+          1.149,
+          2.881,
+          1.3202012300256183
+        ],
+        "n": 32
+      },
+      "sources": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "input": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "order": "candidate-first",
+      "rssBefore": 39657472,
+      "candidate": {
+        "extractMs": 292.503597,
+        "meshBytes": 381696,
+        "gridPoints": 35937,
+        "evaluations": 23093,
+        "activeCells": 16256,
+        "prunedCells": 16512,
+        "prunedBricks": 258,
+        "positionsSha256": "848074dc53ed3c9d2ad49d9e6472dc0c93a3c7fd23e93c19e01513c5602abbe6",
+        "indicesSha256": "c60dcd578b5fc18252178755e80083bdd37cc4e160ef7ceb4ce1a538416170c3",
+        "stats": {
+          "vertices": 10600,
+          "faces": 21208,
+          "edges": 31812,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 1.3296700230691505,
+          "connected": [
+            {
+              "v": 10600,
+              "e": 31812,
+              "f": 21208,
+              "volume": 1.3296700230691505,
+              "euler": -4
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "extractMs": 258.1057569999999,
+        "meshBytes": 381696,
+        "gridPoints": 35937,
+        "evaluations": 35937,
+        "activeCells": 32768,
+        "prunedCells": 0,
+        "prunedBricks": 0,
+        "positionsSha256": "848074dc53ed3c9d2ad49d9e6472dc0c93a3c7fd23e93c19e01513c5602abbe6",
+        "indicesSha256": "c60dcd578b5fc18252178755e80083bdd37cc4e160ef7ceb4ce1a538416170c3",
+        "stats": {
+          "vertices": 10600,
+          "faces": 21208,
+          "edges": 31812,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 1.3296700230691505,
+          "connected": [
+            {
+              "v": 10600,
+              "e": 31812,
+              "f": 21208,
+              "volume": 1.3296700230691505,
+              "euler": -4
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "fieldEvalReductionPct": 35.74032334362913,
+      "totalMs": 919.684585,
+      "rssAfter": 165105664,
+      "peakRssKiB": 162596
+    }
+  },
+  "field-mesh-sparse-shell-16-receipt.json": {
+    "sha256": "3d9490670a34eaefe5718acd1cafc581e24d1b301b5c5e5b770e040d4d03617b",
+    "bytes": 2855,
+    "receipt": {
+      "classification": "empirical graph-restricted sparse-brick diagnostic; numeric margin heuristic; no arbitrary callback, certification or renderer claims",
+      "id": "shell",
+      "n": 16,
+      "bounds": {
+        "min": [
+          -1.91,
+          -1.83,
+          -1.77
+        ],
+        "max": [
+          1.86,
+          1.92,
+          1.97
+        ],
+        "n": 16
+      },
+      "sources": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "input": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "order": "baseline-first",
+      "rssBefore": 39522304,
+      "baseline": {
+        "extractMs": 34.73507400000001,
+        "meshBytes": 95160,
+        "gridPoints": 4913,
+        "evaluations": 4913,
+        "activeCells": 4096,
+        "prunedCells": 0,
+        "prunedBricks": 0,
+        "positionsSha256": "51f2d66d67fa7883f96c80e623bb45cf8dd36382279182218ee99bf834ebc84d",
+        "indicesSha256": "34af8c2594d5a259a6e7bfb8f0f42137c46ece61da39d51aabce720e6b98f393",
+        "stats": {
+          "vertices": 2646,
+          "faces": 5284,
+          "edges": 7926,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 9.280497329737896,
+          "connected": [
+            {
+              "v": 1996,
+              "e": 5982,
+              "f": 3988,
+              "volume": 11.332585258471932,
+              "euler": 2
+            },
+            {
+              "v": 650,
+              "e": 1944,
+              "f": 1296,
+              "volume": -2.0520879287340548,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "extractMs": 30.154018000000008,
+        "meshBytes": 95160,
+        "gridPoints": 4913,
+        "evaluations": 4705,
+        "activeCells": 3584,
+        "prunedCells": 512,
+        "prunedBricks": 8,
+        "positionsSha256": "51f2d66d67fa7883f96c80e623bb45cf8dd36382279182218ee99bf834ebc84d",
+        "indicesSha256": "34af8c2594d5a259a6e7bfb8f0f42137c46ece61da39d51aabce720e6b98f393",
+        "stats": {
+          "vertices": 2646,
+          "faces": 5284,
+          "edges": 7926,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 9.280497329737896,
+          "connected": [
+            {
+              "v": 1996,
+              "e": 5982,
+              "f": 3988,
+              "volume": 11.332585258471932,
+              "euler": 2
+            },
+            {
+              "v": 650,
+              "e": 1944,
+              "f": 1296,
+              "volume": -2.0520879287340548,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "fieldEvalReductionPct": 4.2336657846529615,
+      "totalMs": 175.293459,
+      "rssAfter": 87650304,
+      "peakRssKiB": 85596
+    }
+  },
+  "field-mesh-sparse-shell-32-receipt.json": {
+    "sha256": "261706e26ef8a515d43ccafd013643582540083d47d8bdacab4f86a395e8182c",
+    "bytes": 2882,
+    "receipt": {
+      "classification": "empirical graph-restricted sparse-brick diagnostic; numeric margin heuristic; no arbitrary callback, certification or renderer claims",
+      "id": "shell",
+      "n": 32,
+      "bounds": {
+        "min": [
+          -1.91,
+          -1.83,
+          -1.77
+        ],
+        "max": [
+          1.86,
+          1.92,
+          1.97
+        ],
+        "n": 32
+      },
+      "sources": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "input": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "order": "candidate-first",
+      "rssBefore": 39653376,
+      "candidate": {
+        "extractMs": 167.894365,
+        "meshBytes": 383088,
+        "gridPoints": 35937,
+        "evaluations": 23535,
+        "activeCells": 15552,
+        "prunedCells": 17216,
+        "prunedBricks": 269,
+        "positionsSha256": "309ca7d553c9603f99af382ebfb6cba863f92b32f95012f0c942d5fee94c27a2",
+        "indicesSha256": "8dd7e8555683bc4c5d607c601dd3d6b0d602f657f3d4c5f872ff762557f008de",
+        "stats": {
+          "vertices": 10644,
+          "faces": 21280,
+          "edges": 31920,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 9.332116632379554,
+          "connected": [
+            {
+              "v": 8034,
+              "e": 24096,
+              "f": 16064,
+              "volume": 11.453677999079733,
+              "euler": 2
+            },
+            {
+              "v": 2610,
+              "e": 7824,
+              "f": 5216,
+              "volume": -2.1215613667001354,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "extractMs": 188.41981999999996,
+        "meshBytes": 383088,
+        "gridPoints": 35937,
+        "evaluations": 35937,
+        "activeCells": 32768,
+        "prunedCells": 0,
+        "prunedBricks": 0,
+        "positionsSha256": "309ca7d553c9603f99af382ebfb6cba863f92b32f95012f0c942d5fee94c27a2",
+        "indicesSha256": "8dd7e8555683bc4c5d607c601dd3d6b0d602f657f3d4c5f872ff762557f008de",
+        "stats": {
+          "vertices": 10644,
+          "faces": 21280,
+          "edges": 31920,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 9.332116632379554,
+          "connected": [
+            {
+              "v": 8034,
+              "e": 24096,
+              "f": 16064,
+              "volume": 11.453677999079733,
+              "euler": 2
+            },
+            {
+              "v": 2610,
+              "e": 7824,
+              "f": 5216,
+              "volume": -2.1215613667001354,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "fieldEvalReductionPct": 34.510393188079135,
+      "totalMs": 902.5877129999999,
+      "rssAfter": 158666752,
+      "peakRssKiB": 154948
+    }
+  },
+  "field-mesh-sparse-sphere-16-receipt.json": {
+    "sha256": "95da24dbd60ba142170995615e0a91b4470f2387dc1a815a6d3849164f237d05",
+    "bytes": 2566,
+    "receipt": {
+      "classification": "empirical graph-restricted sparse-brick diagnostic; numeric margin heuristic; no arbitrary callback, certification or renderer claims",
+      "id": "sphere",
+      "n": 16,
+      "bounds": {
+        "min": [
+          -1.91,
+          -1.83,
+          -1.77
+        ],
+        "max": [
+          1.86,
+          1.92,
+          1.97
+        ],
+        "n": 16
+      },
+      "sources": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "input": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "order": "baseline-first",
+      "rssBefore": 39653376,
+      "baseline": {
+        "extractMs": 90.66081100000002,
+        "meshBytes": 36816,
+        "gridPoints": 4913,
+        "evaluations": 4913,
+        "activeCells": 4096,
+        "prunedCells": 0,
+        "prunedBricks": 0,
+        "positionsSha256": "f7060b194330b4dbf6d5821e80e917abd84f6ef5b18baa525d43bc7dafc8f41d",
+        "indicesSha256": "2a0dcb2635b30cffca5e45dc407640c958894092a4450f7f511a2a9430e63a63",
+        "stats": {
+          "vertices": 1024,
+          "faces": 2044,
+          "edges": 3066,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 4.073264929561891,
+          "connected": [
+            {
+              "v": 1024,
+              "e": 3066,
+              "f": 2044,
+              "volume": 4.073264929561891,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "extractMs": 103.45075199999997,
+        "meshBytes": 36816,
+        "gridPoints": 4913,
+        "evaluations": 3757,
+        "activeCells": 2048,
+        "prunedCells": 2048,
+        "prunedBricks": 32,
+        "positionsSha256": "f7060b194330b4dbf6d5821e80e917abd84f6ef5b18baa525d43bc7dafc8f41d",
+        "indicesSha256": "2a0dcb2635b30cffca5e45dc407640c958894092a4450f7f511a2a9430e63a63",
+        "stats": {
+          "vertices": 1024,
+          "faces": 2044,
+          "edges": 3066,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 4.073264929561891,
+          "connected": [
+            {
+              "v": 1024,
+              "e": 3066,
+              "f": 2044,
+              "volume": 4.073264929561891,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "fieldEvalReductionPct": 23.529411764705884,
+      "totalMs": 346.839584,
+      "rssAfter": 68763648,
+      "peakRssKiB": 67956
+    }
+  },
+  "field-mesh-sparse-sphere-32-receipt.json": {
+    "sha256": "a775b4f9ebd6edf4fe9b17251c6c6266904e51f98ddd1ea2275313a40a82e75b",
+    "bytes": 2586,
+    "receipt": {
+      "classification": "empirical graph-restricted sparse-brick diagnostic; numeric margin heuristic; no arbitrary callback, certification or renderer claims",
+      "id": "sphere",
+      "n": 32,
+      "bounds": {
+        "min": [
+          -1.91,
+          -1.83,
+          -1.77
+        ],
+        "max": [
+          1.86,
+          1.92,
+          1.97
+        ],
+        "n": 32
+      },
+      "sources": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "input": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "order": "candidate-first",
+      "rssBefore": 39264256,
+      "candidate": {
+        "extractMs": 69.27441300000001,
+        "meshBytes": 147192,
+        "gridPoints": 35937,
+        "evaluations": 14970,
+        "activeCells": 6784,
+        "prunedCells": 25984,
+        "prunedBricks": 406,
+        "positionsSha256": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+        "indicesSha256": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+        "stats": {
+          "vertices": 4090,
+          "faces": 8176,
+          "edges": 12264,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 4.1599817665613035,
+          "connected": [
+            {
+              "v": 4090,
+              "e": 12264,
+              "f": 8176,
+              "volume": 4.1599817665613035,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "extractMs": 153.63932599999998,
+        "meshBytes": 147192,
+        "gridPoints": 35937,
+        "evaluations": 35937,
+        "activeCells": 32768,
+        "prunedCells": 0,
+        "prunedBricks": 0,
+        "positionsSha256": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+        "indicesSha256": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+        "stats": {
+          "vertices": 4090,
+          "faces": 8176,
+          "edges": 12264,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 4.1599817665613035,
+          "connected": [
+            {
+              "v": 4090,
+              "e": 12264,
+              "f": 8176,
+              "volume": 4.1599817665613035,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "fieldEvalReductionPct": 58.343768261123635,
+      "totalMs": 397.570436,
+      "rssAfter": 110436352,
+      "peakRssKiB": 107848
+    }
+  },
+  "field-mesh-sparse-stool-32-receipt.json": {
+    "sha256": "295a9ed396919ce00d42f340f743ed5469e3718b82aff954e7fc6b41b3271deb",
+    "bytes": 2592,
+    "receipt": {
+      "classification": "empirical graph-restricted sparse-brick diagnostic; numeric margin heuristic; no arbitrary callback, certification or renderer claims",
+      "id": "stool",
+      "n": 32,
+      "bounds": {
+        "min": [
+          -1.637,
+          -0.173,
+          -1.191
+        ],
+        "max": [
+          1.649,
+          2.0309999999999997,
+          1.211
+        ],
+        "n": 32
+      },
+      "sources": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "input": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "order": "baseline-first",
+      "rssBefore": 39657472,
+      "baseline": {
+        "extractMs": 235.34188,
+        "meshBytes": 475800,
+        "gridPoints": 35937,
+        "evaluations": 35937,
+        "activeCells": 32768,
+        "prunedCells": 0,
+        "prunedBricks": 0,
+        "positionsSha256": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+        "indicesSha256": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+        "stats": {
+          "vertices": 13218,
+          "faces": 26432,
+          "edges": 39648,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 2.548146831517741,
+          "connected": [
+            {
+              "v": 13218,
+              "e": 39648,
+              "f": 26432,
+              "volume": 2.548146831517741,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "candidate": {
+        "extractMs": 317.126568,
+        "meshBytes": 475800,
+        "gridPoints": 35937,
+        "evaluations": 25174,
+        "activeCells": 19968,
+        "prunedCells": 12800,
+        "prunedBricks": 200,
+        "positionsSha256": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+        "indicesSha256": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+        "stats": {
+          "vertices": 13218,
+          "faces": 26432,
+          "edges": 39648,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "winding": 0,
+          "badLinks": 0,
+          "degenerate": 0,
+          "unused": 0,
+          "volume": 2.548146831517741,
+          "connected": [
+            {
+              "v": 13218,
+              "e": 39648,
+              "f": 26432,
+              "volume": 2.548146831517741,
+              "euler": 2
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "fieldEvalReductionPct": 29.949634081865486,
+      "totalMs": 902.805486,
+      "rssAfter": 179474432,
+      "peakRssKiB": 175268
+    }
+  },
+  "field-mesh-sparse-timing-cactus48.json": {
+    "sha256": "dd63ae8f6c2c9bcf0ef74faafb32bb5f2ee31c842110795107ef11af886a00e7",
+    "bytes": 5664,
+    "receipt": {
+      "classification": "paired observed CPU timing only; exact frozen finite fixture parity; no certified culling, renderer, platform-independent speed or memory superiority",
+      "knownDiagnosticDifference": "Combined-error precedence differs: dense GRID_ZERO vs sparse BOUNDARY_INSIDE; both reject.",
+      "id": "cactus48",
+      "bounds": {
+        "min": [
+          -1.122000000000027,
+          -0.1730000000000143,
+          -1.0910000000000142
+        ],
+        "max": [
+          1.134000000000032,
+          2.8110000000000372,
+          1.1110000000000142
+        ],
+        "n": 48
+      },
+      "sourceHashes": {
+        "dense": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "protocol": "one warm pair, five measured alternating-order pairs; compile+extract enclosed; exact arrays and topology checked outside timer; no forced GC/affinity; joint per-case peak RSS includes both algorithms and checks",
+      "node": "v24.24.0",
+      "pairs": [
+        {
+          "order": "sparse-first",
+          "dense": {
+            "elapsedMs": 641.9795240000003,
+            "extractMs": 641.570866,
+            "fieldEvaluations": 117649
+          },
+          "sparse": {
+            "elapsedMs": 409.739384,
+            "extractMs": 409.4428160000002,
+            "fieldEvaluations": 61461
+          },
+          "deltaPercent": -36.17563042400091,
+          "bytes": 923568,
+          "positionsSha256": "f79bbb76b17f8d50b8144e94f4edc2ccfdbef6556d6edf7263af7468e27a4e78",
+          "indicesSha256": "d7274142ff5bbe6c38ae2f79c2eafc2ec1e2d6726e6d0457dcac8e89155203a2",
+          "topologyEqual": true
+        },
+        {
+          "order": "dense-first",
+          "dense": {
+            "elapsedMs": 675.6679969999996,
+            "extractMs": 674.9180420000002,
+            "fieldEvaluations": 117649
+          },
+          "sparse": {
+            "elapsedMs": 355.8568439999999,
+            "extractMs": 355.5764500000005,
+            "fieldEvaluations": 61461
+          },
+          "deltaPercent": -47.33258855236263,
+          "bytes": 923568,
+          "positionsSha256": "f79bbb76b17f8d50b8144e94f4edc2ccfdbef6556d6edf7263af7468e27a4e78",
+          "indicesSha256": "d7274142ff5bbe6c38ae2f79c2eafc2ec1e2d6726e6d0457dcac8e89155203a2",
+          "topologyEqual": true
+        },
+        {
+          "order": "sparse-first",
+          "dense": {
+            "elapsedMs": 536.2862210000003,
+            "extractMs": 535.9920160000001,
+            "fieldEvaluations": 117649
+          },
+          "sparse": {
+            "elapsedMs": 487.110807,
+            "extractMs": 486.76541499999985,
+            "fieldEvaluations": 61461
+          },
+          "deltaPercent": -9.169621011016101,
+          "bytes": 923568,
+          "positionsSha256": "f79bbb76b17f8d50b8144e94f4edc2ccfdbef6556d6edf7263af7468e27a4e78",
+          "indicesSha256": "d7274142ff5bbe6c38ae2f79c2eafc2ec1e2d6726e6d0457dcac8e89155203a2",
+          "topologyEqual": true
+        },
+        {
+          "order": "dense-first",
+          "dense": {
+            "elapsedMs": 529.932879,
+            "extractMs": 529.346031,
+            "fieldEvaluations": 117649
+          },
+          "sparse": {
+            "elapsedMs": 454.98885300000074,
+            "extractMs": 454.7244639999999,
+            "fieldEvaluations": 61461
+          },
+          "deltaPercent": -14.142173277004618,
+          "bytes": 923568,
+          "positionsSha256": "f79bbb76b17f8d50b8144e94f4edc2ccfdbef6556d6edf7263af7468e27a4e78",
+          "indicesSha256": "d7274142ff5bbe6c38ae2f79c2eafc2ec1e2d6726e6d0457dcac8e89155203a2",
+          "topologyEqual": true
+        },
+        {
+          "order": "sparse-first",
+          "dense": {
+            "elapsedMs": 577.4621640000005,
+            "extractMs": 576.9455530000014,
+            "fieldEvaluations": 117649
+          },
+          "sparse": {
+            "elapsedMs": 517.9206350000004,
+            "extractMs": 517.0243689999988,
+            "fieldEvaluations": 61461
+          },
+          "deltaPercent": -10.310897009695692,
+          "bytes": 923568,
+          "positionsSha256": "f79bbb76b17f8d50b8144e94f4edc2ccfdbef6556d6edf7263af7468e27a4e78",
+          "indicesSha256": "d7274142ff5bbe6c38ae2f79c2eafc2ec1e2d6726e6d0457dcac8e89155203a2",
+          "topologyEqual": true
+        }
+      ],
+      "rssBefore": 39514112,
+      "warmup": {
+        "order": "dense-first",
+        "dense": {
+          "elapsedMs": 1007.984465,
+          "extractMs": 1006.105292,
+          "fieldEvaluations": 117649
+        },
+        "sparse": {
+          "elapsedMs": 592.188302,
+          "extractMs": 591.1868880000002,
+          "fieldEvaluations": 61461
+        },
+        "deltaPercent": -41.25025508205624,
+        "bytes": 923568,
+        "positionsSha256": "f79bbb76b17f8d50b8144e94f4edc2ccfdbef6556d6edf7263af7468e27a4e78",
+        "indicesSha256": "d7274142ff5bbe6c38ae2f79c2eafc2ec1e2d6726e6d0457dcac8e89155203a2",
+        "topologyEqual": true
+      },
+      "summary": {
+        "denseMs": {
+          "min": 529.932879,
+          "p50": 577.4621640000005,
+          "max": 675.6679969999996
+        },
+        "sparseMs": {
+          "min": 355.8568439999999,
+          "p50": 454.98885300000074,
+          "max": 517.9206350000004
+        },
+        "denseExtractMs": {
+          "min": 529.346031,
+          "p50": 576.9455530000014,
+          "max": 674.9180420000002
+        },
+        "sparseExtractMs": {
+          "min": 355.5764500000005,
+          "p50": 454.7244639999999,
+          "max": 517.0243689999988
+        },
+        "pairedPercent": {
+          "min": -47.33258855236263,
+          "p50": -14.142173277004618,
+          "max": -9.169621011016101
+        },
+        "faster": 5,
+        "equal": 0,
+        "slower": 0,
+        "denseFieldEvaluations": 117649,
+        "sparseFieldEvaluations": 61461
+      },
+      "pass": true,
+      "totalMs": 10849.325855000001,
+      "rssAfter": 488427520,
+      "peakRssKiB": 559708
+    }
+  },
+  "field-mesh-sparse-timing-shell16.json": {
+    "sha256": "a4cdd534a5365a5a8bc0fdf28d23a95ec3ef3f731ae0c9315eea4aabf60a0efe",
+    "bytes": 5623,
+    "receipt": {
+      "classification": "paired observed CPU timing only; exact frozen finite fixture parity; no certified culling, renderer, platform-independent speed or memory superiority",
+      "knownDiagnosticDifference": "Combined-error precedence differs: dense GRID_ZERO vs sparse BOUNDARY_INSIDE; both reject.",
+      "id": "shell16",
+      "bounds": {
+        "min": [
+          -1.91,
+          -1.83,
+          -1.77
+        ],
+        "max": [
+          1.86,
+          1.92,
+          1.97
+        ],
+        "n": 16
+      },
+      "sourceHashes": {
+        "dense": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "protocol": "one warm pair, five measured alternating-order pairs; compile+extract enclosed; exact arrays and topology checked outside timer; no forced GC/affinity; joint per-case peak RSS includes both algorithms and checks",
+      "node": "v24.24.0",
+      "pairs": [
+        {
+          "order": "sparse-first",
+          "dense": {
+            "elapsedMs": 45.24931800000002,
+            "extractMs": 45.113714000000016,
+            "fieldEvaluations": 4913
+          },
+          "sparse": {
+            "elapsedMs": 50.978069000000005,
+            "extractMs": 50.84025100000002,
+            "fieldEvaluations": 4705
+          },
+          "deltaPercent": 12.660414019941662,
+          "bytes": 95160,
+          "positionsSha256": "51f2d66d67fa7883f96c80e623bb45cf8dd36382279182218ee99bf834ebc84d",
+          "indicesSha256": "34af8c2594d5a259a6e7bfb8f0f42137c46ece61da39d51aabce720e6b98f393",
+          "topologyEqual": true
+        },
+        {
+          "order": "dense-first",
+          "dense": {
+            "elapsedMs": 33.377076999999986,
+            "extractMs": 33.08178000000004,
+            "fieldEvaluations": 4913
+          },
+          "sparse": {
+            "elapsedMs": 27.588229000000013,
+            "extractMs": 27.120420999999965,
+            "fieldEvaluations": 4705
+          },
+          "deltaPercent": -17.343783579370882,
+          "bytes": 95160,
+          "positionsSha256": "51f2d66d67fa7883f96c80e623bb45cf8dd36382279182218ee99bf834ebc84d",
+          "indicesSha256": "34af8c2594d5a259a6e7bfb8f0f42137c46ece61da39d51aabce720e6b98f393",
+          "topologyEqual": true
+        },
+        {
+          "order": "sparse-first",
+          "dense": {
+            "elapsedMs": 27.612353999999982,
+            "extractMs": 27.450449999999933,
+            "fieldEvaluations": 4913
+          },
+          "sparse": {
+            "elapsedMs": 31.912441000000058,
+            "extractMs": 31.74046999999996,
+            "fieldEvaluations": 4705
+          },
+          "deltaPercent": 15.573054727605182,
+          "bytes": 95160,
+          "positionsSha256": "51f2d66d67fa7883f96c80e623bb45cf8dd36382279182218ee99bf834ebc84d",
+          "indicesSha256": "34af8c2594d5a259a6e7bfb8f0f42137c46ece61da39d51aabce720e6b98f393",
+          "topologyEqual": true
+        },
+        {
+          "order": "dense-first",
+          "dense": {
+            "elapsedMs": 20.70156899999995,
+            "extractMs": 20.494254999999953,
+            "fieldEvaluations": 4913
+          },
+          "sparse": {
+            "elapsedMs": 23.193960999999945,
+            "extractMs": 22.808538,
+            "fieldEvaluations": 4705
+          },
+          "deltaPercent": 12.039628493859578,
+          "bytes": 95160,
+          "positionsSha256": "51f2d66d67fa7883f96c80e623bb45cf8dd36382279182218ee99bf834ebc84d",
+          "indicesSha256": "34af8c2594d5a259a6e7bfb8f0f42137c46ece61da39d51aabce720e6b98f393",
+          "topologyEqual": true
+        },
+        {
+          "order": "sparse-first",
+          "dense": {
+            "elapsedMs": 17.617377999999917,
+            "extractMs": 17.54675199999997,
+            "fieldEvaluations": 4913
+          },
+          "sparse": {
+            "elapsedMs": 20.875943000000007,
+            "extractMs": 20.76932199999999,
+            "fieldEvaluations": 4705
+          },
+          "deltaPercent": 18.49631085851768,
+          "bytes": 95160,
+          "positionsSha256": "51f2d66d67fa7883f96c80e623bb45cf8dd36382279182218ee99bf834ebc84d",
+          "indicesSha256": "34af8c2594d5a259a6e7bfb8f0f42137c46ece61da39d51aabce720e6b98f393",
+          "topologyEqual": true
+        }
+      ],
+      "rssBefore": 39657472,
+      "warmup": {
+        "order": "dense-first",
+        "dense": {
+          "elapsedMs": 40.500129,
+          "extractMs": 39.584762999999995,
+          "fieldEvaluations": 4913
+        },
+        "sparse": {
+          "elapsedMs": 33.068399000000014,
+          "extractMs": 31.769023000000004,
+          "fieldEvaluations": 4705
+        },
+        "deltaPercent": -18.349892169479233,
+        "bytes": 95160,
+        "positionsSha256": "51f2d66d67fa7883f96c80e623bb45cf8dd36382279182218ee99bf834ebc84d",
+        "indicesSha256": "34af8c2594d5a259a6e7bfb8f0f42137c46ece61da39d51aabce720e6b98f393",
+        "topologyEqual": true
+      },
+      "summary": {
+        "denseMs": {
+          "min": 17.617377999999917,
+          "p50": 27.612353999999982,
+          "max": 45.24931800000002
+        },
+        "sparseMs": {
+          "min": 20.875943000000007,
+          "p50": 27.588229000000013,
+          "max": 50.978069000000005
+        },
+        "denseExtractMs": {
+          "min": 17.54675199999997,
+          "p50": 27.450449999999933,
+          "max": 45.113714000000016
+        },
+        "sparseExtractMs": {
+          "min": 20.76932199999999,
+          "p50": 27.120420999999965,
+          "max": 50.84025100000002
+        },
+        "pairedPercent": {
+          "min": -17.343783579370882,
+          "p50": 12.660414019941662,
+          "max": 18.49631085851768
+        },
+        "faster": 1,
+        "equal": 0,
+        "slower": 4,
+        "denseFieldEvaluations": 4913,
+        "sparseFieldEvaluations": 4705
+      },
+      "pass": true,
+      "totalMs": 714.2981679999999,
+      "rssAfter": 161226752,
+      "peakRssKiB": 157568
+    }
+  },
+  "field-mesh-sparse-timing-sphere32.json": {
+    "sha256": "03d188d8a7d0c362e0a2d20191f15dd371f7ea995b24cd5c748f34ca1d9583c9",
+    "bytes": 5642,
+    "receipt": {
+      "classification": "paired observed CPU timing only; exact frozen finite fixture parity; no certified culling, renderer, platform-independent speed or memory superiority",
+      "knownDiagnosticDifference": "Combined-error precedence differs: dense GRID_ZERO vs sparse BOUNDARY_INSIDE; both reject.",
+      "id": "sphere32",
+      "bounds": {
+        "min": [
+          -1.91,
+          -1.83,
+          -1.77
+        ],
+        "max": [
+          1.86,
+          1.92,
+          1.97
+        ],
+        "n": 32
+      },
+      "sourceHashes": {
+        "dense": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "protocol": "one warm pair, five measured alternating-order pairs; compile+extract enclosed; exact arrays and topology checked outside timer; no forced GC/affinity; joint per-case peak RSS includes both algorithms and checks",
+      "node": "v24.24.0",
+      "pairs": [
+        {
+          "order": "dense-first",
+          "dense": {
+            "elapsedMs": 112.67397900000003,
+            "extractMs": 112.54747799999996,
+            "fieldEvaluations": 35937
+          },
+          "sparse": {
+            "elapsedMs": 76.96892700000001,
+            "extractMs": 76.78903500000001,
+            "fieldEvaluations": 14970
+          },
+          "deltaPercent": -31.688817876929697,
+          "bytes": 147192,
+          "positionsSha256": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesSha256": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "topologyEqual": true
+        },
+        {
+          "order": "sparse-first",
+          "dense": {
+            "elapsedMs": 90.25221299999998,
+            "extractMs": 90.09366399999999,
+            "fieldEvaluations": 35937
+          },
+          "sparse": {
+            "elapsedMs": 139.56625100000008,
+            "extractMs": 139.43233799999996,
+            "fieldEvaluations": 14970
+          },
+          "deltaPercent": 54.64025353040385,
+          "bytes": 147192,
+          "positionsSha256": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesSha256": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "topologyEqual": true
+        },
+        {
+          "order": "dense-first",
+          "dense": {
+            "elapsedMs": 120.91251899999997,
+            "extractMs": 120.77265800000009,
+            "fieldEvaluations": 35937
+          },
+          "sparse": {
+            "elapsedMs": 37.65057300000012,
+            "extractMs": 37.48326999999995,
+            "fieldEvaluations": 14970
+          },
+          "deltaPercent": -68.86131120963567,
+          "bytes": 147192,
+          "positionsSha256": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesSha256": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "topologyEqual": true
+        },
+        {
+          "order": "sparse-first",
+          "dense": {
+            "elapsedMs": 216.64763800000014,
+            "extractMs": 216.55899399999998,
+            "fieldEvaluations": 35937
+          },
+          "sparse": {
+            "elapsedMs": 156.478067,
+            "extractMs": 155.89214100000004,
+            "fieldEvaluations": 14970
+          },
+          "deltaPercent": -27.773010384724387,
+          "bytes": 147192,
+          "positionsSha256": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesSha256": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "topologyEqual": true
+        },
+        {
+          "order": "dense-first",
+          "dense": {
+            "elapsedMs": 87.8289020000002,
+            "extractMs": 87.68778799999995,
+            "fieldEvaluations": 35937
+          },
+          "sparse": {
+            "elapsedMs": 55.31541299999981,
+            "extractMs": 55.21918699999992,
+            "fieldEvaluations": 14970
+          },
+          "deltaPercent": -37.019122702911986,
+          "bytes": 147192,
+          "positionsSha256": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesSha256": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "topologyEqual": true
+        }
+      ],
+      "rssBefore": 39526400,
+      "warmup": {
+        "order": "sparse-first",
+        "dense": {
+          "elapsedMs": 128.77616999999998,
+          "extractMs": 128.22446499999995,
+          "fieldEvaluations": 35937
+        },
+        "sparse": {
+          "elapsedMs": 113.39199399999998,
+          "extractMs": 111.63323300000002,
+          "fieldEvaluations": 14970
+        },
+        "deltaPercent": -11.946446302914584,
+        "bytes": 147192,
+        "positionsSha256": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+        "indicesSha256": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+        "topologyEqual": true
+      },
+      "summary": {
+        "denseMs": {
+          "min": 87.8289020000002,
+          "p50": 112.67397900000003,
+          "max": 216.64763800000014
+        },
+        "sparseMs": {
+          "min": 37.65057300000012,
+          "p50": 76.96892700000001,
+          "max": 156.478067
+        },
+        "denseExtractMs": {
+          "min": 87.68778799999995,
+          "p50": 112.54747799999996,
+          "max": 216.55899399999998
+        },
+        "sparseExtractMs": {
+          "min": 37.48326999999995,
+          "p50": 76.78903500000001,
+          "max": 155.89214100000004
+        },
+        "pairedPercent": {
+          "min": -68.86131120963567,
+          "p50": -31.688817876929697,
+          "max": 54.64025353040385
+        },
+        "faster": 4,
+        "equal": 0,
+        "slower": 1,
+        "denseFieldEvaluations": 35937,
+        "sparseFieldEvaluations": 14970
+      },
+      "pass": true,
+      "totalMs": 1977.8862250000002,
+      "rssAfter": 248893440,
+      "peakRssKiB": 243864
+    }
+  },
+  "field-mesh-sparse-timing-stool32.json": {
+    "sha256": "fd4fb6a06f5da694d7cc75b2dbe3f0608f43bf16624c5d31a06f0fef97a9a4b9",
+    "bytes": 5606,
+    "receipt": {
+      "classification": "paired observed CPU timing only; exact frozen finite fixture parity; no certified culling, renderer, platform-independent speed or memory superiority",
+      "knownDiagnosticDifference": "Combined-error precedence differs: dense GRID_ZERO vs sparse BOUNDARY_INSIDE; both reject.",
+      "id": "stool32",
+      "bounds": {
+        "min": [
+          -1.637,
+          -0.173,
+          -1.191
+        ],
+        "max": [
+          1.649,
+          2.0309999999999997,
+          1.211
+        ],
+        "n": 32
+      },
+      "sourceHashes": {
+        "dense": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "expanded": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+        "candidate": "2afada4ac17c8d7e0d495e5bd0c8e5ee2fbf2e28511deeb7cd5a0ab2266634e4",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "protocol": "one warm pair, five measured alternating-order pairs; compile+extract enclosed; exact arrays and topology checked outside timer; no forced GC/affinity; joint per-case peak RSS includes both algorithms and checks",
+      "node": "v24.24.0",
+      "pairs": [
+        {
+          "order": "dense-first",
+          "dense": {
+            "elapsedMs": 676.455275,
+            "extractMs": 676.041469,
+            "fieldEvaluations": 35937
+          },
+          "sparse": {
+            "elapsedMs": 345.78405900000007,
+            "extractMs": 345.6440379999999,
+            "fieldEvaluations": 25174
+          },
+          "deltaPercent": -48.88293849138806,
+          "bytes": 475800,
+          "positionsSha256": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesSha256": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "topologyEqual": true
+        },
+        {
+          "order": "sparse-first",
+          "dense": {
+            "elapsedMs": 200.79310099999975,
+            "extractMs": 200.52630799999997,
+            "fieldEvaluations": 35937
+          },
+          "sparse": {
+            "elapsedMs": 309.256938,
+            "extractMs": 309.028593,
+            "fieldEvaluations": 25174
+          },
+          "deltaPercent": 54.01771099695321,
+          "bytes": 475800,
+          "positionsSha256": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesSha256": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "topologyEqual": true
+        },
+        {
+          "order": "dense-first",
+          "dense": {
+            "elapsedMs": 205.40323399999988,
+            "extractMs": 205.19556999999986,
+            "fieldEvaluations": 35937
+          },
+          "sparse": {
+            "elapsedMs": 109.20733099999961,
+            "extractMs": 109.06750899999997,
+            "fieldEvaluations": 25174
+          },
+          "deltaPercent": -46.83271101758813,
+          "bytes": 475800,
+          "positionsSha256": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesSha256": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "topologyEqual": true
+        },
+        {
+          "order": "sparse-first",
+          "dense": {
+            "elapsedMs": 165.91333200000008,
+            "extractMs": 165.81875899999977,
+            "fieldEvaluations": 35937
+          },
+          "sparse": {
+            "elapsedMs": 179.87476100000003,
+            "extractMs": 178.89425699999993,
+            "fieldEvaluations": 25174
+          },
+          "deltaPercent": 8.4148927826969,
+          "bytes": 475800,
+          "positionsSha256": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesSha256": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "topologyEqual": true
+        },
+        {
+          "order": "dense-first",
+          "dense": {
+            "elapsedMs": 274.171026,
+            "extractMs": 274.08869199999936,
+            "fieldEvaluations": 35937
+          },
+          "sparse": {
+            "elapsedMs": 160.64046400000007,
+            "extractMs": 160.49745800000073,
+            "fieldEvaluations": 25174
+          },
+          "deltaPercent": -41.408665115474285,
+          "bytes": 475800,
+          "positionsSha256": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesSha256": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "topologyEqual": true
+        }
+      ],
+      "rssBefore": 39657472,
+      "warmup": {
+        "order": "sparse-first",
+        "dense": {
+          "elapsedMs": 431.056199,
+          "extractMs": 430.50419400000004,
+          "fieldEvaluations": 35937
+        },
+        "sparse": {
+          "elapsedMs": 248.789356,
+          "extractMs": 247.66353299999997,
+          "fieldEvaluations": 25174
+        },
+        "deltaPercent": -42.28377724826549,
+        "bytes": 475800,
+        "positionsSha256": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+        "indicesSha256": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+        "topologyEqual": true
+      },
+      "summary": {
+        "denseMs": {
+          "min": 165.91333200000008,
+          "p50": 205.40323399999988,
+          "max": 676.455275
+        },
+        "sparseMs": {
+          "min": 109.20733099999961,
+          "p50": 179.87476100000003,
+          "max": 345.78405900000007
+        },
+        "denseExtractMs": {
+          "min": 165.81875899999977,
+          "p50": 205.19556999999986,
+          "max": 676.041469
+        },
+        "sparseExtractMs": {
+          "min": 109.06750899999997,
+          "p50": 178.89425699999993,
+          "max": 345.6440379999999
+        },
+        "pairedPercent": {
+          "min": -48.88293849138806,
+          "p50": -41.408665115474285,
+          "max": 54.01771099695321
+        },
+        "faster": 3,
+        "equal": 0,
+        "slower": 2,
+        "denseFieldEvaluations": 35937,
+        "sparseFieldEvaluations": 25174
+      },
+      "pass": true,
+      "totalMs": 5796.71821,
+      "rssAfter": 379482112,
+      "peakRssKiB": 421444
+    }
+  }
+}
