@@ -17,3 +17,8 @@ Observed on Linux x86_64, Node v24.24.0, 2027-01-01:
 
 ## Integration gate
 Obtain externally supplied prototype source with provenance and license; review it before any execution and adapt its trusted declarative output to the proposed schema/oracle. Keep withheld generalization experiments independent of prompt implementation. Use real, instrumented render captures with device/backend details, frozen tolerances, and negative cases before claiming results. Preserve main and existing game. 
+
+## Additional independently checked experiments
+
+- `node field-mesh.test.mjs`: six actual indexed-mesh topology fixtures at 16³ and 32³, six rejected configurations, two detected damaged-mesh controls. See [FIELD_MESH.md](FIELD_MESH.md). This is a trusted developer-field extractor, not an arbitrary prompt decoder or renderer.
+- `node assembly-anchor-oracle.test.mjs`: nine geometric test groups passed, five additional independent probes passed (mixed-axis quaternion composition/sign equivalence, loop edge order, and rotated prismatic alignment). Reports world-space anchor distances, axial/transverse offset and a closed-loop-unverified flag. A noncoincident prismatic anchor can represent valid displacement. The closing-joint list is an order-dependent spanning-forest witness, not all loop edges. Joint B axis, fixed relative orientation, collisions, limits/zero references, dynamics and physical feasibility are not certified.
