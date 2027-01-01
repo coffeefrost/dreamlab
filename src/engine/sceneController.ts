@@ -17,7 +17,7 @@ import type {
   WorldEntityInstance,
 } from '../shared/types';
 import { buildEntityRig, buildPeerAvatar, disposeEntityRig, type BuiltEntityRig } from './blueprintBuilder';
-import { getArenaGroundTextures, getGlowHaloTexture, getTerrainNormalMap } from './proceduralTextures';
+import { airfield, airfieldSky } from './environment';
 import { stepProjectiles, stepWorldPhysics, type InputControls } from './physics';
 import { reconcileEntityPose } from './netProtocol';
 import { runForgeScript } from './scriptEngine';
@@ -98,7 +98,9 @@ export class AetherSceneController {
   private rimLight: THREE.DirectionalLight;
   private fog: THREE.FogExp2;
   private skyMat: THREE.ShaderMaterial;
-  private dustPoints: THREE.Points | null = null;
+  private readonly skyDome: THREE.Mesh;
+  private readonly disposeAirfield: () => void;
+  private framedIds: readonly string[] = [];
   private pmremGenerator: THREE.PMREMGenerator;
   private envRenderTarget: THREE.WebGLRenderTarget | null = null;
   private lastEnvKey = '';
@@ -197,8 +199,8 @@ export class AetherSceneController {
     this.renderer.toneMappingExposure = 1.04;
     this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     this.renderer.setSize(width, height);
-    this.renderer.shadowMap.enabled = !this.isSoftwareGl;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.maxAnisotropy = this.renderer.capabilities.getMaxAnisotropy();
 
     container.appendChild(this.renderer.domElement);
@@ -213,131 +215,36 @@ export class AetherSceneController {
 
     // Procedural Sky-Matched PMREM Reflections (rich amber sun + deep cobalt zenith instead of grey box)
     this.pmremGenerator = new THREE.PMREMGenerator(this.renderer);
-    this.pmremGenerator.compileEquirectangularShader();
 
-    this.camera = new THREE.PerspectiveCamera(50, width / height, 0.15, 420);
+
+    this.camera = new THREE.PerspectiveCamera(40, width / height, 0.055, 500);
     this.camera.position.set(14, 7.6, 20);
     this.camLeft = new THREE.PerspectiveCamera(62, (width * 0.5) / height, 0.15, 420);
     this.camRight = new THREE.PerspectiveCamera(62, (width * 0.5) / height, 0.15, 420);
 
-    // Next-Gen Atmospheric Rayleigh/Mie Sky Dome + Animated Volumetric FBM Cloud Layers
-    this.skyMat = new THREE.ShaderMaterial({
-      side: THREE.BackSide,
-      depthWrite: false,
-      fog: false,
-      uniforms: {
-        uTopColor: { value: new THREE.Color('#10203A') },
-        uHorizonColor: { value: new THREE.Color('#D4864D') },
-        uGroundColor: { value: new THREE.Color('#241D18') },
-        uSunColor: { value: new THREE.Color('#FFD296') },
-        uSunDir: { value: new THREE.Vector3(-0.7, 0.22, -0.68).normalize() },
-        uTime: { value: 0 },
-      },
-      vertexShader: `
-        varying vec3 vWorldPos;
-        void main() {
-          vec4 wp = modelMatrix * vec4(position, 1.0);
-          vWorldPos = wp.xyz;
-          gl_Position = projectionMatrix * viewMatrix * wp;
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uTopColor;
-        uniform vec3 uHorizonColor;
-        uniform vec3 uGroundColor;
-        uniform vec3 uSunColor;
-        uniform vec3 uSunDir;
-        uniform float uTime;
-        varying vec3 vWorldPos;
-
-        float hash21(vec2 p) {
-          p = fract(p * vec2(123.34, 456.21));
-          p += dot(p, p + 45.32);
-          return fract(p.x * p.y);
-        }
-
-        float vnoise(vec2 p) {
-          vec2 i = floor(p);
-          vec2 f = fract(p);
-          vec2 u = f * f * (3.0 - 2.0 * f);
-          return mix(
-            mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
-            mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
-            u.y
-          );
-        }
-
-        float fbm(vec2 p) {
-          float v = 0.0;
-          float a = 0.5;
-          mat2 m = mat2(0.8, 0.6, -0.6, 0.8);
-          for (int i = 0; i < 4; i++) {
-            v += a * vnoise(p);
-            p = m * p * 2.05;
-            a *= 0.5;
-          }
-          return v;
-        }
-
-        void main() {
-          vec3 dir = normalize(vWorldPos);
-          vec3 sunD = normalize(uSunDir);
-          float h = dir.y;
-          vec3 sky = h >= 0.0
-            ? mix(uHorizonColor, uTopColor, pow(clamp(h, 0.0, 1.0), 0.48))
-            : mix(uHorizonColor * 0.52, uGroundColor, pow(clamp(-h, 0.0, 1.0), 0.6));
-
-          float sunDot = max(dot(dir, sunD), 0.0);
-          float mie = pow(sunDot, 8.0) * 0.48 + pow(sunDot, 64.0) * 0.65;
-          float disc = smoothstep(0.9986, 0.9996, sunDot) * 2.6;
-          sky += uSunColor * (mie + disc);
-
-          // Layered volumetric sunlit clouds sweeping across upper dome
-          if (h > 0.025) {
-            vec2 cloudUv = dir.xz / (h + 0.22);
-            vec2 drift = vec2(uTime * 0.012, uTime * 0.005);
-            float c1 = fbm(cloudUv * 1.15 + drift);
-            float c2 = fbm(cloudUv * 2.4 - drift * 0.6 + vec2(4.2, -1.7));
-            float density = smoothstep(0.46, 0.82, c1 * 0.72 + c2 * 0.36);
-            density *= smoothstep(0.025, 0.24, h);
-            vec3 cloudDark = mix(uTopColor * 1.25, uHorizonColor * 0.62, 0.45);
-            vec3 cloudLit = mix(uHorizonColor * 1.22, uSunColor * 1.28, pow(sunDot, 2.2) * 0.72 + 0.15);
-            vec3 cloudCol = mix(cloudDark, cloudLit, smoothstep(0.32, 0.88, c2 + pow(sunDot, 3.0) * 0.35));
-            sky = mix(sky, cloudCol, density * 0.62);
-          }
-
-          // Warm atmospheric horizon scatter band
-          float band = exp(-abs(h) * 7.5) * 0.32;
-          sky += uHorizonColor * band;
-          gl_FragColor = vec4(sky, 1.0);
-        }
-      `,
+    this.skyMat = airfieldSky(() => {
+      if (this.disposed) return;
+      this.skyMat.uniforms.uReady.value = true;
+      this.rebuildSkyEnvironmentMap();
     });
-    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(280, 40, 24), this.skyMat);
-    skyDome.frustumCulled = false;
-    this.scene.add(skyDome);
+    this.skyDome = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), this.skyMat);
+    this.skyDome.frustumCulled = false;
+    this.skyDome.renderOrder = 100;
+    this.scene.add(this.skyDome);
 
-    // Next-Gen Rust Belt Golden Hour 3-Point Lighting Rig
     this.hemiLight = new THREE.HemisphereLight('#9DB9DB', '#544032', 0.82);
     this.scene.add(this.hemiLight);
 
     this.sunLight = new THREE.DirectionalLight('#FFA75C', 2.95);
-    this.sunLight.position.set(-34, 18, -28);
-    if (!this.isSoftwareGl) {
-      this.sunLight.castShadow = true;
-      this.sunLight.shadow.mapSize.width = 2048;
-      this.sunLight.shadow.mapSize.height = 2048;
-      this.sunLight.shadow.camera.near = 2;
-      this.sunLight.shadow.camera.far = 140;
-      const d = 40;
-      this.sunLight.shadow.camera.left = -d;
-      this.sunLight.shadow.camera.right = d;
-      this.sunLight.shadow.camera.top = d;
-      this.sunLight.shadow.camera.bottom = -d;
-      this.sunLight.shadow.bias = -0.0004;
-      this.sunLight.shadow.normalBias = 0.025;
-    }
-    this.scene.add(this.sunLight);
+    this.sunLight.castShadow = true;
+    const resolution = this.isSoftwareGl ? 1024 : 2048;
+    this.sunLight.shadow.mapSize.set(resolution, resolution);
+    this.sunLight.shadow.camera.near = 1;
+    this.sunLight.shadow.camera.far = 140;
+    this.sunLight.shadow.bias = -.00017;
+    this.sunLight.shadow.normalBias = .018;
+    this.sunLight.shadow.radius = 1.5;
+    this.scene.add(this.sunLight, this.sunLight.target);
 
     this.rimLight = new THREE.DirectionalLight('#60A5FA', 1.15);
     this.rimLight.position.set(28, 16, 26);
@@ -347,13 +254,12 @@ export class AetherSceneController {
     if (!this.isSoftwareGl) {
       this.composer = new EffectComposer(this.renderer);
       this.composer.addPass(new RenderPass(this.scene, this.camera));
-      this.bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.36, 0.55, 0.88);
+      this.bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.13, 0.38, 1.06);
       this.composer.addPass(this.bloomPass);
       this.composer.addPass(new OutputPass());
     }
 
-    // Build weathered brutalist tarmac, vertex-colored canyon terrain, gantry arches & sunlit dust motes
-    this.buildEnvironment();
+    this.disposeAirfield = airfield(this.scene, this.maxAnisotropy, this.isSoftwareGl);
 
     // Pooled InstancedMesh Particle System (zero GC!)
     const pGeo = new THREE.OctahedronGeometry(0.11, 0);
@@ -380,10 +286,11 @@ export class AetherSceneController {
     this.orbitControls.enableDamping = !this.isSoftwareGl;
     this.orbitControls.dampingFactor = 0.07;
     this.orbitControls.maxPolarAngle = Math.PI * 0.485;
-    this.orbitControls.minDistance = 3.2;
-    this.orbitControls.maxDistance = 85;
+    this.orbitControls.minDistance = .34;
+    this.orbitControls.maxDistance = 210;
     this.orbitControls.target.set(0, 2.2, -1);
     this.orbitControls.addEventListener('start', () => {
+      this.framedIds = [];
       // Immediately yield camera to user on any orbit/pan/zoom input
       this.camGoalPos = null;
       this.camGoalTarget = null;
@@ -440,224 +347,16 @@ export class AetherSceneController {
     this.frameId = window.setTimeout(this.tick, 0);
   }
 
-  private buildEnvironment() {
-    const floorTex = getArenaGroundTextures(this.maxAnisotropy);
-    const slabGeo = new THREE.CylinderGeometry(48, 50.5, 1.4, 80);
-    const slabMat = new THREE.MeshStandardMaterial({
-      color: '#ffffff',
-      map: floorTex.map,
-      normalMap: floorTex.normalMap,
-      normalScale: new THREE.Vector2(0.36, 0.36),
-      roughnessMap: floorTex.roughnessMap,
-      roughness: 0.88,
-      metalness: 0.18,
-      envMapIntensity: 1.4,
-    });
-    const slab = new THREE.Mesh(slabGeo, slabMat);
-    slab.position.y = -0.7;
-    slab.receiveShadow = !this.isSoftwareGl;
-    this.scene.add(slab);
-
-    // Painted aerospace safety ring + subtle runway approach markings
-    const ringGeo = new THREE.RingGeometry(43.0, 43.8, 72);
-    ringGeo.rotateX(-Math.PI / 2);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: '#E07A2F',
-      transparent: true,
-      opacity: 0.65,
-      polygonOffset: true,
-      polygonOffsetFactor: -1,
-    });
-    const ring = new THREE.Mesh(ringGeo, ringMat);
-    ring.position.y = 0.025;
-    this.scene.add(ring);
-
-    const innerRingGeo = new THREE.RingGeometry(21.4, 21.65, 64);
-    innerRingGeo.rotateX(-Math.PI / 2);
-    const innerRingMat = new THREE.MeshBasicMaterial({
-      color: '#D4A373',
-      transparent: true,
-      opacity: 0.25,
-      polygonOffset: true,
-      polygonOffsetFactor: -1,
-    });
-    const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
-    innerRing.position.y = 0.02;
-    this.scene.add(innerRing);
-
-    // Smooth multi-octave FBM canyon terrain height helper
-    const terrainHeightAt = (x: number, z: number) => {
-      const d = Math.hypot(x, z);
-      if (d <= 48) return -1.35;
-      const edge = d - 48;
-      const rise = Math.min(edge * 0.18, 19);
-      const oct1 = Math.sin(x * 0.038 + 0.5) * Math.cos(z * 0.034 - 0.25) * Math.min(edge * 0.16, 11.5);
-      const oct2 = Math.sin(x * 0.092 + z * 0.068) * Math.min(edge * 0.055, 3.8);
-      const oct3 = Math.cos(x * 0.17 - z * 0.14) * Math.min(edge * 0.025, 1.2);
-      const oct4 = Math.sin(x * 0.31 + z * 0.27) * 0.38;
-      return Math.max(-0.8, rise + oct1 + oct2 + oct3 + oct4 - 1.15);
-    };
-
-    // High-resolution smooth-shaded normal-mapped FBM canyon basin (ZERO low-poly faceted triangles!)
-    const segs = this.isSoftwareGl ? 96 : 132;
-    const basinGeo = new THREE.PlaneGeometry(400, 400, segs, segs);
-    basinGeo.rotateX(-Math.PI / 2);
-    const posAttr = basinGeo.attributes.position as THREE.BufferAttribute;
-    const colors = new Float32Array(posAttr.count * 3);
-    const cBasalt = new THREE.Color('#272A31');
-    const cOchre = new THREE.Color('#805B42');
-    const cMesa = new THREE.Color('#B0835A');
-    const cValley = new THREE.Color('#3B322C');
-    const tmpCol = new THREE.Color();
-
-    for (let i = 0; i < posAttr.count; i++) {
-      const x = posAttr.getX(i);
-      const z = posAttr.getZ(i);
-      const h = terrainHeightAt(x, z);
-      posAttr.setY(i, h);
-    }
-    basinGeo.computeVertexNormals();
-    const normAttr = basinGeo.attributes.normal as THREE.BufferAttribute;
-
-    for (let i = 0; i < posAttr.count; i++) {
-      const h = posAttr.getY(i);
-      const ny = Math.max(0, Math.min(1, normAttr.getY(i)));
-      const tElev = Math.max(0, Math.min(1, (h + 1) / 30));
-      const strata = 0.5 + 0.5 * Math.sin(h * 0.95);
-      const steepness = 1 - ny;
-
-      if (tElev < 0.2) {
-        tmpCol.copy(cValley).lerp(cOchre, tElev / 0.2);
-      } else {
-        tmpCol.copy(cOchre).lerp(cMesa, Math.min(1, (tElev - 0.15) * 1.1) * (0.4 + strata * 0.6));
-      }
-      // Dark rocky basalt on steeper cliff faces
-      tmpCol.lerp(cBasalt, Math.min(0.85, steepness * 2.1));
-      colors[i * 3] = tmpCol.r;
-      colors[i * 3 + 1] = tmpCol.g;
-      colors[i * 3 + 2] = tmpCol.b;
-    }
-    basinGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const terrainNormal = getTerrainNormalMap(this.maxAnisotropy);
-    const basinMat = new THREE.MeshStandardMaterial({
-      vertexColors: true,
-      normalMap: terrainNormal,
-      normalScale: new THREE.Vector2(0.42, 0.42),
-      roughness: 0.95,
-      metalness: 0.03,
-      flatShading: false,
-      envMapIntensity: 0.72,
-    });
-    const basin = new THREE.Mesh(basinGeo, basinMat);
-    basin.receiveShadow = !this.isSoftwareGl;
-    this.scene.add(basin);
-
-    // Tall industrial perimeter pylons with glowing amber aviation beacons
-    const pylonCount = 8;
-    const pylonBaseGeo = new THREE.BoxGeometry(1.15, 9.2, 1.15);
-    const pylonMat = new THREE.MeshStandardMaterial({
-      color: '#252A33',
-      metalness: 0.78,
-      roughness: 0.42,
-    });
-    const pylons = new THREE.InstancedMesh(pylonBaseGeo, pylonMat, pylonCount);
-    const capGeo = new THREE.BoxGeometry(1.32, 0.38, 1.32);
-    const capMat = new THREE.MeshStandardMaterial({
-      color: '#FF9E44',
-      emissive: '#FF7B24',
-      emissiveIntensity: 1.9,
-      roughness: 0.25,
-    });
-    const caps = new THREE.InstancedMesh(capGeo, capMat, pylonCount);
-    const haloTex = getGlowHaloTexture();
-    const pylonHaloMat = new THREE.SpriteMaterial({
-      map: haloTex,
-      color: '#FF8A2B',
-      transparent: true,
-      opacity: 0.58,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-
-    for (let i = 0; i < pylonCount; i++) {
-      const ang = (i / pylonCount) * Math.PI * 2 + Math.PI / 8;
-      const px = Math.cos(ang) * 45.8;
-      const pz = Math.sin(ang) * 45.8;
-      _pos.set(px, 4.6, pz);
-      _quat.setFromEuler(new THREE.Euler(0, -ang, 0));
-      _scale.set(1, 1, 1);
-      _mat4.compose(_pos, _quat, _scale);
-      pylons.setMatrixAt(i, _mat4);
-      _pos.set(px, 9.35, pz);
-      _mat4.compose(_pos, _quat, _scale);
-      caps.setMatrixAt(i, _mat4);
-
-      const beaconHalo = new THREE.Sprite(pylonHaloMat);
-      beaconHalo.position.set(px, 9.4, pz);
-      beaconHalo.scale.set(4.5, 4.5, 1);
-      this.scene.add(beaconHalo);
-    }
-    pylons.computeBoundingSphere();
-    caps.computeBoundingSphere();
-    this.scene.add(pylons);
-    this.scene.add(caps);
-
-    // Sweeping dark steel gantry truss arches framing the proving ground silhouette
-    const gantryMat = new THREE.MeshStandardMaterial({ color: '#1F242C', metalness: 0.82, roughness: 0.44 });
-    for (const sideZ of [-38, 38]) {
-      const archGroup = new THREE.Group();
-      const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(1.3, 15.8, 1.3), gantryMat);
-      leftLeg.position.set(-22, 7.4, sideZ);
-      leftLeg.rotation.z = -0.18;
-      const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(1.3, 15.8, 1.3), gantryMat);
-      rightLeg.position.set(22, 7.4, sideZ);
-      rightLeg.rotation.z = 0.18;
-      const crossBeam = new THREE.Mesh(new THREE.BoxGeometry(43, 1.45, 1.5), gantryMat);
-      crossBeam.position.set(0, 14.6, sideZ);
-      const amberStrip = new THREE.Mesh(
-        new THREE.BoxGeometry(22, 0.22, 1.62),
-        new THREE.MeshBasicMaterial({ color: '#FF8A2B' })
-      );
-      amberStrip.position.set(0, 14.15, sideZ);
-      archGroup.add(leftLeg, rightLeg, crossBeam, amberStrip);
-      this.scene.add(archGroup);
-    }
-
-    // Clean horizon silhouette — no floating distant poles above dune ridges
-
-    // Floating sunlit atmospheric dust motes drifting across the proving ground
-    const moteCount = this.isSoftwareGl ? 70 : 180;
-    const motePos = new Float32Array(moteCount * 3);
-    for (let i = 0; i < moteCount; i++) {
-      motePos[i * 3] = (Math.random() - 0.5) * 92;
-      motePos[i * 3 + 1] = 0.8 + Math.random() * 19;
-      motePos[i * 3 + 2] = (Math.random() - 0.5) * 92;
-    }
-    const moteGeo = new THREE.BufferGeometry();
-    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
-    const moteMat = new THREE.PointsMaterial({
-      map: haloTex,
-      color: '#FFC88C',
-      size: 0.55,
-      transparent: true,
-      opacity: 0.32,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    this.dustPoints = new THREE.Points(moteGeo, moteMat);
-    this.scene.add(this.dustPoints);
-  }
-
   private applyAtmosphere() {
     const t = this.rules.dayTime; // 0..24
     const isNight = t < 5.5 || t > 19.8 || this.rules.weather === 'night';
     const isGolden = (t >= 16.0 && t <= 19.8) || (t >= 5.5 && t <= 7.8);
     const sunAngle = ((t - 6) / 12) * Math.PI;
-    const sx = Math.cos(sunAngle) * 44;
-    const sy = Math.max(8, Math.sin(sunAngle) * 42);
-    const sz = -26;
-    this.sunLight.position.set(sx, sy, sz);
-    this.skyMat.uniforms.uSunDir.value.set(sx, sy, sz).normalize();
+    const dir = this.skyMat.uniforms.uSunDir.value as THREE.Vector3;
+    dir.set(Math.cos(sunAngle) * .47, Math.max(.26, Math.sin(sunAngle)*1.65), -1).normalize();
+    this.skyMat.uniforms.uWeather.value = isNight ? 1 :
+      this.rules.weather === 'dust' ? .86 :
+      this.rules.weather === 'overcast' ? .91 : isGolden ? .14 : .38;
 
     if (isNight) {
       this.fog.color.set('#0E1524');
@@ -706,20 +405,20 @@ export class AetherSceneController {
       this.rimLight.intensity = 0.7;
     } else if (isGolden) {
       // Signature crisp twilight-blue to warm apricot golden hour
-      this.fog.color.set('#A8836B');
+      this.fog.color.set('#c1b6a0');
       this.fog.density = 0.0072;
       this.scene.background = new THREE.Color('#344A68');
       this.skyMat.uniforms.uTopColor.value.set('#1E3F6B');
       this.skyMat.uniforms.uHorizonColor.value.set('#DF9A68');
       this.skyMat.uniforms.uGroundColor.value.set('#3A2E27');
       this.skyMat.uniforms.uSunColor.value.set('#FFD7A3');
-      this.sunLight.color.set('#FFB770');
-      this.sunLight.intensity = 2.55;
+      this.sunLight.color.set('#ffcea0');
+      this.sunLight.intensity = 3.95;
       this.hemiLight.color.set('#A8C6EA');
       this.hemiLight.groundColor.set('#5C4534');
       this.hemiLight.intensity = 0.88;
-      this.rimLight.color.set('#6EB5FF');
-      this.rimLight.intensity = 1.25;
+      this.rimLight.color.set('#e1ebff');
+      this.rimLight.intensity = .96;
     } else {
       // Crisp cinematic high-altitude daylight with rich slate contrast
       this.fog.color.set('#7C96B0');
@@ -741,43 +440,20 @@ export class AetherSceneController {
   }
 
   private rebuildSkyEnvironmentMap() {
-    const key = `${this.skyMat.uniforms.uTopColor.value.getHexString()}_${this.skyMat.uniforms.uHorizonColor.value.getHexString()}_${Math.round(this.skyMat.uniforms.uSunDir.value.y * 10)}`;
+    const { uSunDir, uReady, uWeather, uTopColor } = this.skyMat.uniforms;
+    const dir = uSunDir.value as THREE.Vector3;
+    const key = [uReady.value, uWeather.value, uTopColor.value.getHex(), dir.x.toFixed(2), dir.y.toFixed(2)].join('/');
     if (key === this.lastEnvKey) return;
     this.lastEnvKey = key;
-
-    const envScene = new THREE.Scene();
-    const envSphereGeo = new THREE.SphereGeometry(20, 24, 16);
-    const envSphereMat = new THREE.ShaderMaterial({
-      side: THREE.BackSide,
-      uniforms: {
-        uTop: { value: this.skyMat.uniforms.uTopColor.value.clone() },
-        uHor: { value: this.skyMat.uniforms.uHorizonColor.value.clone() },
-        uGnd: { value: this.skyMat.uniforms.uGroundColor.value.clone() },
-        uSun: { value: this.skyMat.uniforms.uSunColor.value.clone() },
-        uDir: { value: this.skyMat.uniforms.uSunDir.value.clone().normalize() },
-      },
-      vertexShader: `varying vec3 vD; void main() { vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `
-        uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uGnd; uniform vec3 uSun; uniform vec3 uDir;
-        varying vec3 vD;
-        void main() {
-          float h = vD.y;
-          vec3 col = h >= 0.0 ? mix(uHor, uTop, pow(clamp(h, 0.0, 1.0), 0.5)) : mix(uHor * 0.45, uGnd, clamp(-h * 2.0, 0.0, 1.0));
-          float s = max(dot(vD, normalize(uDir)), 0.0);
-          col += uSun * (pow(s, 18.0) * 1.4 + pow(s, 90.0) * 3.8);
-          gl_FragColor = vec4(col, 1.0);
-        }
-      `,
+    if (!uReady.value) return;
+    const sky = new THREE.Scene();
+    sky.add(this.skyDome.clone());
+    const rt = this.pmremGenerator.fromScene(sky, 0, .1, 10, {
+      size: this.isSoftwareGl ? 64 : 128,
     });
-    const envMesh = new THREE.Mesh(envSphereGeo, envSphereMat);
-    envScene.add(envMesh);
-
-    const rt = this.pmremGenerator.fromScene(envScene, 0.02);
-    if (this.envRenderTarget) this.envRenderTarget.dispose();
+    this.envRenderTarget?.dispose();
     this.envRenderTarget = rt;
     this.scene.environment = rt.texture;
-    envSphereGeo.dispose();
-    envSphereMat.dispose();
   }
 
   private bindEvents() {
@@ -897,6 +573,7 @@ export class AetherSceneController {
     this.camRight.aspect = (w * 0.5) / h;
     this.camRight.updateProjectionMatrix();
     this.renderer.setSize(w, h);
+    if (this.framedIds.length && this.cameraMode === 'orbit') this.frameEntities(this.framedIds, true);
     if (this.composer) {
       this.composer.setSize(w, h);
     }
@@ -938,6 +615,7 @@ export class AetherSceneController {
 
   public setCameraMode(mode: CameraMode) {
     this.cameraMode = mode;
+    if (this.selectedId) this.selectEntity(this.selectedId);
     this.orbitControls.enabled = mode === 'orbit';
     if (mode !== 'orbit') {
       this.transformControls.detach();
@@ -949,6 +627,7 @@ export class AetherSceneController {
 
   public setGizmoMode(mode: GizmoMode | null) {
     this.gizmoEnabled = mode !== null;
+    if (this.selectedId) this.selectEntity(this.selectedId);
     if (!mode) {
       this.transformControls.detach();
       return;
@@ -979,7 +658,7 @@ export class AetherSceneController {
     this.selectedId = instanceId;
     if (instanceId && this.rigs.has(instanceId)) {
       const rig = this.rigs.get(instanceId)!;
-      rig.selectionBox.visible = true;
+      rig.selectionBox.visible = this.gizmoEnabled && this.cameraMode === 'orbit';
       if (this.gizmoEnabled && this.cameraMode === 'orbit') {
         this.transformControls.attach(rig.root);
       }
@@ -1006,7 +685,7 @@ export class AetherSceneController {
     // Add new or update existing references
     for (const inst of nextEntities) {
       if (!this.rigs.has(inst.instanceId)) {
-        const rig = buildEntityRig(inst, this.maxAnisotropy, this.isSoftwareGl);
+        const rig = this.createRig(inst);
         this.scene.add(rig.root);
         this.rigs.set(inst.instanceId, rig);
       } else {
@@ -1020,40 +699,90 @@ export class AetherSceneController {
     this.bossDefeatedFired = false;
   }
 
+  public getReviewView() {
+    return { camera: this.camera, canvas: this.renderer.domElement, renderer: this.renderer, scene: this.scene, rigs: this.rigs };
+  }
+
   public frameEntity(instanceId: string, instant = false) {
-    const ent = this.entities.find((e) => e.instanceId === instanceId);
-    const rig = this.rigs.get(instanceId);
-    if (!ent || !rig) return;
-    rig.root.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(rig.content);
-    if (!Number.isFinite(box.min.x)) return;
-    const size = new THREE.Vector3();
-    const center = new THREE.Vector3();
-    box.getSize(size);
-    box.getCenter(center);
-    const radius = Math.max(1.8, Math.hypot(size.x, size.y, size.z) * 0.5);
-    const dist = Math.max(5.8, Math.min(26, radius * 2.18));
-    // Shift target slightly downward so hero sits cleanly in the upper-middle frame above the bottom dock
-    const target = new THREE.Vector3(center.x, Math.max(0.6, center.y - Math.max(0.55, size.y * 0.24)), center.z);
-    // Hero front-3/4 angle looking toward the object's front (+Z offset from camera position)
-    const dir = new THREE.Vector3(0.52, 0.36, 0.82).normalize();
-    const goalPos = target.clone().addScaledVector(dir, dist);
+    this.frameEntities([instanceId], instant);
+  }
+
+  public frameEntities(instanceIds: readonly string[], instant = false) {
+    const corners: THREE.Vector3[] = [];
+    for (const id of instanceIds) {
+      const rig = this.rigs.get(id);
+      if (!rig) continue;
+      rig.root.updateMatrixWorld(true);
+      // Fit each part in camera space, excluding contact decals and glow sprites.
+      rig.content.traverseVisible(mesh => {
+        if (!(mesh instanceof THREE.Mesh)) return;
+        const geo = mesh.geometry as THREE.BufferGeometry;
+        if (!geo.boundingBox) geo.computeBoundingBox();
+        const box = geo.boundingBox;
+        if (!box || box.isEmpty()) return;
+        for (let i = 0; i < 8; i++) {
+          corners.push(new THREE.Vector3(
+            i & 1 ? box.min.x : box.max.x,
+            i & 2 ? box.min.y : box.max.y,
+            i & 4 ? box.min.z : box.max.z
+          ).applyMatrix4(mesh.matrixWorld));
+        }
+      });
+    }
+    if (!corners.length) return;
+    const target = new THREE.Box3().setFromPoints(corners).getCenter(new THREE.Vector3());
+    const h = Math.max(1, this.container.clientHeight);
+    const mobile = this.container.clientWidth < 720;
+    const top = Math.min(.22, (mobile ? 58 : 80) / h);
+    const bottom = Math.min(.34, 145 / h);
+    const lift = bottom - top;
+    const halfHeight = (1 - top - bottom) * .86;
+    const halfWidth = (mobile ? .87 : .73) * this.camera.aspect;
+    const tan = Math.tan(THREE.MathUtils.degToRad(20));
+    const dir = new THREE.Vector3(.09, instanceIds.length > 1 ? .29 : .16, 1).normalize();
+    const right = new THREE.Vector3().crossVectors(this.camera.up, dir).normalize();
+    const up = new THREE.Vector3().crossVectors(dir, right);
+    let distance = .4;
+    for (const p of corners) {
+      p.sub(target);
+      const depth = p.dot(dir);
+      distance = Math.max(distance, depth + Math.abs(p.dot(right)) / (tan * halfWidth),
+        depth + Math.abs(p.dot(up) / tan + lift * depth) / halfHeight);
+    }
+    if (!Number.isFinite(distance)) return;
+    this.framedIds = [...instanceIds];
+    distance = Math.min(distance, this.orbitControls.maxDistance);
+    target.addScaledVector(up, -lift * distance * tan);
+    const goal = target.clone().addScaledVector(dir, distance);
     if (this.isSoftwareGl || instant) {
       this.orbitControls.target.copy(target);
-      this.camera.position.copy(goalPos);
+      this.camera.position.copy(goal);
       this.orbitControls.update();
-      this.camGoalPos = null;
-      this.camGoalTarget = null;
+      this.camGoalPos = this.camGoalTarget = null;
     } else {
       this.camGoalTarget = target;
-      this.camGoalPos = goalPos;
+      this.camGoalPos = goal;
     }
+  }
+
+  private createRig(inst: WorldEntityInstance) {
+    const rig = buildEntityRig(inst, this.maxAnisotropy, this.isSoftwareGl);
+    rig.content.userData.groundOffset = rig.content.position.y / Math.max(.001, inst.scale);
+    if (this.isSoftwareGl) {
+      rig.content.traverse(node => {
+        if (node instanceof THREE.Mesh && !node.material.transparent) {
+          node.castShadow = true;
+          node.receiveShadow = true;
+        }
+      });
+    }
+    return rig;
   }
 
   public addEntity(inst: WorldEntityInstance, focus = false) {
     if (this.rigs.has(inst.instanceId)) return; // Idempotent guard
     this.entities.push(inst);
-    const rig = buildEntityRig(inst, this.maxAnisotropy, this.isSoftwareGl);
+    const rig = this.createRig(inst);
     this.scene.add(rig.root);
     this.rigs.set(inst.instanceId, rig);
     this.spawnBurst(inst.position[0], inst.position[1] + 1.2, inst.position[2], 8, '#F59E0B', 4.2);
@@ -1080,11 +809,11 @@ export class AetherSceneController {
       this.scene.remove(oldRig.root);
       disposeEntityRig(oldRig);
     }
-    const nextRig = buildEntityRig(ent, this.maxAnisotropy, this.isSoftwareGl);
+    const nextRig = this.createRig(ent);
     this.scene.add(nextRig.root);
     this.rigs.set(instanceId, nextRig);
     if (wasSelected) {
-      nextRig.selectionBox.visible = true;
+      nextRig.selectionBox.visible = this.gizmoEnabled && this.cameraMode === 'orbit';
       if (this.gizmoEnabled && this.cameraMode === 'orbit') {
         this.transformControls.attach(nextRig.root);
       }
@@ -1119,11 +848,11 @@ export class AetherSceneController {
       this.scene.remove(oldRig.root);
       disposeEntityRig(oldRig);
     }
-    const nextRig = buildEntityRig(ent, this.maxAnisotropy, this.isSoftwareGl);
+    const nextRig = this.createRig(ent);
     this.scene.add(nextRig.root);
     this.rigs.set(instanceId, nextRig);
     if (wasSelected) {
-      nextRig.selectionBox.visible = true;
+      nextRig.selectionBox.visible = this.gizmoEnabled && this.cameraMode === 'orbit';
       if (this.gizmoEnabled && this.cameraMode === 'orbit') {
         this.transformControls.attach(nextRig.root);
       }
@@ -1396,6 +1125,8 @@ export class AetherSceneController {
   }
 
   public resetCamera() {
+    this.framedIds = [];
+    this.camGoalPos = this.camGoalTarget = null;
     this.cameraMode = 'orbit';
     this.drivingId = null;
     this.orbitControls.enabled = true;
@@ -1619,7 +1350,7 @@ export class AetherSceneController {
       for (const turret of rig.roleMap['turret_yaw'] ?? []) {
         turret.rotation.y = Math.sin(t * 0.9) * 0.45;
       }
-      rig.content.position.y = Math.abs(Math.sin(t * 2.1)) * 0.18;
+      rig.content.position.y = rig.content.userData.groundOffset * ent.scale + Math.abs(Math.sin(t * 2.1)) * 0.18;
 
       // Subtle arena patrol arc
       if (this.appState === 'playing' && !this.drivingId) {
@@ -1633,9 +1364,9 @@ export class AetherSceneController {
       else r.rotation.y += dt * (ent.state.active ? 18 : 0);
     }
     if (mode === 'hover' && ent.state.active) {
-      rig.content.position.y = Math.sin(t * 1.8) * amp + 0.45;
+      rig.content.position.y = rig.content.userData.groundOffset * ent.scale + Math.sin(t * 1.8) * amp + 0.45;
     } else if (mode === 'bob' && ent.state.active) {
-      rig.content.position.y = Math.sin(t * 1.5) * amp;
+      rig.content.position.y = rig.content.userData.groundOffset * ent.scale + Math.sin(t * 1.5) * amp;
     } else if (mode === 'spin' && !rig.roleMap['rotor']?.length && ent.state.active) {
       rig.content.rotation.y += dt * amp;
     } else if (mode === 'sway' && ent.state.active) {
@@ -1728,7 +1459,6 @@ export class AetherSceneController {
 
     if (activeSim) {
       this.elapsed += simDt;
-      this.skyMat.uniforms.uTime.value = this.elapsed;
     }
 
     const input: InputControls = {
@@ -1827,7 +1557,8 @@ export class AetherSceneController {
           rig.root.rotation.set(ent.rotation[0], ent.rotation[1], ent.rotation[2]);
           rig.content.scale.setScalar(ent.scale);
         }
-        rig.shadowDisc.position.y = Math.max(0.02, -ent.position[1] + 0.02);
+        rig.shadowDisc.position.y = -ent.position[1] + 0.014;
+        rig.content.position.y = rig.content.userData.groundOffset * ent.scale;
         this.animateRigKinematics(ent, rig, simDt);
       }
     }
@@ -1850,9 +1581,6 @@ export class AetherSceneController {
     }
 
     this.updateParticles(rawDt);
-    if (this.dustPoints) {
-      this.dustPoints.rotation.y += rawDt * 0.015;
-    }
     this.audio.updateContinuous(drivenSpeed, drivenBoost, cncActive, this.appState !== 'playing');
 
     // Camera choreography
@@ -1907,8 +1635,8 @@ export class AetherSceneController {
         }
       }
       this.orbitControls.update();
-      if (this.camera.fov !== 50) {
-        this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, 50, Math.min(1, rawDt * 6));
+      if (this.camera.fov !== 40) {
+        this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, 40, Math.min(1, rawDt * 6));
         this.camera.updateProjectionMatrix();
       }
     }
@@ -1917,6 +1645,17 @@ export class AetherSceneController {
       this.camera.position.x += shakeX;
       this.camera.position.y += shakeY;
     }
+
+    // Concentrate shadow texels around the visible area.
+    const shadow = this.sunLight.shadow.camera;
+    const orbit = this.cameraMode === 'orbit' && this.appState !== 'title';
+    const look = orbit ? this.orbitControls.target : this.camera.position;
+    const extent = orbit ? Math.min(42, Math.max(6, Math.ceil(this.camera.position.distanceTo(look)))) : 32;
+    shadow.top = shadow.right = extent;
+    shadow.bottom = shadow.left = -extent;
+    shadow.updateProjectionMatrix();
+    this.sunLight.target.position.set(look.x, 0, look.z);
+    this.sunLight.position.copy(this.sunLight.target.position).addScaledVector(this.skyMat.uniforms.uSunDir.value, 70);
 
     // Render frame (Mono or Stereo Dual-Eye VR Preview!)
     if (this.stereoVR) {
@@ -2060,6 +1799,18 @@ export class AetherSceneController {
     this.rigs.clear();
     if (this.envRenderTarget) this.envRenderTarget.dispose();
     this.pmremGenerator.dispose();
+    this.disposeAirfield();
+    this.sunLight.shadow.dispose();
+    this.skyMat.uniforms.uSky.value.dispose();
+    this.skyDome.geometry.dispose();
+    this.skyMat.dispose();
+    this.orbitControls.dispose();
+    this.transformControls.dispose();
+    this.particleMesh.geometry.dispose();
+    (this.particleMesh.material as THREE.Material).dispose();
+    this.particleMesh.dispose();
+    this.composer?.passes.forEach(p => p.dispose());
+    this.composer?.dispose();
     this.renderer.dispose();
     if (this.renderer.domElement.parentNode) {
       this.renderer.domElement.parentNode.removeChild(this.renderer.domElement);
