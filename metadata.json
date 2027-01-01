@@ -1,0 +1,6 @@
+{
+  "name": "AetherForge 3D",
+  "description": "AI-powered real-time 3D creation sandbox with interactive physics, drivable machines, built-in scripting, multiplayer rooms, world marketplace, and WebXR VR immersion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
