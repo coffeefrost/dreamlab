@@ -22,3 +22,16 @@ resource limits and test deadline bound this proof; browser hosts need their
 own elapsed-time and memory caps and cancellation. Tests compare actual
 transfers against the original v2+dense baseline on frozen data graphs, not
 model output or rendered pixels.
+
+## Published research layout and results
+
+From `research/smc-evaluation` stage the exact dependencies next to a copy of this demo before running the test:
+```sh
+work=$(mktemp -d)
+mkdir -p "$work/graph-worker-demo"
+cp field-graph-v2.mjs field-mesh.core.mjs allocation-trial-01/field-graph-v3-scalar.mjs allocation-trial-01/field-mesh-dense-alloc.core.mjs blind-trial-01/withheld-object-{plans,receipt}.json "$work"/
+cp graph-worker-demo/*.mjs graph-worker-demo/independent-graph.json "$work/graph-worker-demo/"
+(cd "$work/graph-worker-demo" && node --test graph-worker.test.mjs)
+```
+
+Independent Node review reproduced eight actual transfers, both buffers detached in the sender, exact baseline arrays and all ten lifecycle checks. Triangle counts (16→32): stool 6128→26432, ladder 4576→21208, cactus 5680→22680, independent graph 2340→9748. A syntactically valid begin revision is consumed even when graph validation fails; retry with greater revision. Busy future revisions are not consumed. An enclosing graph box is not sufficient to guarantee padding or visible geometry. Grid-zero/boundary/empty errors remain explicit. Raw JSON duplicate keys are not detected after parsing, and host must bound incoming transfer and worker memory/timeout. Real browser, rendering and AI generation remain unverified. No production integration.
