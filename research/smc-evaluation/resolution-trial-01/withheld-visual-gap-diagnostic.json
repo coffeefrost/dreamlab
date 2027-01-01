@@ -1,0 +1,520 @@
+{
+  "classification": "independent finite diagnostic: positive analytic field but mesh inside by bidirectional projected ray parity",
+  "frozenMeshBounds": {
+    "min": [
+      -1.122000000000027,
+      -0.1730000000000143,
+      -1.0910000000000142
+    ],
+    "max": [
+      1.134000000000032,
+      2.8110000000000372,
+      1.1110000000000142
+    ],
+    "n": 32
+  },
+  "discrepancies": [
+    {
+      "point": [
+        -0.75,
+        0.81,
+        0
+      ],
+      "field": 0.009999999999999898,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.10641799830499617
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.1635517071908387
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.75,
+        0.82,
+        0
+      ],
+      "field": 0.019999999999999796,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09575886836611079
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11268975229161034
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.75,
+        0.83,
+        0
+      ],
+      "field": 0.015000000000000041,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.0850320858608774
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.09452153013720677
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.75,
+        0.84,
+        0
+      ],
+      "field": 0.005000000000000032,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.05920768711692829
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.076387816338187
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.65,
+        0.81,
+        0
+      ],
+      "field": 0.009999999999999898,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09413788512323806
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.1160672180109282
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.65,
+        0.82,
+        0
+      ],
+      "field": 0.019999999999999796,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.07957685582464462
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.09390382201536902
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.65,
+        0.83,
+        0
+      ],
+      "field": 0.024852969251846248,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.03488900519060569
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.051229740548391856
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.65,
+        0.84,
+        0
+      ],
+      "field": 0.015233508781024401,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.016041489315387535
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.009828700508233534
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.55,
+        0.81,
+        0
+      ],
+      "field": 0.009999999999999898,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.07988040981270539
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.10000594009118513
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.55,
+        0.82,
+        0
+      ],
+      "field": 0.019999999999999796,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.017563787394149117
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.028096282417401287
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.45,
+        0.81,
+        0
+      ],
+      "field": 0.009999999999999898,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09348630759331344
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11597002089384577
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.45,
+        0.82,
+        0
+      ],
+      "field": 0.019999999999999796,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.042929907564254056
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.0869745232642345
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.4,
+        0.81,
+        0
+      ],
+      "field": 0.009999999999999898,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.11529659682889545
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.1823948538419008
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.4,
+        0.82,
+        0
+      ],
+      "field": 0.019999999999999796,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09848819985472564
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11432696679081952
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.4,
+        0.83,
+        0
+      ],
+      "field": 0.017686830263992145,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.08044463852293668
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.08877923774035062
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.4,
+        0.84,
+        0
+      ],
+      "field": 0.012085896415832697,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.03491322944591767
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.04074686826611808
+        ]
+      }
+    }
+  ],
+  "perturbations": [
+    {
+      "point": [
+        -0.75001,
+        0.81999,
+        0
+      ],
+      "field": 0.01998999999999984,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09577019088548828
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11270867341943469
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.75001,
+        0.82,
+        0
+      ],
+      "field": 0.019999999999999796,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09575946410298311
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11269038570884175
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.75001,
+        0.8200099999999999,
+        0
+      ],
+      "field": 0.02000999999999975,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09574873732047792
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11267209799824882
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.75,
+        0.81999,
+        0
+      ],
+      "field": 0.01998999999999984,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09576959514861598
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11270804000220327
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.75,
+        0.82,
+        0
+      ],
+      "field": 0.019999999999999796,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09575886836611079
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11268975229161034
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.75,
+        0.8200099999999999,
+        0
+      ],
+      "field": 0.02000999999999975,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09574814158360562
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.1126714645810174
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.74999,
+        0.81999,
+        0
+      ],
+      "field": 0.01998999999999984,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09576899941174367
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11270740658497186
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.74999,
+        0.82,
+        0
+      ],
+      "field": 0.019999999999999796,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.09575827262923849
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11268911887437892
+        ]
+      }
+    },
+    {
+      "point": [
+        -0.74999,
+        0.8200099999999999,
+        0
+      ],
+      "field": 0.02000999999999975,
+      "positiveRay": {
+        "inside": true,
+        "crossings": [
+          0.0957475458467333
+        ]
+      },
+      "negativeRay": {
+        "inside": true,
+        "crossings": [
+          0.11267083116378598
+        ]
+      }
+    }
+  ]
+}
