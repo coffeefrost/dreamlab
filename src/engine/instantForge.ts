@@ -1,3 +1,5 @@
+import { identifyArchetype } from './archetypes.ts';
+import { buildLiftcraft } from './liftcraft.ts';
 import type {
   BlueprintAnimation,
   BlueprintAudio,
@@ -1151,7 +1153,7 @@ function buildUniversalForgeUnit(): ArchetypeBuildResult {
  * Modular hybrid enhancer: attaches real sculpted wings, cannons, spikes, or hover rings
  * if requested in the prompt and not already present on the base archetype.
  */
-function applyModularAttachments(promptLower: string, parts: BlueprintPart[]): BlueprintPart[] {
+export function applyModularAttachments(promptLower: string, parts: BlueprintPart[]): BlueprintPart[] {
   const out = [...parts];
   const hasPart = (re: RegExp) => out.some((p) => re.test(p.id) || re.test(p.name));
 
@@ -1194,7 +1196,10 @@ export function compileInstantBlueprint(rawPrompt: string): EntityBlueprint {
   const name = titleFromPrompt(prompt);
 
   let built: ArchetypeBuildResult;
-  if (/\b(formula\s*1|f1|indy\s*car|open\s*wheel|grand\s*prix)\b/.test(p)) {
+  const materialPalette = buildPalette(theme);
+  if (identifyArchetype(prompt) === 'vtol') {
+    built = buildLiftcraft(prompt, materialPalette);
+  } else if (/\b(formula\s*1|f1|indy\s*car|open\s*wheel|grand\s*prix)\b/.test(p)) {
     built = buildFormula1();
   } else if (/\b(jet|fighter|plane|aircraft|bomber|interceptor|stealth|f-22|f-35|x-wing|airplane)\b/.test(p)) {
     built = buildFighterJet();
@@ -1270,7 +1275,7 @@ export function compileInstantBlueprint(rawPrompt: string): EntityBlueprint {
     scale: Math.round(scale * 100) / 100,
     maxHp: built.maxHp,
     controlsHint: built.controlsHint,
-    materialPalette: buildPalette(theme),
+    materialPalette,
     parts,
     physics: built.physics,
     animation: built.animation,
