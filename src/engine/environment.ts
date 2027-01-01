@@ -111,7 +111,7 @@ export function airfield(scene: THREE.Scene, aniso: number, reduced: boolean) {
     `).replace('#include <roughnessmap_fragment>', `
       #include <roughnessmap_fragment>
       #ifdef USE_MAP
-        roughnessFactor = clamp(roughnessFactor + .13 - .29*wet + .06*seam, .24, .91);
+        roughnessFactor = clamp(roughnessFactor + .18 - .17*wet + .06*seam, .46, .95);
       #endif
     `);
   };

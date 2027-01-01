@@ -197,7 +197,7 @@ export class AetherSceneController {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.04;
-    this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    this.renderer.setPixelRatio(this.isSoftwareGl ? Math.min(1, 960 / Math.max(width,height)) : Math.min(window.devicePixelRatio, 1.75));
     this.renderer.setSize(width, height);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -237,7 +237,7 @@ export class AetherSceneController {
 
     this.sunLight = new THREE.DirectionalLight('#FFA75C', 2.95);
     this.sunLight.castShadow = true;
-    const resolution = this.isSoftwareGl ? 1024 : 2048;
+    const resolution = this.isSoftwareGl ? 512 : 2048;
     this.sunLight.shadow.mapSize.set(resolution, resolution);
     this.sunLight.shadow.camera.near = 1;
     this.sunLight.shadow.camera.far = 140;

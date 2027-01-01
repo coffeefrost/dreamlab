@@ -960,7 +960,7 @@ function buildArchitecture(prompt: string): ArchetypeBuildResult {
       ],
     };
   }
-  if (/\b(skyscraper|tower|highrise|city)\b/i.test(prompt)) {
+  if (/\b(building|skyscraper|tower|highrise|city)\b/i.test(prompt)) {
     return {
       category: 'structure',
       description: 'Modern glass skyscraper tower with stepped setbacks, illuminated floor bands, and rooftop spire beacon.',

@@ -1,3 +1,4 @@
+import {articulate} from './relationships.ts';
 import {fitModules} from './composition.ts';
 import type {BlueprintMaterialDef as Material, BlueprintPart as Part, EntityBlueprint, GameRules} from '../shared/types.ts';
 import {ARCHETYPES, identifyArchetype, type ArchetypeKey} from './archetypes.ts';
@@ -108,7 +109,11 @@ interface Group {
 function parse(prompt:string, edit:boolean) {
   const rules: Partial<GameRules> = {};
   const environment: string[] = [];
-  const source = prompt.toLowerCase().replace(/\bstrapped\b/g,'strap').replace(/\bjet engines?\b/g,'rocket engine')
+  let ride: string | undefined;
+  const source = prompt.toLowerCase()
+    .replace(/\b(?:and\s+)?(?:it(?:'s|’s| is)\s+)?(?:riding|rides|driving|drives)\s+(?:on\s+)?(?:a |an |the )?([^,;]+?)(?=\s+(?:and|playing|with|holding)\b|[,;]|$)/,(_,name:string)=>{
+      ride=name.trim();return ' ';
+    }).replace(/\bstrapped\b/g,'strap').replace(/\bjet engines?\b/g,'rocket engine')
     .replace(/\b(?:dust storm|sunset|dusk|sunrise|dawn|noon|day|night|midnight|overcast|cloudy)\b/g,word=>{
       Object.assign(rules,settings[word]); environment.push(word); return ' ';
     })
@@ -172,7 +177,7 @@ function parse(prompt:string, edit:boolean) {
     const count = g.terms.find(t=>t.kind==='count'&&!t.feature);
     if (count && !edit) g.count = numberOf(count.word)!;
   }
-  return {groups,environment,rules};
+  return {groups,environment,rules,ride};
 }
 
 function surface(t:Term, base:Material): Material {
@@ -263,6 +268,13 @@ function inspect(t:Term,item:SceneItem,reference?:EntityBlueprint): [boolean,str
   if (t.kind==='feature') return [t.negative ? !parts.length : !!parts.length,
     parts.slice(0,2).map(p=>p.name).join(', ') || 'No matching parts'];
   if (/^(drivable|driveable)$/.test(t.word)) return [bp.physics.isDrivable,'Driving controls '+(bp.physics.isDrivable?'enabled':'unavailable')];
+  if(t.word==='top'){
+    const eyes=bp.parts.filter(p=>p.id.startsWith('eye_'));
+    const high=Math.max(...bp.parts.filter(p=>!p.parentId).map(p=>p.position[1]));
+    return [eyes.length>0 && eyes.every(p=>p.position[1]>=high*.55),'Eye height relative to the upper structure'];
+  }
+  if(t.word==='trumpet')return [bp.parts.some(p=>p.id==='trumpet_bell'),'Bell, tuning slide and valves'];
+  if(t.word==='playing')return [false,'Playing pose only · sound and fingering unverified'];
   const found=bp.parts.find(p=>signal(p).split(' ').includes(t.word));
   return [false,found ? 'Named on '+found.name+' · appearance unverified' : 'No structural check for this word'];
 }
@@ -314,6 +326,13 @@ function audit(plan:ReturnType<typeof parse>,items:SceneItem[],options:{target?:
     const ok=Object.entries(expected).every(([k,v])=>options.rules?.[k as keyof GameRules]===v);
     check('environment',phrase,ok,ok?'Scene lighting and weather':'Check scene lighting and weather');
   }
+  if (plan.ride) {
+    const vehicle=items[0]?.blueprint;
+    const mounted=vehicle?.parts.filter(p=>p.id.startsWith('ride_'))??[];
+    const expected=compileInstantBlueprint(plan.ride);
+    const ok=!!vehicle?.physics.isDrivable && expected.parts.every(p=>mounted.some(a=>a.id==='ride_'+p.id));
+    check('relation','riding '+plan.ride,ok,ok?'Mounted on '+mounted.length+' vehicle parts with driving controls':'No compatible drivable mount');
+  }
   const invalid=bodies.find(b=>b.error || !b.position.every(Number.isFinite));
   const collision=bodies.some((b,i)=>bodies.slice(i+1).some(other=>overlap(b,other)));
   const issue=invalid ? invalid.error ?? 'Invalid placement' : collision ? 'Estimated object bounds overlap'
@@ -354,7 +373,9 @@ export function compileScene(prompt:string,options:SceneOptions={}) {
         bp.scale=ref.scale;
       }
       else if (bp.materialPalette.length>=7) bp.parts=applyModularAttachments(g.text,bp.parts);
+      const carrier=i===0 && plan.ride ? compileInstantBlueprint(plan.ride) : undefined;
       fitModules(bp,g.text);
+      articulate(bp,g.text,carrier?.physics.isDrivable?carrier:undefined);
       apply(bp,g.terms);
       const changed=!options.target || JSON.stringify(bp)!==JSON.stringify(options.target);
       const count=Math.min(available,g.count);
