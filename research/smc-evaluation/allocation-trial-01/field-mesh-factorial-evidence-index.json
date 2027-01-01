@@ -1,0 +1,1902 @@
+{
+  "field-mesh-factorial-timing-cactus32.json": {
+    "sha256": "a6294843367ba64eceb648457a15af3f1a7eac3eceaf3589ac0fc14ab56b2056",
+    "bytes": 9758,
+    "receipt": {
+      "classification": "observed CPU compile+extract timings on fixed finite fixtures; exact output parity only; no universal speed/causal/memory/renderer claims",
+      "id": "cactus32",
+      "bounds": {
+        "min": [
+          -1.122000000000027,
+          -0.1730000000000143,
+          -1.0910000000000142
+        ],
+        "max": [
+          1.134000000000032,
+          2.8110000000000372,
+          1.1110000000000142
+        ],
+        "n": 32
+      },
+      "node": "v24.24.0",
+      "sourceHashes": {
+        "v2": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "v3": "af25d913edc4a2267bc718f543dc98b1e9bf6e33a79e8549ef6dab098275b74e",
+        "dense": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "alloc": "06fcd7b02327172076189c1f620c034d394f6b810ba8b07ced44aae50b68c84f",
+        "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "protocol": "one warm cycle (k+3)%4, five measured cycles start=(k+j)%4, cyclic ABCD, identical counted callback wrappers, inspect/array equality outside timer; joint peak process RSS",
+      "combinations": {
+        "A": "v2+dense",
+        "B": "v3scalar+dense",
+        "C": "v2+dense-alloc",
+        "D": "v3scalar+dense-alloc"
+      },
+      "cycles": [
+        {
+          "order": [
+            "D",
+            "A",
+            "B",
+            "C"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 206.2347960000002,
+              "extractMs": 205.976005,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 128.26610599999958,
+              "extractMs": 127.87964099999999,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 156.74589499999956,
+              "extractMs": 156.3626250000002,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 123.02637800000002,
+              "extractMs": 122.66125599999987,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -37.80578811734589,
+            "C": -23.99638759310072,
+            "D": -40.346449587488664
+          },
+          "positionsHash": "a8f948ddeffb8c26a3f597e53befc6fd97ba296aa85870723f838ad724447325",
+          "indicesHash": "e66404bddf9f469915789abdbb222667a0ca8c0cf581596f45fb6f058c04ef9d",
+          "bytes": 408240,
+          "topologyEqual": true,
+          "euler": [
+            0
+          ]
+        },
+        {
+          "order": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 221.47752800000035,
+              "extractMs": 221.2921779999997,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 137.82279500000004,
+              "extractMs": 136.99019499999986,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 132.42762100000027,
+              "extractMs": 132.16692699999976,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 104.47909200000004,
+              "extractMs": 104.27506399999993,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -37.77120584441423,
+            "C": -40.207197454362024,
+            "D": -52.826323761388615
+          },
+          "positionsHash": "a8f948ddeffb8c26a3f597e53befc6fd97ba296aa85870723f838ad724447325",
+          "indicesHash": "e66404bddf9f469915789abdbb222667a0ca8c0cf581596f45fb6f058c04ef9d",
+          "bytes": 408240,
+          "topologyEqual": true,
+          "euler": [
+            0
+          ]
+        },
+        {
+          "order": [
+            "B",
+            "C",
+            "D",
+            "A"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 128.77969200000007,
+              "extractMs": 127.99894099999983,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 132.68121500000007,
+              "extractMs": 132.31261799999993,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 133.9079059999999,
+              "extractMs": 133.61530300000004,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 54.76763299999993,
+              "extractMs": 54.437594000000445,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": 3.0296104451003,
+            "C": 3.982160479153686,
+            "D": -57.47184035818326
+          },
+          "positionsHash": "a8f948ddeffb8c26a3f597e53befc6fd97ba296aa85870723f838ad724447325",
+          "indicesHash": "e66404bddf9f469915789abdbb222667a0ca8c0cf581596f45fb6f058c04ef9d",
+          "bytes": 408240,
+          "topologyEqual": true,
+          "euler": [
+            0
+          ]
+        },
+        {
+          "order": [
+            "C",
+            "D",
+            "A",
+            "B"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 129.41934000000037,
+              "extractMs": 129.0105020000001,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 97.88399200000003,
+              "extractMs": 97.5364069999996,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 121.62216900000021,
+              "extractMs": 121.38714299999992,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 64.05292599999939,
+              "extractMs": 63.76636299999973,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -24.366797110849312,
+            "C": -6.0247340157971285,
+            "D": -50.50745429547145
+          },
+          "positionsHash": "a8f948ddeffb8c26a3f597e53befc6fd97ba296aa85870723f838ad724447325",
+          "indicesHash": "e66404bddf9f469915789abdbb222667a0ca8c0cf581596f45fb6f058c04ef9d",
+          "bytes": 408240,
+          "topologyEqual": true,
+          "euler": [
+            0
+          ]
+        },
+        {
+          "order": [
+            "D",
+            "A",
+            "B",
+            "C"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 165.85733100000016,
+              "extractMs": 165.6557759999996,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 93.13853800000015,
+              "extractMs": 92.91792400000031,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 122.13128299999971,
+              "extractMs": 121.72651100000076,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 118.76440900000034,
+              "extractMs": 118.51212699999996,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -43.844183770206655,
+            "C": -26.363651058632076,
+            "D": -28.39363307974597
+          },
+          "positionsHash": "a8f948ddeffb8c26a3f597e53befc6fd97ba296aa85870723f838ad724447325",
+          "indicesHash": "e66404bddf9f469915789abdbb222667a0ca8c0cf581596f45fb6f058c04ef9d",
+          "bytes": 408240,
+          "topologyEqual": true,
+          "euler": [
+            0
+          ]
+        }
+      ],
+      "rssBefore": 39657472,
+      "warmup": {
+        "order": [
+          "C",
+          "D",
+          "A",
+          "B"
+        ],
+        "times": {
+          "A": {
+            "elapsedMs": 243.877566,
+            "extractMs": 243.092128,
+            "fieldCalls": 35937
+          },
+          "B": {
+            "elapsedMs": 237.92122300000005,
+            "extractMs": 237.46518400000002,
+            "fieldCalls": 35937
+          },
+          "C": {
+            "elapsedMs": 223.470575,
+            "extractMs": 219.947516,
+            "fieldCalls": 35937
+          },
+          "D": {
+            "elapsedMs": 114.84439000000003,
+            "extractMs": 113.04586899999993,
+            "fieldCalls": 35937
+          }
+        },
+        "relativePct": {
+          "A": 0,
+          "B": -2.442349699356909,
+          "C": -8.367719645028771,
+          "D": -52.90899778784899
+        },
+        "positionsHash": "a8f948ddeffb8c26a3f597e53befc6fd97ba296aa85870723f838ad724447325",
+        "indicesHash": "e66404bddf9f469915789abdbb222667a0ca8c0cf581596f45fb6f058c04ef9d",
+        "bytes": 408240,
+        "topologyEqual": true,
+        "euler": [
+          0
+        ]
+      },
+      "summary": {
+        "A": {
+          "elapsedMs": {
+            "min": 128.77969200000007,
+            "p50": 165.85733100000016,
+            "max": 221.47752800000035
+          },
+          "extractMs": {
+            "min": 127.99894099999983,
+            "p50": 165.6557759999996,
+            "max": 221.2921779999997
+          },
+          "pairedRelativePct": {
+            "min": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "faster": 0,
+          "equal": 5,
+          "slower": 0,
+          "fieldCalls": 35937
+        },
+        "B": {
+          "elapsedMs": {
+            "min": 93.13853800000015,
+            "p50": 128.26610599999958,
+            "max": 137.82279500000004
+          },
+          "extractMs": {
+            "min": 92.91792400000031,
+            "p50": 127.87964099999999,
+            "max": 136.99019499999986
+          },
+          "pairedRelativePct": {
+            "min": -43.844183770206655,
+            "p50": -37.77120584441423,
+            "max": 3.0296104451003
+          },
+          "faster": 4,
+          "equal": 0,
+          "slower": 1,
+          "fieldCalls": 35937
+        },
+        "C": {
+          "elapsedMs": {
+            "min": 121.62216900000021,
+            "p50": 132.42762100000027,
+            "max": 156.74589499999956
+          },
+          "extractMs": {
+            "min": 121.38714299999992,
+            "p50": 132.16692699999976,
+            "max": 156.3626250000002
+          },
+          "pairedRelativePct": {
+            "min": -40.207197454362024,
+            "p50": -23.99638759310072,
+            "max": 3.982160479153686
+          },
+          "faster": 4,
+          "equal": 0,
+          "slower": 1,
+          "fieldCalls": 35937
+        },
+        "D": {
+          "elapsedMs": {
+            "min": 54.76763299999993,
+            "p50": 104.47909200000004,
+            "max": 123.02637800000002
+          },
+          "extractMs": {
+            "min": 54.437594000000445,
+            "p50": 104.27506399999993,
+            "max": 122.66125599999987
+          },
+          "pairedRelativePct": {
+            "min": -57.47184035818326,
+            "p50": -50.50745429547145,
+            "max": -28.39363307974597
+          },
+          "faster": 5,
+          "equal": 0,
+          "slower": 0,
+          "fieldCalls": 35937
+        }
+      },
+      "pass": true,
+      "totalMs": 5944.140969,
+      "rssAfter": 361095168,
+      "peakRssKiB": 377088
+    }
+  },
+  "field-mesh-factorial-timing-ladder32.json": {
+    "sha256": "dfb3046f443d628f2ddbaeffc5efacbbbac9793acce42dd381c27406ff584918",
+    "bytes": 9701,
+    "receipt": {
+      "classification": "observed CPU compile+extract timings on fixed finite fixtures; exact output parity only; no universal speed/causal/memory/renderer claims",
+      "id": "ladder32",
+      "bounds": {
+        "min": [
+          -1.137,
+          -0.1697605411900014,
+          -1.3002012300256183
+        ],
+        "max": [
+          1.149,
+          2.881,
+          1.3202012300256183
+        ],
+        "n": 32
+      },
+      "node": "v24.24.0",
+      "sourceHashes": {
+        "v2": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "v3": "af25d913edc4a2267bc718f543dc98b1e9bf6e33a79e8549ef6dab098275b74e",
+        "dense": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "alloc": "06fcd7b02327172076189c1f620c034d394f6b810ba8b07ced44aae50b68c84f",
+        "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "protocol": "one warm cycle (k+3)%4, five measured cycles start=(k+j)%4, cyclic ABCD, identical counted callback wrappers, inspect/array equality outside timer; joint peak process RSS",
+      "combinations": {
+        "A": "v2+dense",
+        "B": "v3scalar+dense",
+        "C": "v2+dense-alloc",
+        "D": "v3scalar+dense-alloc"
+      },
+      "cycles": [
+        {
+          "order": [
+            "C",
+            "D",
+            "A",
+            "B"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 358.1897079999999,
+              "extractMs": 357.2394089999998,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 263.9195020000002,
+              "extractMs": 262.02819,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 404.84727699999985,
+              "extractMs": 404.50820399999975,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 201.64316899999994,
+              "extractMs": 201.25255899999956,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -26.31851331697105,
+            "C": 13.025937920025324,
+            "D": -43.70492381651569
+          },
+          "positionsHash": "848074dc53ed3c9d2ad49d9e6472dc0c93a3c7fd23e93c19e01513c5602abbe6",
+          "indicesHash": "c60dcd578b5fc18252178755e80083bdd37cc4e160ef7ceb4ce1a538416170c3",
+          "bytes": 381696,
+          "topologyEqual": true,
+          "euler": [
+            -4
+          ]
+        },
+        {
+          "order": [
+            "D",
+            "A",
+            "B",
+            "C"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 240.2838899999997,
+              "extractMs": 239.91702499999974,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 124.42448499999955,
+              "extractMs": 124.02429000000029,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 258.7093789999999,
+              "extractMs": 256.62448399999994,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 120.68499199999951,
+              "extractMs": 120.21109499999966,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -48.21771655186717,
+            "C": 7.668216541691672,
+            "D": -49.77399774907936
+          },
+          "positionsHash": "848074dc53ed3c9d2ad49d9e6472dc0c93a3c7fd23e93c19e01513c5602abbe6",
+          "indicesHash": "c60dcd578b5fc18252178755e80083bdd37cc4e160ef7ceb4ce1a538416170c3",
+          "bytes": 381696,
+          "topologyEqual": true,
+          "euler": [
+            -4
+          ]
+        },
+        {
+          "order": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 224.4951719999999,
+              "extractMs": 224.2267350000002,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 95.97610499999973,
+              "extractMs": 95.53553899999952,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 267.95402600000034,
+              "extractMs": 267.7358459999996,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 78.41737899999953,
+              "extractMs": 78.06166099999973,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -57.248031596866696,
+            "C": 19.358480457655652,
+            "D": -65.06945859842386
+          },
+          "positionsHash": "848074dc53ed3c9d2ad49d9e6472dc0c93a3c7fd23e93c19e01513c5602abbe6",
+          "indicesHash": "c60dcd578b5fc18252178755e80083bdd37cc4e160ef7ceb4ce1a538416170c3",
+          "bytes": 381696,
+          "topologyEqual": true,
+          "euler": [
+            -4
+          ]
+        },
+        {
+          "order": [
+            "B",
+            "C",
+            "D",
+            "A"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 323.7433339999998,
+              "extractMs": 323.5633710000002,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 133.74476700000014,
+              "extractMs": 133.5494520000002,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 179.52848399999948,
+              "extractMs": 179.17180499999995,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 90.53455699999995,
+              "extractMs": 90.250137,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -58.68802444593339,
+            "C": -44.546044614466226,
+            "D": -72.0350822729218
+          },
+          "positionsHash": "848074dc53ed3c9d2ad49d9e6472dc0c93a3c7fd23e93c19e01513c5602abbe6",
+          "indicesHash": "c60dcd578b5fc18252178755e80083bdd37cc4e160ef7ceb4ce1a538416170c3",
+          "bytes": 381696,
+          "topologyEqual": true,
+          "euler": [
+            -4
+          ]
+        },
+        {
+          "order": [
+            "C",
+            "D",
+            "A",
+            "B"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 267.2711739999995,
+              "extractMs": 266.7605510000012,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 81.1536300000007,
+              "extractMs": 80.94044699999904,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 593.6754099999998,
+              "extractMs": 593.5099989999999,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 91.21331500000088,
+              "extractMs": 91.02993699999934,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -69.6362204777082,
+            "C": 122.12474361339127,
+            "D": -65.87237088276454
+          },
+          "positionsHash": "848074dc53ed3c9d2ad49d9e6472dc0c93a3c7fd23e93c19e01513c5602abbe6",
+          "indicesHash": "c60dcd578b5fc18252178755e80083bdd37cc4e160ef7ceb4ce1a538416170c3",
+          "bytes": 381696,
+          "topologyEqual": true,
+          "euler": [
+            -4
+          ]
+        }
+      ],
+      "rssBefore": 39526400,
+      "warmup": {
+        "order": [
+          "B",
+          "C",
+          "D",
+          "A"
+        ],
+        "times": {
+          "A": {
+            "elapsedMs": 343.59684300000004,
+            "extractMs": 343.0716380000001,
+            "fieldCalls": 35937
+          },
+          "B": {
+            "elapsedMs": 427.193303,
+            "extractMs": 420.87620400000003,
+            "fieldCalls": 35937
+          },
+          "C": {
+            "elapsedMs": 567.5816219999999,
+            "extractMs": 565.135652,
+            "fieldCalls": 35937
+          },
+          "D": {
+            "elapsedMs": 160.41247199999998,
+            "extractMs": 159.87983099999997,
+            "fieldCalls": 35937
+          }
+        },
+        "relativePct": {
+          "A": 0,
+          "B": 24.329810271277715,
+          "C": 65.1882529083656,
+          "D": -53.3137526528438
+        },
+        "positionsHash": "848074dc53ed3c9d2ad49d9e6472dc0c93a3c7fd23e93c19e01513c5602abbe6",
+        "indicesHash": "c60dcd578b5fc18252178755e80083bdd37cc4e160ef7ceb4ce1a538416170c3",
+        "bytes": 381696,
+        "topologyEqual": true,
+        "euler": [
+          -4
+        ]
+      },
+      "summary": {
+        "A": {
+          "elapsedMs": {
+            "min": 224.4951719999999,
+            "p50": 267.2711739999995,
+            "max": 358.1897079999999
+          },
+          "extractMs": {
+            "min": 224.2267350000002,
+            "p50": 266.7605510000012,
+            "max": 357.2394089999998
+          },
+          "pairedRelativePct": {
+            "min": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "faster": 0,
+          "equal": 5,
+          "slower": 0,
+          "fieldCalls": 35937
+        },
+        "B": {
+          "elapsedMs": {
+            "min": 81.1536300000007,
+            "p50": 124.42448499999955,
+            "max": 263.9195020000002
+          },
+          "extractMs": {
+            "min": 80.94044699999904,
+            "p50": 124.02429000000029,
+            "max": 262.02819
+          },
+          "pairedRelativePct": {
+            "min": -69.6362204777082,
+            "p50": -57.248031596866696,
+            "max": -26.31851331697105
+          },
+          "faster": 5,
+          "equal": 0,
+          "slower": 0,
+          "fieldCalls": 35937
+        },
+        "C": {
+          "elapsedMs": {
+            "min": 179.52848399999948,
+            "p50": 267.95402600000034,
+            "max": 593.6754099999998
+          },
+          "extractMs": {
+            "min": 179.17180499999995,
+            "p50": 267.7358459999996,
+            "max": 593.5099989999999
+          },
+          "pairedRelativePct": {
+            "min": -44.546044614466226,
+            "p50": 13.025937920025324,
+            "max": 122.12474361339127
+          },
+          "faster": 1,
+          "equal": 0,
+          "slower": 4,
+          "fieldCalls": 35937
+        },
+        "D": {
+          "elapsedMs": {
+            "min": 78.41737899999953,
+            "p50": 91.21331500000088,
+            "max": 201.64316899999994
+          },
+          "extractMs": {
+            "min": 78.06166099999973,
+            "p50": 91.02993699999934,
+            "max": 201.25255899999956
+          },
+          "pairedRelativePct": {
+            "min": -72.0350822729218,
+            "p50": -65.06945859842386,
+            "max": -43.70492381651569
+          },
+          "faster": 5,
+          "equal": 0,
+          "slower": 0,
+          "fieldCalls": 35937
+        }
+      },
+      "pass": true,
+      "totalMs": 9405.792537000001,
+      "rssAfter": 368922624,
+      "peakRssKiB": 394520
+    }
+  },
+  "field-mesh-factorial-timing-sphere32.json": {
+    "sha256": "d1843c6382fd830dd0b07e0f01a5da7cf814cdc0c0bc9e30959fd9b048e67928",
+    "bytes": 9601,
+    "receipt": {
+      "classification": "observed CPU compile+extract timings on fixed finite fixtures; exact output parity only; no universal speed/causal/memory/renderer claims",
+      "id": "sphere32",
+      "bounds": {
+        "min": [
+          -1.91,
+          -1.83,
+          -1.77
+        ],
+        "max": [
+          1.86,
+          1.92,
+          1.97
+        ],
+        "n": 32
+      },
+      "node": "v24.24.0",
+      "sourceHashes": {
+        "v2": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "v3": "af25d913edc4a2267bc718f543dc98b1e9bf6e33a79e8549ef6dab098275b74e",
+        "dense": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "alloc": "06fcd7b02327172076189c1f620c034d394f6b810ba8b07ced44aae50b68c84f",
+        "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "protocol": "one warm cycle (k+3)%4, five measured cycles start=(k+j)%4, cyclic ABCD, identical counted callback wrappers, inspect/array equality outside timer; joint peak process RSS",
+      "combinations": {
+        "A": "v2+dense",
+        "B": "v3scalar+dense",
+        "C": "v2+dense-alloc",
+        "D": "v3scalar+dense-alloc"
+      },
+      "cycles": [
+        {
+          "order": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 152.43875000000003,
+              "extractMs": 152.27831700000002,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 102.264453,
+              "extractMs": 102.09044000000017,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 229.077808,
+              "extractMs": 228.94837200000006,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 95.08215599999994,
+              "extractMs": 94.75291799999991,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -32.91439807791655,
+            "C": 50.275312543562556,
+            "D": -37.62599339078815
+          },
+          "positionsHash": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesHash": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "bytes": 147192,
+          "topologyEqual": true,
+          "euler": [
+            2
+          ]
+        },
+        {
+          "order": [
+            "B",
+            "C",
+            "D",
+            "A"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 125.646119,
+              "extractMs": 125.4584249999998,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 148.28025800000023,
+              "extractMs": 148.143141,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 128.90373199999976,
+              "extractMs": 128.7247910000001,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 114.885628,
+              "extractMs": 114.78172100000029,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": 18.014196682032203,
+            "C": 2.5926889154449446,
+            "D": -8.564125247672793
+          },
+          "positionsHash": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesHash": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "bytes": 147192,
+          "topologyEqual": true,
+          "euler": [
+            2
+          ]
+        },
+        {
+          "order": [
+            "C",
+            "D",
+            "A",
+            "B"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 161.6786000000002,
+              "extractMs": 161.5996299999997,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 121.52513399999998,
+              "extractMs": 121.37676999999985,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 186.46708900000021,
+              "extractMs": 186.37794500000018,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 60.80864199999996,
+              "extractMs": 60.66318199999978,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -24.835362255734626,
+            "C": 15.331954259871125,
+            "D": -62.389183231423395
+          },
+          "positionsHash": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesHash": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "bytes": 147192,
+          "topologyEqual": true,
+          "euler": [
+            2
+          ]
+        },
+        {
+          "order": [
+            "D",
+            "A",
+            "B",
+            "C"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 112.82407999999987,
+              "extractMs": 112.61533400000008,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 85.0746549999999,
+              "extractMs": 84.97631700000011,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 72.87373600000001,
+              "extractMs": 72.73828099999992,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 55.28243999999995,
+              "extractMs": 55.21489700000029,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -24.595303591219185,
+            "C": -35.409412600572416,
+            "D": -51.001204707363875
+          },
+          "positionsHash": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesHash": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "bytes": 147192,
+          "topologyEqual": true,
+          "euler": [
+            2
+          ]
+        },
+        {
+          "order": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 91.01085199999943,
+              "extractMs": 90.948038,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 80.87386100000003,
+              "extractMs": 80.77875700000004,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 72.38019199999962,
+              "extractMs": 72.24032100000022,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 57.88356300000032,
+              "extractMs": 57.58027399999992,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -11.13822228584286,
+            "C": -20.47081154673722,
+            "D": -36.399273572342025
+          },
+          "positionsHash": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesHash": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "bytes": 147192,
+          "topologyEqual": true,
+          "euler": [
+            2
+          ]
+        }
+      ],
+      "rssBefore": 39395328,
+      "warmup": {
+        "order": [
+          "D",
+          "A",
+          "B",
+          "C"
+        ],
+        "times": {
+          "A": {
+            "elapsedMs": 192.37848300000002,
+            "extractMs": 190.57080799999994,
+            "fieldCalls": 35937
+          },
+          "B": {
+            "elapsedMs": 169.16765499999997,
+            "extractMs": 169.044169,
+            "fieldCalls": 35937
+          },
+          "C": {
+            "elapsedMs": 143.46925499999998,
+            "extractMs": 143.34112100000004,
+            "fieldCalls": 35937
+          },
+          "D": {
+            "elapsedMs": 198.523771,
+            "extractMs": 192.92846500000002,
+            "fieldCalls": 35937
+          }
+        },
+        "relativePct": {
+          "A": 0,
+          "B": -12.065189223890513,
+          "C": -25.42343989686208,
+          "D": 3.194373873922269
+        },
+        "positionsHash": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+        "indicesHash": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+        "bytes": 147192,
+        "topologyEqual": true,
+        "euler": [
+          2
+        ]
+      },
+      "summary": {
+        "A": {
+          "elapsedMs": {
+            "min": 91.01085199999943,
+            "p50": 125.646119,
+            "max": 161.6786000000002
+          },
+          "extractMs": {
+            "min": 90.948038,
+            "p50": 125.4584249999998,
+            "max": 161.5996299999997
+          },
+          "pairedRelativePct": {
+            "min": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "faster": 0,
+          "equal": 5,
+          "slower": 0,
+          "fieldCalls": 35937
+        },
+        "B": {
+          "elapsedMs": {
+            "min": 80.87386100000003,
+            "p50": 102.264453,
+            "max": 148.28025800000023
+          },
+          "extractMs": {
+            "min": 80.77875700000004,
+            "p50": 102.09044000000017,
+            "max": 148.143141
+          },
+          "pairedRelativePct": {
+            "min": -32.91439807791655,
+            "p50": -24.595303591219185,
+            "max": 18.014196682032203
+          },
+          "faster": 4,
+          "equal": 0,
+          "slower": 1,
+          "fieldCalls": 35937
+        },
+        "C": {
+          "elapsedMs": {
+            "min": 72.38019199999962,
+            "p50": 128.90373199999976,
+            "max": 229.077808
+          },
+          "extractMs": {
+            "min": 72.24032100000022,
+            "p50": 128.7247910000001,
+            "max": 228.94837200000006
+          },
+          "pairedRelativePct": {
+            "min": -35.409412600572416,
+            "p50": 2.5926889154449446,
+            "max": 50.275312543562556
+          },
+          "faster": 2,
+          "equal": 0,
+          "slower": 3,
+          "fieldCalls": 35937
+        },
+        "D": {
+          "elapsedMs": {
+            "min": 55.28243999999995,
+            "p50": 60.80864199999996,
+            "max": 114.885628
+          },
+          "extractMs": {
+            "min": 55.21489700000029,
+            "p50": 60.66318199999978,
+            "max": 114.78172100000029
+          },
+          "pairedRelativePct": {
+            "min": -62.389183231423395,
+            "p50": -37.62599339078815,
+            "max": -8.564125247672793
+          },
+          "faster": 5,
+          "equal": 0,
+          "slower": 0,
+          "fieldCalls": 35937
+        }
+      },
+      "pass": true,
+      "totalMs": 4356.740973000001,
+      "rssAfter": 226676736,
+      "peakRssKiB": 221364
+    }
+  },
+  "field-mesh-factorial-timing-stool32.json": {
+    "sha256": "8e0f0dad82fee773a22ffe4aa783b7a553f957c1a83396b5ca8147895f26fea7",
+    "bytes": 9721,
+    "receipt": {
+      "classification": "observed CPU compile+extract timings on fixed finite fixtures; exact output parity only; no universal speed/causal/memory/renderer claims",
+      "id": "stool32",
+      "bounds": {
+        "min": [
+          -1.637,
+          -0.173,
+          -1.191
+        ],
+        "max": [
+          1.649,
+          2.0309999999999997,
+          1.211
+        ],
+        "n": 32
+      },
+      "node": "v24.24.0",
+      "sourceHashes": {
+        "v2": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "v3": "af25d913edc4a2267bc718f543dc98b1e9bf6e33a79e8549ef6dab098275b74e",
+        "dense": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "alloc": "06fcd7b02327172076189c1f620c034d394f6b810ba8b07ced44aae50b68c84f",
+        "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "protocol": "one warm cycle (k+3)%4, five measured cycles start=(k+j)%4, cyclic ABCD, identical counted callback wrappers, inspect/array equality outside timer; joint peak process RSS",
+      "combinations": {
+        "A": "v2+dense",
+        "B": "v3scalar+dense",
+        "C": "v2+dense-alloc",
+        "D": "v3scalar+dense-alloc"
+      },
+      "cycles": [
+        {
+          "order": [
+            "B",
+            "C",
+            "D",
+            "A"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 221.5665799999997,
+              "extractMs": 221.28965000000017,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 200.92548199999965,
+              "extractMs": 200.67311100000006,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 147.74338899999975,
+              "extractMs": 147.60247499999969,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 67.52588100000003,
+              "extractMs": 67.39758700000039,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -9.315979873860076,
+            "C": -33.318739225022135,
+            "D": -69.52343579974917
+          },
+          "positionsHash": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesHash": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "bytes": 475800,
+          "topologyEqual": true,
+          "euler": [
+            2
+          ]
+        },
+        {
+          "order": [
+            "C",
+            "D",
+            "A",
+            "B"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 225.2240029999998,
+              "extractMs": 225.10575299999982,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 104.65666899999997,
+              "extractMs": 103.99458700000014,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 175.28330700000015,
+              "extractMs": 175.12633899999992,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 87.09418800000003,
+              "extractMs": 86.78545000000031,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -53.53218679804743,
+            "C": -22.173789354059082,
+            "D": -61.329970678125235
+          },
+          "positionsHash": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesHash": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "bytes": 475800,
+          "topologyEqual": true,
+          "euler": [
+            2
+          ]
+        },
+        {
+          "order": [
+            "D",
+            "A",
+            "B",
+            "C"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 166.73496700000032,
+              "extractMs": 166.50238499999978,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 83.30654200000026,
+              "extractMs": 83.21709700000065,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 172.13990000000013,
+              "extractMs": 171.98954199999935,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 75.21311199999946,
+              "extractMs": 75.13195899999937,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -50.0365499217689,
+            "C": 3.241631372979964,
+            "D": -54.890618714669905
+          },
+          "positionsHash": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesHash": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "bytes": 475800,
+          "topologyEqual": true,
+          "euler": [
+            2
+          ]
+        },
+        {
+          "order": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 195.11640800000077,
+              "extractMs": 195.03865000000042,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 127.84894200000053,
+              "extractMs": 127.75091299999985,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 195.42959100000007,
+              "extractMs": 195.3358790000002,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 85.18066699999963,
+              "extractMs": 84.98250700000062,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -34.47555574106303,
+            "C": 0.16051084745230526,
+            "D": -56.34366792976258
+          },
+          "positionsHash": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesHash": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "bytes": 475800,
+          "topologyEqual": true,
+          "euler": [
+            2
+          ]
+        },
+        {
+          "order": [
+            "B",
+            "C",
+            "D",
+            "A"
+          ],
+          "times": {
+            "A": {
+              "elapsedMs": 153.48107600000003,
+              "extractMs": 153.4047500000006,
+              "fieldCalls": 35937
+            },
+            "B": {
+              "elapsedMs": 89.31926399999975,
+              "extractMs": 89.24930800000038,
+              "fieldCalls": 35937
+            },
+            "C": {
+              "elapsedMs": 116.89032700000007,
+              "extractMs": 116.48190800000066,
+              "fieldCalls": 35937
+            },
+            "D": {
+              "elapsedMs": 61.59761300000082,
+              "extractMs": 61.521136999999726,
+              "fieldCalls": 35937
+            }
+          },
+          "relativePct": {
+            "A": 0,
+            "B": -41.80437984419673,
+            "C": -23.84056064345024,
+            "D": -59.866314072491384
+          },
+          "positionsHash": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesHash": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "bytes": 475800,
+          "topologyEqual": true,
+          "euler": [
+            2
+          ]
+        }
+      ],
+      "rssBefore": 39657472,
+      "warmup": {
+        "order": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "times": {
+          "A": {
+            "elapsedMs": 313.879797,
+            "extractMs": 312.573771,
+            "fieldCalls": 35937
+          },
+          "B": {
+            "elapsedMs": 230.90561300000002,
+            "extractMs": 229.65274700000003,
+            "fieldCalls": 35937
+          },
+          "C": {
+            "elapsedMs": 199.77489100000003,
+            "extractMs": 199.11588400000005,
+            "fieldCalls": 35937
+          },
+          "D": {
+            "elapsedMs": 382.4556379999999,
+            "extractMs": 382.06450599999994,
+            "fieldCalls": 35937
+          }
+        },
+        "relativePct": {
+          "A": 0,
+          "B": -26.43501900824792,
+          "C": -36.35305842892462,
+          "D": 21.84780341246363
+        },
+        "positionsHash": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+        "indicesHash": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+        "bytes": 475800,
+        "topologyEqual": true,
+        "euler": [
+          2
+        ]
+      },
+      "summary": {
+        "A": {
+          "elapsedMs": {
+            "min": 153.48107600000003,
+            "p50": 195.11640800000077,
+            "max": 225.2240029999998
+          },
+          "extractMs": {
+            "min": 153.4047500000006,
+            "p50": 195.03865000000042,
+            "max": 225.10575299999982
+          },
+          "pairedRelativePct": {
+            "min": 0,
+            "p50": 0,
+            "max": 0
+          },
+          "faster": 0,
+          "equal": 5,
+          "slower": 0,
+          "fieldCalls": 35937
+        },
+        "B": {
+          "elapsedMs": {
+            "min": 83.30654200000026,
+            "p50": 104.65666899999997,
+            "max": 200.92548199999965
+          },
+          "extractMs": {
+            "min": 83.21709700000065,
+            "p50": 103.99458700000014,
+            "max": 200.67311100000006
+          },
+          "pairedRelativePct": {
+            "min": -53.53218679804743,
+            "p50": -41.80437984419673,
+            "max": -9.315979873860076
+          },
+          "faster": 5,
+          "equal": 0,
+          "slower": 0,
+          "fieldCalls": 35937
+        },
+        "C": {
+          "elapsedMs": {
+            "min": 116.89032700000007,
+            "p50": 172.13990000000013,
+            "max": 195.42959100000007
+          },
+          "extractMs": {
+            "min": 116.48190800000066,
+            "p50": 171.98954199999935,
+            "max": 195.3358790000002
+          },
+          "pairedRelativePct": {
+            "min": -33.318739225022135,
+            "p50": -22.173789354059082,
+            "max": 3.241631372979964
+          },
+          "faster": 3,
+          "equal": 0,
+          "slower": 2,
+          "fieldCalls": 35937
+        },
+        "D": {
+          "elapsedMs": {
+            "min": 61.59761300000082,
+            "p50": 75.21311199999946,
+            "max": 87.09418800000003
+          },
+          "extractMs": {
+            "min": 61.521136999999726,
+            "p50": 75.13195899999937,
+            "max": 86.78545000000031
+          },
+          "pairedRelativePct": {
+            "min": -69.52343579974917,
+            "p50": -59.866314072491384,
+            "max": -54.890618714669905
+          },
+          "faster": 5,
+          "equal": 0,
+          "slower": 0,
+          "fieldCalls": 35937
+        }
+      },
+      "pass": true,
+      "totalMs": 7602.285578999999,
+      "rssAfter": 389160960,
+      "peakRssKiB": 418276
+    }
+  },
+  "field-mesh-dense-alloc-receipt.json": {
+    "sha256": "eadb477023ea9dfc9277659d6661ae27b490a25d7490a5c2b0400261c01fa380",
+    "bytes": 9569,
+    "receipt": {
+      "classification": "ordinary exact dense allocation parity only; single timings not fair performance evidence",
+      "sourceHashes": {
+        "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+        "candidate": "06fcd7b02327172076189c1f620c034d394f6b810ba8b07ced44aae50b68c84f",
+        "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+        "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+      },
+      "cases": [
+        {
+          "id": "sphere",
+          "n": 16,
+          "count": 4913,
+          "callHash": "ea6dbb808c1eb674716b16ab4c2b3cc68ce40df0d512109b7bdfd210e04197f0",
+          "positionsHash": "f7060b194330b4dbf6d5821e80e917abd84f6ef5b18baa525d43bc7dafc8f41d",
+          "indicesHash": "2a0dcb2635b30cffca5e45dc407640c958894092a4450f7f511a2a9430e63a63",
+          "stats": {
+            "vertices": 1024,
+            "faces": 2044,
+            "edges": 3066,
+            "boundary": 0,
+            "nonmanifold": 0,
+            "winding": 0,
+            "badLinks": 0,
+            "degenerate": 0,
+            "unused": 0,
+            "volume": 4.073264929561891,
+            "connected": [
+              {
+                "v": 1024,
+                "e": 3066,
+                "f": 2044,
+                "volume": 4.073264929561891,
+                "euler": 2
+              }
+            ]
+          },
+          "baselineMs": 26.486750999999998,
+          "candidateMs": 25.690304999999995
+        },
+        {
+          "id": "sphere",
+          "n": 32,
+          "count": 35937,
+          "callHash": "3e3e0e719d1881c5f5add430d344311c894eb1ccdc70cc560fddf9775e198221",
+          "positionsHash": "323ed0e479e9aa4bae2cbeefb677395a37c34791e6d358daf5d5e9ec437a292f",
+          "indicesHash": "097fadf19b6cdc62cf7a1bc5bb8758c31897f7fad6280a94cf5038fd560b7fac",
+          "stats": {
+            "vertices": 4090,
+            "faces": 8176,
+            "edges": 12264,
+            "boundary": 0,
+            "nonmanifold": 0,
+            "winding": 0,
+            "badLinks": 0,
+            "degenerate": 0,
+            "unused": 0,
+            "volume": 4.1599817665613035,
+            "connected": [
+              {
+                "v": 4090,
+                "e": 12264,
+                "f": 8176,
+                "volume": 4.1599817665613035,
+                "euler": 2
+              }
+            ]
+          },
+          "baselineMs": 102.48641200000003,
+          "candidateMs": 99.27345600000001
+        },
+        {
+          "id": "shell",
+          "n": 16,
+          "count": 4913,
+          "callHash": "c52224beb3196533c53c4484190a0621f9173450e8962ba2ebdc502485012ba4",
+          "positionsHash": "51f2d66d67fa7883f96c80e623bb45cf8dd36382279182218ee99bf834ebc84d",
+          "indicesHash": "34af8c2594d5a259a6e7bfb8f0f42137c46ece61da39d51aabce720e6b98f393",
+          "stats": {
+            "vertices": 2646,
+            "faces": 5284,
+            "edges": 7926,
+            "boundary": 0,
+            "nonmanifold": 0,
+            "winding": 0,
+            "badLinks": 0,
+            "degenerate": 0,
+            "unused": 0,
+            "volume": 9.280497329737896,
+            "connected": [
+              {
+                "v": 1996,
+                "e": 5982,
+                "f": 3988,
+                "volume": 11.332585258471932,
+                "euler": 2
+              },
+              {
+                "v": 650,
+                "e": 1944,
+                "f": 1296,
+                "volume": -2.0520879287340548,
+                "euler": 2
+              }
+            ]
+          },
+          "baselineMs": 30.998076000000083,
+          "candidateMs": 48.2168650000001
+        },
+        {
+          "id": "shell",
+          "n": 32,
+          "count": 35937,
+          "callHash": "d161a64be1900d6809db882ddd225486f034fd58f6f04adb5803bd0e89a97f0e",
+          "positionsHash": "309ca7d553c9603f99af382ebfb6cba863f92b32f95012f0c942d5fee94c27a2",
+          "indicesHash": "8dd7e8555683bc4c5d607c601dd3d6b0d602f657f3d4c5f872ff762557f008de",
+          "stats": {
+            "vertices": 10644,
+            "faces": 21280,
+            "edges": 31920,
+            "boundary": 0,
+            "nonmanifold": 0,
+            "winding": 0,
+            "badLinks": 0,
+            "degenerate": 0,
+            "unused": 0,
+            "volume": 9.332116632379554,
+            "connected": [
+              {
+                "v": 8034,
+                "e": 24096,
+                "f": 16064,
+                "volume": 11.453677999079733,
+                "euler": 2
+              },
+              {
+                "v": 2610,
+                "e": 7824,
+                "f": 5216,
+                "volume": -2.1215613667001354,
+                "euler": 2
+              }
+            ]
+          },
+          "baselineMs": 117.47777499999995,
+          "candidateMs": 94.60800799999993
+        },
+        {
+          "id": "bore",
+          "n": 16,
+          "count": 4913,
+          "callHash": "aa931abc2d6cfb7f77ac504966af70f1a64ffb4442101f2bc8d5375bc7c55db6",
+          "positionsHash": "0624d8015079ac48e60401ec0d0939f5f675cef2c3e6936c3d7ec0163119ea8e",
+          "indicesHash": "035b67ad0fe81b86d6424cd10bd1098cae28f20bd78255f65990132336401013",
+          "stats": {
+            "vertices": 2430,
+            "faces": 4860,
+            "edges": 7290,
+            "boundary": 0,
+            "nonmanifold": 0,
+            "winding": 0,
+            "badLinks": 0,
+            "degenerate": 0,
+            "unused": 0,
+            "volume": 9.183995785010142,
+            "connected": [
+              {
+                "v": 2430,
+                "e": 7290,
+                "f": 4860,
+                "volume": 9.183995785010142,
+                "euler": 0
+              }
+            ]
+          },
+          "baselineMs": 50.90068499999984,
+          "candidateMs": 28.887733000000026
+        },
+        {
+          "id": "bore",
+          "n": 32,
+          "count": 35937,
+          "callHash": "77a26bbec64bf2b73bbc230a698c8c6223f72a6318e8d7e795a57991bbe3a505",
+          "positionsHash": "02accca8a6a3788a47c97b70403fd64ad833ea85ec2b95d5b1e31eda31877c40",
+          "indicesHash": "6f78a261d17ea2e2ec09d0700c7dcec2cf18f2015949efda889ffbe1f3f2e6dd",
+          "stats": {
+            "vertices": 9976,
+            "faces": 19952,
+            "edges": 29928,
+            "boundary": 0,
+            "nonmanifold": 0,
+            "winding": 0,
+            "badLinks": 0,
+            "degenerate": 0,
+            "unused": 0,
+            "volume": 9.323389432793352,
+            "connected": [
+              {
+                "v": 9976,
+                "e": 29928,
+                "f": 19952,
+                "volume": 9.323389432793352,
+                "euler": 0
+              }
+            ]
+          },
+          "baselineMs": 111.72882299999992,
+          "candidateMs": 79.9538140000002
+        },
+        {
+          "id": "stool",
+          "n": 32,
+          "count": 35937,
+          "callHash": "39ae2803f9415fbc827db2463194fcffd7ee6c0e52c2dde7c4f68402bc8c5d52",
+          "positionsHash": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+          "indicesHash": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+          "stats": {
+            "vertices": 13218,
+            "faces": 26432,
+            "edges": 39648,
+            "boundary": 0,
+            "nonmanifold": 0,
+            "winding": 0,
+            "badLinks": 0,
+            "degenerate": 0,
+            "unused": 0,
+            "volume": 2.548146831517741,
+            "connected": [
+              {
+                "v": 13218,
+                "e": 39648,
+                "f": 26432,
+                "volume": 2.548146831517741,
+                "euler": 2
+              }
+            ]
+          },
+          "baselineMs": 162.36998100000005,
+          "candidateMs": 127.87437499999987
+        },
+        {
+          "id": "ladder",
+          "n": 32,
+          "count": 35937,
+          "callHash": "d691917436a95c791aa7cab770698f94c5518135ef8c7d7b679d4bf973ad251c",
+          "positionsHash": "848074dc53ed3c9d2ad49d9e6472dc0c93a3c7fd23e93c19e01513c5602abbe6",
+          "indicesHash": "c60dcd578b5fc18252178755e80083bdd37cc4e160ef7ceb4ce1a538416170c3",
+          "stats": {
+            "vertices": 10600,
+            "faces": 21208,
+            "edges": 31812,
+            "boundary": 0,
+            "nonmanifold": 0,
+            "winding": 0,
+            "badLinks": 0,
+            "degenerate": 0,
+            "unused": 0,
+            "volume": 1.3296700230691505,
+            "connected": [
+              {
+                "v": 10600,
+                "e": 31812,
+                "f": 21208,
+                "volume": 1.3296700230691505,
+                "euler": -4
+              }
+            ]
+          },
+          "baselineMs": 217.56879100000015,
+          "candidateMs": 195.11790399999973
+        },
+        {
+          "id": "cactus",
+          "n": 32,
+          "count": 35937,
+          "callHash": "f8abb6de5a5da0c59c0a8aedc352beaf904ac079fbac307456e0dc12ad3717ea",
+          "positionsHash": "a8f948ddeffb8c26a3f597e53befc6fd97ba296aa85870723f838ad724447325",
+          "indicesHash": "e66404bddf9f469915789abdbb222667a0ca8c0cf581596f45fb6f058c04ef9d",
+          "stats": {
+            "vertices": 11340,
+            "faces": 22680,
+            "edges": 34020,
+            "boundary": 0,
+            "nonmanifold": 0,
+            "winding": 0,
+            "badLinks": 0,
+            "degenerate": 0,
+            "unused": 0,
+            "volume": 2.910229600295316,
+            "connected": [
+              {
+                "v": 11340,
+                "e": 34020,
+                "f": 22680,
+                "volume": 2.910229600295316,
+                "euler": 0
+              }
+            ]
+          },
+          "baselineMs": 185.34765499999958,
+          "candidateMs": 128.23065099999985
+        }
+      ],
+      "errors": [
+        {
+          "id": "resolution",
+          "calls": 0,
+          "error": "FIELD_OR_RESOLUTION"
+        },
+        {
+          "id": "boundary",
+          "calls": 1,
+          "error": "BOUNDARY_INSIDE"
+        },
+        {
+          "id": "grid zero",
+          "calls": 1,
+          "error": "GRID_ZERO"
+        },
+        {
+          "id": "nonfinite",
+          "calls": 1,
+          "error": "FIELD_VALUE"
+        },
+        {
+          "id": "empty",
+          "calls": 4913,
+          "error": "EMPTY_SURFACE"
+        },
+        {
+          "id": "bounds",
+          "calls": 0,
+          "error": "BOUNDS"
+        },
+        {
+          "id": "combined zero before later boundary",
+          "calls": 32,
+          "error": "GRID_ZERO"
+        },
+        {
+          "id": "combined boundary before later zero",
+          "calls": 1,
+          "error": "BOUNDARY_INSIDE"
+        }
+      ],
+      "pass": true,
+      "peakRssKiB": 337680
+    }
+  }
+}
