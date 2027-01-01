@@ -1,0 +1,112 @@
+{
+  "classification": "fixed cactus resolution diagnostic only; CPU mesh, no renderer or product claim",
+  "n": 48,
+  "bounds": {
+    "min": [
+      -1.122000000000027,
+      -0.1730000000000143,
+      -1.0910000000000142
+    ],
+    "max": [
+      1.134000000000032,
+      2.8110000000000372,
+      1.1110000000000142
+    ],
+    "n": 48
+  },
+  "sourceHashes": {
+    "baseline": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+    "candidate": "97c89727f5bd6b5d4642e9b3f3d24761a5808acc08ef525cf05169e381d39025",
+    "graph": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+    "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639",
+    "receipt": "6b122b824c523bee5b46cc0ca0cfd3d52a91eaba411dd575d93b1fca1311f84c"
+  },
+  "baseline": {
+    "mesh": {
+      "vertices": 11340,
+      "faces": 22680,
+      "edges": 34020,
+      "boundary": 0,
+      "nonmanifold": 0,
+      "winding": 0,
+      "badLinks": 0,
+      "degenerate": 0,
+      "unused": 0,
+      "volume": 2.910229600295316,
+      "connected": [
+        {
+          "v": 11340,
+          "e": 34020,
+          "f": 22680,
+          "volume": 2.910229600295316,
+          "euler": 0
+        }
+      ]
+    },
+    "samples": 35937,
+    "recordedMeshMs": 267.36061500000005
+  },
+  "rssBefore": 40050688,
+  "extractMs": 780.798674,
+  "meshBytes": 923568,
+  "samples": 117649,
+  "stats": {
+    "vertices": 25656,
+    "faces": 51308,
+    "edges": 76962,
+    "boundary": 0,
+    "nonmanifold": 0,
+    "winding": 0,
+    "badLinks": 0,
+    "degenerate": 0,
+    "unused": 0,
+    "volume": 2.9182737422923446,
+    "connected": [
+      {
+        "v": 25656,
+        "e": 76962,
+        "f": 51308,
+        "volume": 2.9182737422923446,
+        "euler": 2
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "point": [
+        -0.75,
+        0.82,
+        0
+      ],
+      "field": 0.019999999999999796,
+      "positiveRay": {
+        "inside": false,
+        "crossings": []
+      },
+      "negativeRay": {
+        "inside": false,
+        "crossings": []
+      }
+    },
+    {
+      "point": [
+        -0.65,
+        0.83,
+        0
+      ],
+      "field": 0.024852969251846248,
+      "positiveRay": {
+        "inside": false,
+        "crossings": []
+      },
+      "negativeRay": {
+        "inside": false,
+        "crossings": []
+      }
+    }
+  ],
+  "pass": true,
+  "totalMs": 2050.8442010000003,
+  "rssAfter": 166969344,
+  "peakRssKiB": 169544
+}
