@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+// Synthetic DOM/GL test. It observes only calls, not pixels or real shader execution.
+let drawCalls=0,throwViewport=false,glError=0,queued=[],listeners={};
+const no=()=>{}, yes=()=>true, obj=()=>({});
+const gl={VERTEX_SHADER:1,FRAGMENT_SHADER:2,COMPILE_STATUS:3,LINK_STATUS:4,ARRAY_BUFFER:5,ELEMENT_ARRAY_BUFFER:6,FLOAT:7,DEPTH_TEST:8,COLOR_BUFFER_BIT:16,DEPTH_BUFFER_BIT:32,DYNAMIC_DRAW:9,TRIANGLES:10,UNSIGNED_INT:11,NO_ERROR:0,createShader:obj,shaderSource:no,compileShader:no,getShaderParameter:yes,getShaderInfoLog:()=>'',createProgram:obj,attachShader:no,linkProgram:no,getProgramParameter:yes,getProgramInfoLog:()=>'',deleteShader:no,useProgram:no,getUniformLocation:obj,createVertexArray:obj,bindVertexArray:no,createBuffer:obj,bindBuffer:no,enableVertexAttribArray:no,vertexAttribPointer:no,enable:no,clearColor:no,viewport(){if(throwViewport)throw Error('mock viewport');},clear:no,uniform3fv:no,uniform2f:no,uniform1f:no,bufferData:no,drawElements(){drawCalls++},getError(){return glError}};
+const canvas={width:960,height:540,getContext:()=>gl,setPointerCapture:no,addEventListener:(k,f)=>listeners[k]=f};
+const elements={view:canvas,mode:{value:'hinge'},value:{value:0},reset:{},status:{},reading:{}};
+globalThis.document={getElementById:k=>elements[k]};
+globalThis.requestAnimationFrame=f=>queued.push(f);
+const flush=()=>{const a=queued;queued=[];for(const f of a)f()};
+const event=(pointerId,x,y,isPrimary=true)=>({pointerId,clientX:x,clientY:y,isPrimary,button:0});
+await import('./demo.mjs');
+assert.equal(elements.value.disabled,true);flush();assert.equal(elements.value.disabled,false);assert.match(elements.status.textContent,/Mesh supplied/);
+const initial=drawCalls;
+canvas.onpointerdown(event(1,10,10));canvas.onpointerdown(event(2,20,20,false));canvas.onpointermove(event(2,30,30,false));assert.equal(drawCalls,initial);
+canvas.onpointermove(event(1,30,30));assert.ok(drawCalls>initial);const after=drawCalls;
+canvas.onpointercancel(event(1,30,30));canvas.onpointermove(event(1,40,40));assert.equal(drawCalls,after);
+elements.value.value='30';elements.value.oninput();elements.mode.value='tray';elements.mode.onchange();flush();assert.equal(elements.reading.textContent,'0.00 m');
+throwViewport=true;elements.mode.value='hinge';elements.mode.onchange();assert.equal(elements.status.textContent,'mock viewport');assert.equal(elements.value.disabled,true);throwViewport=false;elements.mode.onchange();flush();assert.equal(elements.value.disabled,false);
+elements.value.value='60';elements.value.oninput();listeners.webglcontextlost();const before=drawCalls;flush();
+canvas.onpointerdown(event(1,10,10));canvas.onpointermove(event(1,20,20));canvas.onkeydown({key:'ArrowLeft',preventDefault:no});elements.mode.onchange();flush();
+assert.equal(drawCalls,before);assert.equal(elements.mode.disabled,true);assert.equal(elements.value.disabled,true);assert.match(elements.status.textContent,/context lost/);
+console.log('Synthetic viewer lifecycle: controls, pointer ownership/cancel, stale frame fencing, mode error recovery and context-loss fence PASS; not live rendering.');
