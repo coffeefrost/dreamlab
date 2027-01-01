@@ -1,0 +1,459 @@
+{
+  "classification": "actual offline Node worker transfers and baseline byte parity; not browser rendering, provider output or physics",
+  "sourceHashes": {
+    "v2": "3c31aa8486e96d935f42f269db12e697f0c064e2a20582b5733c92cbf7367c10",
+    "scalar": "af25d913edc4a2267bc718f543dc98b1e9bf6e33a79e8549ef6dab098275b74e",
+    "dense": "677fcdcb016b8db503b88a31707592817dcb15b31fcb2cecd0ff601b149264cf",
+    "alloc": "06fcd7b02327172076189c1f620c034d394f6b810ba8b07ced44aae50b68c84f",
+    "plans": "147e8ddad272dc77fdb12d606adb3c9ac3230c89aecc40c58ae7a57244d59639"
+  },
+  "workerCoreSha256": "1a1e4db88be0243b1709a76db6010a418b71b9724ba4540fa17bbd394dabfe46",
+  "nodeAdapterSha256": "b164439d808baaac2da3f80d1a1d45b0b80c84e407c0166059afdff12278153b",
+  "independentGraphSha256": "852d062c297bb7e327e707446b1fbad6b876322ec0a02104a073e5d76a70aedc",
+  "stages": [
+    {
+      "id": "stool",
+      "rev": 1,
+      "n": 16,
+      "graphSha256": "6aed0d2a40e5aeb6c37b00c1d0268d742d11ab3405715d33e5abc9d455f45c74",
+      "bounds": {
+        "min": [
+          -1.637,
+          -0.173,
+          -1.191
+        ],
+        "max": [
+          1.649,
+          2.0309999999999997,
+          1.211
+        ]
+      },
+      "samples": 4913,
+      "workerExtractMs": 47.18869500000005,
+      "baselineExtractMs": 79.37803200000002,
+      "bytes": 110328,
+      "positionsSha256": "80c511fcde14bb6ca630a406d01b4f9fde2f8644ebcdb62a7a245175244bb844",
+      "indicesSha256": "27111c968b9dad351f1756f3802e9f338db65fe51364e6543fc13461b3032ca9",
+      "detachment": {
+        "rev": 1,
+        "status": "transfer",
+        "n": 16,
+        "positionsDetached": true,
+        "indicesDetached": true
+      },
+      "stats": {
+        "vertices": 3066,
+        "faces": 6128,
+        "edges": 9192,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "badLinks": 0,
+        "degenerate": 0,
+        "unused": 0,
+        "volume": 2.425223532665512,
+        "connected": [
+          {
+            "v": 3066,
+            "e": 9192,
+            "f": 6128,
+            "volume": 2.425223532665512,
+            "euler": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "stool",
+      "rev": 1,
+      "n": 32,
+      "graphSha256": "6aed0d2a40e5aeb6c37b00c1d0268d742d11ab3405715d33e5abc9d455f45c74",
+      "bounds": {
+        "min": [
+          -1.637,
+          -0.173,
+          -1.191
+        ],
+        "max": [
+          1.649,
+          2.0309999999999997,
+          1.211
+        ]
+      },
+      "samples": 35937,
+      "workerExtractMs": 128.38458400000002,
+      "baselineExtractMs": 255.88891599999988,
+      "bytes": 475800,
+      "positionsSha256": "84d82ada25134b3d3fdfce6493838e9fc0aaba52d196580d69fbcbb36faed04e",
+      "indicesSha256": "e0659d424263d871a238967a15b45245ebfc11fddad0b203b988b1b133ef96ba",
+      "detachment": {
+        "rev": 1,
+        "status": "transfer",
+        "n": 32,
+        "positionsDetached": true,
+        "indicesDetached": true
+      },
+      "stats": {
+        "vertices": 13218,
+        "faces": 26432,
+        "edges": 39648,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "badLinks": 0,
+        "degenerate": 0,
+        "unused": 0,
+        "volume": 2.548146831517741,
+        "connected": [
+          {
+            "v": 13218,
+            "e": 39648,
+            "f": 26432,
+            "volume": 2.548146831517741,
+            "euler": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "ladder",
+      "rev": 2,
+      "n": 16,
+      "graphSha256": "d1f7b3008e071567233326faee5f3ced24bec39204bb344cb08bdbe35ad1cc43",
+      "bounds": {
+        "min": [
+          -1.137,
+          -0.1697605411900014,
+          -1.3002012300256183
+        ],
+        "max": [
+          1.149,
+          2.881,
+          1.3202012300256183
+        ]
+      },
+      "samples": 4913,
+      "workerExtractMs": 54.973704,
+      "baselineExtractMs": 120.29801099999986,
+      "bytes": 82320,
+      "positionsSha256": "9622574a3446057ddf0fef4e5c65df56b2af3d151f56ffd76dda543eac73c0f5",
+      "indicesSha256": "3285ba5b943bdd19652b92f86dfea0574e1f8a2ac34b3427e7ec15ae8aed4c39",
+      "detachment": {
+        "rev": 2,
+        "status": "transfer",
+        "n": 16,
+        "positionsDetached": true,
+        "indicesDetached": true
+      },
+      "stats": {
+        "vertices": 2284,
+        "faces": 4576,
+        "edges": 6864,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "badLinks": 0,
+        "degenerate": 0,
+        "unused": 0,
+        "volume": 1.0818581535807263,
+        "connected": [
+          {
+            "v": 2284,
+            "e": 6864,
+            "f": 4576,
+            "volume": 1.0818581535807263,
+            "euler": -4
+          }
+        ]
+      }
+    },
+    {
+      "id": "ladder",
+      "rev": 2,
+      "n": 32,
+      "graphSha256": "d1f7b3008e071567233326faee5f3ced24bec39204bb344cb08bdbe35ad1cc43",
+      "bounds": {
+        "min": [
+          -1.137,
+          -0.1697605411900014,
+          -1.3002012300256183
+        ],
+        "max": [
+          1.149,
+          2.881,
+          1.3202012300256183
+        ]
+      },
+      "samples": 35937,
+      "workerExtractMs": 122.10765200000014,
+      "baselineExtractMs": 619.5391100000002,
+      "bytes": 381696,
+      "positionsSha256": "848074dc53ed3c9d2ad49d9e6472dc0c93a3c7fd23e93c19e01513c5602abbe6",
+      "indicesSha256": "c60dcd578b5fc18252178755e80083bdd37cc4e160ef7ceb4ce1a538416170c3",
+      "detachment": {
+        "rev": 2,
+        "status": "transfer",
+        "n": 32,
+        "positionsDetached": true,
+        "indicesDetached": true
+      },
+      "stats": {
+        "vertices": 10600,
+        "faces": 21208,
+        "edges": 31812,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "badLinks": 0,
+        "degenerate": 0,
+        "unused": 0,
+        "volume": 1.3296700230691505,
+        "connected": [
+          {
+            "v": 10600,
+            "e": 31812,
+            "f": 21208,
+            "volume": 1.3296700230691505,
+            "euler": -4
+          }
+        ]
+      }
+    },
+    {
+      "id": "cactus",
+      "rev": 3,
+      "n": 16,
+      "graphSha256": "42436f8ba7207bef2ffde361f8509c174322ad448dbe24f36f9df98d5a8f4c63",
+      "bounds": {
+        "min": [
+          -1.122000000000027,
+          -0.1730000000000143,
+          -1.0910000000000142
+        ],
+        "max": [
+          1.134000000000032,
+          2.8110000000000372,
+          1.1110000000000142
+        ]
+      },
+      "samples": 4913,
+      "workerExtractMs": 49.66595499999994,
+      "baselineExtractMs": 108.80607099999997,
+      "bytes": 102264,
+      "positionsSha256": "a78aaa49b97035e42e64b1ff6555971767491706fc088ef853e3778b3a2793b7",
+      "indicesSha256": "7200cbcf5dca1982ff5ca63c5b43acd4cc70b52fe13aae76621140d822cbad41",
+      "detachment": {
+        "rev": 3,
+        "status": "transfer",
+        "n": 16,
+        "positionsDetached": true,
+        "indicesDetached": true
+      },
+      "stats": {
+        "vertices": 2842,
+        "faces": 5680,
+        "edges": 8520,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "badLinks": 0,
+        "degenerate": 0,
+        "unused": 0,
+        "volume": 2.8780193187426164,
+        "connected": [
+          {
+            "v": 2842,
+            "e": 8520,
+            "f": 5680,
+            "volume": 2.8780193187426164,
+            "euler": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "cactus",
+      "rev": 3,
+      "n": 32,
+      "graphSha256": "42436f8ba7207bef2ffde361f8509c174322ad448dbe24f36f9df98d5a8f4c63",
+      "bounds": {
+        "min": [
+          -1.122000000000027,
+          -0.1730000000000143,
+          -1.0910000000000142
+        ],
+        "max": [
+          1.134000000000032,
+          2.8110000000000372,
+          1.1110000000000142
+        ]
+      },
+      "samples": 35937,
+      "workerExtractMs": 124.04486700000007,
+      "baselineExtractMs": 344.2527170000003,
+      "bytes": 408240,
+      "positionsSha256": "a8f948ddeffb8c26a3f597e53befc6fd97ba296aa85870723f838ad724447325",
+      "indicesSha256": "e66404bddf9f469915789abdbb222667a0ca8c0cf581596f45fb6f058c04ef9d",
+      "detachment": {
+        "rev": 3,
+        "status": "transfer",
+        "n": 32,
+        "positionsDetached": true,
+        "indicesDetached": true
+      },
+      "stats": {
+        "vertices": 11340,
+        "faces": 22680,
+        "edges": 34020,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "badLinks": 0,
+        "degenerate": 0,
+        "unused": 0,
+        "volume": 2.910229600295316,
+        "connected": [
+          {
+            "v": 11340,
+            "e": 34020,
+            "f": 22680,
+            "volume": 2.910229600295316,
+            "euler": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "unseen-data",
+      "rev": 4,
+      "n": 16,
+      "graphSha256": "e8b937041660a364056a0c6a7a42c850ac58ba0ef86ef51226ab306f872c73af",
+      "bounds": {
+        "min": [
+          -2.19,
+          -1.17,
+          -1.15
+        ],
+        "max": [
+          1.62,
+          1.25,
+          1.19
+        ]
+      },
+      "samples": 4913,
+      "workerExtractMs": 28.883871,
+      "baselineExtractMs": 43.31452900000022,
+      "bytes": 42144,
+      "positionsSha256": "3aa264eeef371dd108322e88a05c7a2d165b8686c426e3cdef036964d1efc253",
+      "indicesSha256": "1e4a1ebcd61d0661497a5e71ecf58eb3b97eb9d238587589f424251cd92f7e17",
+      "detachment": {
+        "rev": 4,
+        "status": "transfer",
+        "n": 16,
+        "positionsDetached": true,
+        "indicesDetached": true
+      },
+      "stats": {
+        "vertices": 1172,
+        "faces": 2340,
+        "edges": 3510,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "badLinks": 0,
+        "degenerate": 0,
+        "unused": 0,
+        "volume": 0.7836280473285888,
+        "connected": [
+          {
+            "v": 316,
+            "e": 942,
+            "f": 628,
+            "volume": 0.18734511527882913,
+            "euler": 2
+          },
+          {
+            "v": 856,
+            "e": 2568,
+            "f": 1712,
+            "volume": 0.5962829320497598,
+            "euler": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "unseen-data",
+      "rev": 4,
+      "n": 32,
+      "graphSha256": "e8b937041660a364056a0c6a7a42c850ac58ba0ef86ef51226ab306f872c73af",
+      "bounds": {
+        "min": [
+          -2.19,
+          -1.17,
+          -1.15
+        ],
+        "max": [
+          1.62,
+          1.25,
+          1.19
+        ]
+      },
+      "samples": 35937,
+      "workerExtractMs": 150.15628300000026,
+      "baselineExtractMs": 257.9885520000007,
+      "bytes": 175488,
+      "positionsSha256": "8f465045a2f0543e117b14aa0adb5b510f609125b24a9c856dd1b26fdbd1d81a",
+      "indicesSha256": "0a814c8d7faaa8e14ee89fe57f055b6afe38f1a3b1402f2abba32f95c30e0a49",
+      "detachment": {
+        "rev": 4,
+        "status": "transfer",
+        "n": 32,
+        "positionsDetached": true,
+        "indicesDetached": true
+      },
+      "stats": {
+        "vertices": 4876,
+        "faces": 9748,
+        "edges": 14622,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "badLinks": 0,
+        "degenerate": 0,
+        "unused": 0,
+        "volume": 0.8759941534238208,
+        "connected": [
+          {
+            "v": 1292,
+            "e": 3870,
+            "f": 2580,
+            "volume": 0.21593942453151768,
+            "euler": 2
+          },
+          {
+            "v": 3584,
+            "e": 10752,
+            "f": 7168,
+            "volume": 0.6600547288923044,
+            "euler": 0
+          }
+        ]
+      }
+    }
+  ],
+  "checks": [
+    "busy_new_revision",
+    "cancel_between_stages",
+    "stale_stage_after_cancel",
+    "future_unowned",
+    "wrong_order_terminal",
+    "malformed_json",
+    "bounded_json",
+    "invalid_graph",
+    "clipping_bounds",
+    "recovery_after_errors"
+  ],
+  "pass": true,
+  "peakProcessRssKiB": 293144
+}
