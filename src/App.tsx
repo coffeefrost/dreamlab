@@ -1,5 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Users, Store, Glasses, Volume2, VolumeX, Pause, Play, RotateCcw, Car, Square, Crosshair, Sparkles, Copy, Trash2 } from 'lucide-react';
+import {Users,Store,Glasses,Volume2,VolumeX,Pause,Play,RotateCcw,Layers3,ChevronDown,Box,Menu,SlidersHorizontal,Trash2,MousePointer2,Move,Rotate3d,Scaling,Scan,Undo2,Redo2,ChevronRight,ArrowUpLeft,X,Pencil,Sparkles,Lightbulb,ListChecks,ArrowUp} from 'lucide-react';
+import {compileScene,auditScene} from './engine/intent';
+import {layout} from './engine/assembly';
+import {HERO,EXAMPLES,saveStudio,loadStudio,generateRemote,type Snapshot,type Report} from './engine/studio';
+import {inspectFrame,type FrameCheck} from './engine/frameReview';
 import {
   DEFAULT_GAME_RULES,
   type ChatMessage,
@@ -29,49 +33,13 @@ function initialRoomFromURL(): string {
   return r ? r.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24) || 'lobby' : 'lobby';
 }
 
-function shouldAutostart(): boolean {
-  if (typeof window === 'undefined') return false;
-  return new URLSearchParams(window.location.search).get('autostart') === '1';
-}
-
-const AI_CACHE_KEY = 'aetherforge_ai_cache_v1';
-
-function readCachedBlueprint(prompt: string): EntityBlueprint | null {
-  try {
-    const raw = localStorage.getItem(AI_CACHE_KEY);
-    if (!raw) return null;
-    const map = JSON.parse(raw) as Record<string, EntityBlueprint>;
-    const hit = map[prompt.toLowerCase().trim().replace(/\s+/g, ' ')];
-    if (hit && Array.isArray(hit.parts) && hit.parts.length > 0) {
-      return { ...hit, id: `cache_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 5)}` };
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return null;
-}
-
-function writeCachedBlueprint(prompt: string, bp: EntityBlueprint) {
-  try {
-    const raw = localStorage.getItem(AI_CACHE_KEY);
-    const map = raw ? (JSON.parse(raw) as Record<string, EntityBlueprint>) : {};
-    const key = prompt.toLowerCase().trim().replace(/\s+/g, ' ');
-    map[key] = bp;
-    const keys = Object.keys(map);
-    if (keys.length > 40) delete map[keys[0]];
-    localStorage.setItem(AI_CACHE_KEY, JSON.stringify(map));
-  } catch {
-    // ignore quota errors
-  }
-}
-
 export default function App() {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const controllerRef = useRef<AetherSceneController | null>(null);
   const mpRef = useRef<MultiplayerClient | null>(null);
   const selfIdRef = useRef<string>(`p_${Math.random().toString(36).slice(2, 9)}`);
 
-  const [appState, setAppState] = useState<AppState>(() => (shouldAutostart() ? 'playing' : 'title'));
+  const [appState, setAppState] = useState<AppState>(() => ('playing'));
   const [victoryInfo, setVictoryInfo] = useState<{ score: number; reason: string } | null>(null);
 
   // Room & Multiplayer
@@ -103,25 +71,18 @@ export default function App() {
   const [muted, setMuted] = useState(false);
 
   // UI overlays
-  const [dockCollapsed, setDockCollapsed] = useState(false);
-  const [dockTab, setDockTab] = useState<DockTab>('spawn');
+  const [dockCollapsed, setDockCollapsed] = useState(true);
+  const [dockTab, setDockTab] = useState<DockTab>('edit');
   const [marketOpen, setMarketOpen] = useState(false);
   const [mpOpen, setMpOpen] = useState(false);
 
   // AI Live Streaming Prompting
   const [prompt, setPrompt] = useState('');
-  const [liveType, setLiveType] = useState(true);
-  const [detailMode, setDetailMode] = useState<'fast' | 'ultra'>('ultra');
-  const [forgeMode, setForgeMode] = useState<'create' | 'modify'>('create');
   const [spawning, setSpawning] = useState(false);
   const [streamPartCount, setStreamPartCount] = useState(0);
   const [spawnError, setSpawnError] = useState<string | null>(null);
   const [spawnNote, setSpawnNote] = useState<string | null>(null);
   const streamAbortRef = useRef<AbortController | null>(null);
-  const liveTimerRef = useRef<number | null>(null);
-  const liveEntityIdRef = useRef<string | null>(null);
-  const activeSlotCountRef = useRef<number>(0);
-
   // Scripting
   const [scriptDraft, setScriptDraft] = useState(`on tick(dt) {\n  // Select any object and edit live logic\n}`);
   const [scriptLogs, setScriptLogs] = useState<Array<{ text: string; isError?: boolean }>>([]);
@@ -153,15 +114,143 @@ export default function App() {
     peerLabels: [],
   });
 
-  // Sync body[data-state] for accessibility and state checks
-  useEffect(() => {
-    document.body.dataset.state = appState;
-    controllerRef.current?.setAppState(appState);
-  }, [appState]);
+  const [mode,setMode]=useState<'scene'|'add'|'edit'>('scene');
+  const [panel,setPanel]=useState<'review'|'ideas'|'more'|'objects'|null>(null);
+  const [play,setPlay]=useState(false);
+  const [remote,setRemote]=useState(false);
+  const [canUseAI,setCanUseAI]=useState(false);
+  const [report,setReport]=useState<Report|null>(null);
+  const [frame,setFrame]=useState<FrameCheck|null>(null);
+  const [saved,setSaved]=useState(false);
+  const [inRoom,setInRoom]=useState(()=>new URLSearchParams(location.search).has('room'));
+  const past=useRef<Snapshot[]>([]);
+  const future=useRef<Snapshot[]>([]);
+  const promptRef=useRef<HTMLInputElement>(null);
+  const lastReview=useRef(0);
+  function capture(): Snapshot {
+    return structuredClone({entities:controllerRef.current?.getEntitiesSnapshot()??[],rules,selected:selectedId});
+  }
+  function remember() {
+    if(inRoom) return;
+    past.current=[...past.current.slice(-11),capture()]; future.current=[];
+  }
+  function restore(state:Snapshot) {
+    const c=controllerRef.current!;
+    c.clearAllEntities(); c.setRules(state.rules);setRules(state.rules);
+    c.syncEntities(state.entities);
+    c.setCameraMode('orbit');setCameraMode('orbit');setDrivingId(null);
+    c.selectEntity(state.selected);refreshSelected(state.selected);
+    c.frameEntities(state.entities.map(e=>e.instanceId),true);
+    setReport(null);setFrame(null);setSpawnError(null);setSpawnNote(null);
+    setPlay(false);setMode('scene');setPanel(null);
+  }
+  function travel(undo=true) {
+    if(inRoom || spawning) return;
+    const state=(undo?past:future).current.pop();
+    if(!state) return;
+    (undo?future:past).current.push(capture());restore(state);
+  }
+  function review(result:Report) {
+    const ticket=++lastReview.current;
+    setReport(result);setFrame(null);
+    if(!result.ids.length) return;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(ticket!==lastReview.current || !controllerRef.current) return;
+      try { setFrame(inspectFrame(controllerRef.current,result.ids)); }
+      catch { setFrame(null); }
+    }));
+  }
+  function stopStream(silent=false) {
+    streamAbortRef.current?.abort();streamAbortRef.current=null;setSpawning(false);
+    if(!silent) setSpawnNote('Generation cancelled');
+  }
+  async function build(raw:string,initial=false) {
+    const c=controllerRef.current;
+    const text=raw.trim();
+    if(!c || !text || spawning) return;
+    const action=initial?'scene':inRoom && mode==='scene'?'add':mode;
+    const entities=c.getEntitiesSnapshot();
+    const target=action==='edit'?entities.find(e=>e.instanceId===selectedId):undefined;
+    if(action==='edit'&&!target){setSpawnError('Select an object to edit.');return;}
+    const limit=action==='edit'?1:Math.min(12,rules.maxEntities-(action==='add'?entities.length:0));
+    if(limit<1){setSpawnError('World full. Remove an object first.');return;}
+    setSpawnError(null);setSpawnNote(null);setPanel(null);
+    const start=performance.now();
+    const cloud=!initial && remote;
+    const abort=new AbortController();
+    streamAbortRef.current=abort;
+    try {
+      const options={maxEntities:limit,target:target?.blueprint,origin:target?.position,yaw:target?.rotation[1],
+        obstacles:action==='add'?entities:undefined};
+      const plan=compileScene(text,options);
+      let {items,audit}=plan;
+      if(cloud){
+        setSpawning(true);setStreamPartCount(0);
+        const bp=await generateRemote(text,target?.blueprint,abort.signal,setStreamPartCount);
+        if(abort.signal.aborted) return;
+        items=[{blueprint:bp,scale:bp.scale,rotation:target?.rotation??[0,Math.PI*.78,0],position:target?.position??[0,0,0]}];
+        if(action==='add') layout([{items}],options);
+        audit=auditScene(text,items,{target:target?.blueprint,rules:plan.rules});
+      }
+      const changingRules=Object.keys(plan.rules).length>0;
+      const base={prompt:text,source:cloud?'Gemini' as const:'Local' as const,audit};
+      if(!items.length && !changingRules) {
+        setSpawnError('No matching local build. Try an example or a different description.');
+        review({...base,ids:[],ms:performance.now()-start});
+        setPanel('review');return;
+      }
+      if(!initial) remember();
+      if(changingRules) handleUpdateRules(plan.rules);
+      if(action==='scene' && items.length) c.clearAllEntities();
+      const ids:string[]=[];
+      for(const item of items){
+        if(target){
+          c.upgradeEntityBlueprint(target.instanceId,item.blueprint);
+          mpRef.current?.send({type:'entity:update',instanceId:target.instanceId,patch:{blueprint:item.blueprint,scale:item.scale}});
+          ids.push(target.instanceId);
+        }else{
+          const inst=createEntityInstance(item.blueprint,item.position,item.rotation,selfIdRef.current,item.scale);
+          c.addEntity(inst,false);ids.push(inst.instanceId);
+          mpRef.current?.send({type:'entity:spawn',entity:inst});
+        }
+      }
+      if(ids.length){
+        c.setDrivingEntity(null);setDrivingId(null);c.setCameraMode('orbit');setCameraMode('orbit');
+        c.selectEntity(ids[0]);refreshSelected(ids[0]);c.frameEntities(ids,true);
+      }
+      review({...base,ids,ms:performance.now()-start});
+      if(!initial){setPrompt('');promptRef.current?.blur();}
+    } catch(err){
+      if(!abort.signal.aborted) setSpawnError(err instanceof Error?err.message:'Could not build this request.');
+    } finally {
+      if(streamAbortRef.current===abort){streamAbortRef.current=null;setSpawning(false);}
+    }
+  }
 
+  function toggle(p: typeof panel) { setPanel(v=>v===p?null:p); }
+  function gizmo(m:GizmoMode|null){setGizmoMode(m);controllerRef.current?.setGizmoMode(m);setPanel(null);}
+  function openTools(tab:DockTab){setPanel(null);setDockCollapsed(false);setDockTab(tab);}
+  function setPlaying(v:boolean){
+    setPlay(v);setPanel(null);setDockCollapsed(true);gizmo(null);
+    const c=controllerRef.current;
+    if(v&&selectedEntity?.blueprint.physics.isDrivable&&!drivingId) handleToggleDrive();
+    else if(v&&!drivingId){c?.setCameraMode('firstperson');setCameraMode('firstperson');}
+    if(!v){if(drivingId) c?.setDrivingEntity(null);c?.setCameraMode('orbit');setCameraMode('orbit');if(selectedId)c?.frameEntity(selectedId);}
+  }
+  function tool(name:string,Icon:typeof Move,action:()=>void,active=false,disabled=false){
+    return <button aria-label={name} title={name} onClick={action} className={active?'active':''} disabled={disabled}><Icon/></button>
+  }
+  useEffect(()=>{
+    if(inRoom||spawning)return;
+    const timer=setTimeout(()=>setSaved(saveStudio(capture())),320);
+    return ()=>clearTimeout(timer);
+  },[inRoom,spawning,rules,selectedEntity,report,telemetry.entityCount]);
+
+  useEffect(()=>{document.body.dataset.state=appState;controllerRef.current?.setAppState(appState)},[appState]);
   // Helper to sync selectedEntity snapshot
   const refreshSelected = useCallback((id: string | null) => {
     setSelectedId(id);
+    if(!id)setMode(m=>m==="edit"?"add":m);
     if (!id || !controllerRef.current) {
       setSelectedEntity(null);
       return;
@@ -231,19 +320,26 @@ export default function App() {
     });
 
     controllerRef.current = controller;
-    controller.setAppState(shouldAutostart() ? 'playing' : 'title');
+    controller.setAppState('playing');
     controller.setGizmoMode(null);
 
+    if(!inRoom){
+      const draft=loadStudio();
+      if(draft) restore(draft);
+      else void build(HERO,true);
+    }
+    void fetch('/api/health').then(r=>r.json()).then(v=>setCanUseAI(v.aiAvailable===true)).catch(()=>{});
     checkWebXRSupport().then((ok) => setNativeVRSupported(ok)).catch(() => {});
 
     return () => {
-      controller.dispose();
+      streamAbortRef.current?.abort(); controller.dispose();
       controllerRef.current = null;
     };
   }, [refreshSelected]);
 
   // Connect real WebSocket multiplayer client
   useEffect(() => {
+    if(!inRoom) return;
     const client = new MultiplayerClient({
       onStatus: setMpStatus,
       onMetrics: setMpMetrics,
@@ -254,8 +350,9 @@ export default function App() {
         setChat(msg.chat);
         setRules(msg.rules);
         controllerRef.current?.setRules(msg.rules);
+        controllerRef.current?.clearAllEntities(); refreshSelected(null); setReport(null);
         if (msg.entities.length > 0) {
-          controllerRef.current?.syncEntities(msg.entities);
+          controllerRef.current?.syncEntities(msg.entities);controllerRef.current?.frameEntities(msg.entities.map(e=>e.instanceId),true);
         }
         // Spawn existing remote peers in the 3D scene immediately on join
         for (const p of msg.peers) {
@@ -361,7 +458,7 @@ export default function App() {
       client.disconnect();
       mpRef.current = null;
     };
-  }, [roomId, playerName, playerColor]);
+  }, [roomId, playerName, playerColor,inRoom]);
 
   // Fetch marketplace catalog from server
   const fetchMarketplace = useCallback(async () => {
@@ -397,6 +494,9 @@ export default function App() {
         return;
       }
 
+      if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();travel(!e.shiftKey);return;}
+      if(e.key==='Escape'&&panel){setPanel(null);return;}
+      if(e.key==='Escape'&&play){setPlaying(false);return;}
       if (e.key === 'Escape' || e.key.toLowerCase() === 'p') {
         if (marketOpen) { setMarketOpen(false); return; }
         if (mpOpen) { setMpOpen(false); return; }
@@ -418,397 +518,9 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [appState, marketOpen, mpOpen, stereoVR]);
+  });
 
   // ---- Actions ----
-
-  const spawnBlueprint = (bp: EntityBlueprint, label?: string): WorldEntityInstance => {
-    const count = controllerRef.current?.getEntitiesSnapshot().length ?? 0;
-    // Place newly spawned objects visibly on the open foreground/midground arc
-    const slot = count % 6;
-    const xOffsets = [0, -7.5, 7.5, -13.5, 13.5, 0];
-    const zOffsets = [5.5, 4.5, 4.5, -2.5, -2.5, -9.5];
-    const pos: [number, number, number] = [xOffsets[slot], 0, zOffsets[slot]];
-    const yaw = slot === 0 ? 0 : 0.32 - (slot % 3) * 0.28;
-    const inst = createEntityInstance(bp, pos, [0, yaw, 0], selfIdRef.current);
-    controllerRef.current?.addEntity(inst, true);
-    mpRef.current?.send({ type: 'entity:spawn', entity: inst });
-    refreshSelected(inst.instanceId);
-    setTelemetry((prev) => ({
-      ...prev,
-      selectedId: inst.instanceId,
-      selectedName: bp.name,
-      selectedHp: Math.round(inst.state.hp),
-      selectedMaxHp: Math.round(inst.state.maxHp),
-      entityCount: (controllerRef.current?.getEntitiesSnapshot().length ?? prev.entityCount + 1),
-    }));
-    setSpawnNote(label ?? `Spawned ${bp.name}`);
-    setSpawnError(null);
-    return inst;
-  };
-
-  const stopStream = useCallback((silent = false) => {
-    if (liveTimerRef.current !== null) {
-      window.clearTimeout(liveTimerRef.current);
-      liveTimerRef.current = null;
-    }
-    if (streamAbortRef.current) {
-      streamAbortRef.current.abort();
-      streamAbortRef.current = null;
-    }
-    setSpawning(false);
-    if (!silent) {
-      setSpawnNote((prev) => (prev && prev.startsWith('Streaming') ? 'Generation stopped.' : prev));
-    }
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (liveTimerRef.current !== null) window.clearTimeout(liveTimerRef.current);
-      streamAbortRef.current?.abort();
-    };
-  }, []);
-
-  const getNextSpawnPose = (): { pos: [number, number, number]; yaw: number } => {
-    const count = controllerRef.current?.getEntitiesSnapshot().length ?? activeSlotCountRef.current;
-    const slot = count % 6;
-    const xOffsets = [0, -7.5, 7.5, -13.5, 13.5, 0];
-    const zOffsets = [5.5, 4.5, 4.5, -2.5, -2.5, -9.5];
-    const pos: [number, number, number] = [xOffsets[slot], 0, zOffsets[slot]];
-    // Front faces -Z while camera starts on +Z; rotate ~140° so hero front-3/4 faces the viewer
-    const yaw = slot === 0 ? Math.PI * 0.78 : Math.PI * 0.78 + (slot % 3 - 1) * 0.35;
-    return { pos, yaw };
-  };
-
-  const refineEntityWithAI = useCallback(async (instanceId: string, promptText: string, bypassCache = false) => {
-    setSpawning(true);
-    setSpawnError(null);
-    setSpawnNote('Refining with AI...');
-    try {
-      const res = await fetch('/api/forge', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: promptText, bypassCache }),
-      });
-      const data = (await res.json()) as { blueprint?: EntityBlueprint; error?: string };
-      if (!res.ok || !data.blueprint) {
-        setSpawnNote(null);
-        setSpawnError(data.error || 'AI refinement failed. Please try again.');
-        return;
-      }
-      writeCachedBlueprint(promptText, data.blueprint);
-      controllerRef.current?.upgradeEntityBlueprint(instanceId, data.blueprint);
-      mpRef.current?.send({
-        type: 'entity:update',
-        instanceId,
-        patch: { blueprint: data.blueprint },
-      });
-      refreshSelected(instanceId);
-      setSpawnNote(`AI refined ${data.blueprint.name} (${data.blueprint.parts.length} parts)`);
-    } catch {
-      setSpawnNote(null);
-      setSpawnError('AI refinement offline. Check your connection and try again.');
-    } finally {
-      setSpawning(false);
-    }
-  }, [refreshSelected]);
-
-  const startStreamForge = useCallback(async (
-    rawText: string,
-    mode: 'create' | 'modify',
-    targetEntity?: WorldEntityInstance | null,
-    reuseInstanceId?: string | null,
-    overrideDetail?: 'fast' | 'ultra'
-  ) => {
-    const cleaned = rawText.trim();
-    if (cleaned.length < 2) {
-      setSpawnError('Describe what you want to build (at least 2 characters).');
-      return;
-    }
-
-    // Cancel any previous live stream immediately
-    if (liveTimerRef.current !== null) {
-      window.clearTimeout(liveTimerRef.current);
-      liveTimerRef.current = null;
-    }
-    if (streamAbortRef.current) {
-      streamAbortRef.current.abort();
-      streamAbortRef.current = null;
-    }
-
-    const abort = new AbortController();
-    streamAbortRef.current = abort;
-
-    const effectiveMode: 'create' | 'modify' = mode === 'modify' && targetEntity ? 'modify' : 'create';
-    const currentModel = effectiveMode === 'modify' && targetEntity
-      ? serializeEntityPartsForModify(targetEntity.blueprint)
-      : undefined;
-
-    setSpawning(true);
-    setStreamPartCount(0);
-    setSpawnError(null);
-    setSpawnNote(effectiveMode === 'modify' && targetEntity ? `Streaming modifications to ${targetEntity.blueprint.name}...` : `Streaming "${cleaned}"...`);
-
-    let activeId: string | null = effectiveMode === 'modify' && targetEntity
-      ? targetEntity.instanceId
-      : (reuseInstanceId ?? null);
-    let createdPlaceholder = false;
-    let receivedAnyPart = false;
-    let finalBlueprint: EntityBlueprint | null = null;
-    let spawnedPose: { pos: [number, number, number]; yaw: number } | null = null;
-
-    const ensureEntity = (bp: EntityBlueprint) => {
-      if (effectiveMode === 'modify' && targetEntity) {
-        activeId = targetEntity.instanceId;
-        return activeId;
-      }
-      if (activeId) {
-        const exists = controllerRef.current?.getEntitiesSnapshot().some((e) => e.instanceId === activeId);
-        if (exists) return activeId;
-      }
-      spawnedPose = getNextSpawnPose();
-      const inst = createEntityInstance(bp, spawnedPose.pos, [0, spawnedPose.yaw, 0], selfIdRef.current);
-      controllerRef.current?.addEntity(inst, false);
-      controllerRef.current?.selectEntity(inst.instanceId);
-      activeId = inst.instanceId;
-      liveEntityIdRef.current = inst.instanceId;
-      createdPlaceholder = true;
-      activeSlotCountRef.current += 1;
-      refreshSelected(inst.instanceId);
-      setTelemetry((prev) => ({
-        ...prev,
-        selectedId: inst.instanceId,
-        selectedName: bp.name,
-        selectedHp: Math.round(inst.state.hp),
-        selectedMaxHp: Math.round(inst.state.maxHp),
-        entityCount: controllerRef.current?.getEntitiesSnapshot().length ?? prev.entityCount + 1,
-      }));
-      return activeId;
-    };
-
-    try {
-      const effectiveDetail = overrideDetail ?? detailMode;
-      const res = await fetch('/api/forge/stream', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: cleaned, mode: effectiveMode, detail: effectiveDetail, currentModel }),
-        signal: abort.signal,
-      });
-
-      if (!res.ok) {
-        let errMsg = `Generation failed (${res.status}).`;
-        try {
-          const json = (await res.json()) as { error?: string };
-          if (json.error) errMsg = json.error;
-        } catch {
-          // ignore non-JSON error
-        }
-        throw new Error(errMsg);
-      }
-
-      if (!res.body) {
-        throw new Error('Streaming response body unavailable.');
-      }
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let sseBuffer = '';
-
-      let lastFlushAt = 0;
-      let pendingTimer: number | null = null;
-      let pendingPart: {
-        id: string;
-        bp: EntityBlueprint;
-        partPos?: [number, number, number];
-        partCount: number;
-      } | null = null;
-
-      const flushPendingPart = () => {
-        if (pendingTimer !== null) {
-          window.clearTimeout(pendingTimer);
-          pendingTimer = null;
-        }
-        if (!pendingPart || abort.signal.aborted) {
-          pendingPart = null;
-          return;
-        }
-        const p = pendingPart;
-        pendingPart = null;
-        lastFlushAt = performance.now();
-        setStreamPartCount(p.partCount);
-        controllerRef.current?.updateStreamingEntity(p.id, p.bp, p.partPos, false);
-        setSpawnNote(`Streaming live · ${p.bp.name}`);
-      };
-
-      const handleEvent = (eventName: string, dataStr: string) => {
-        if (!dataStr) return;
-        let payload: Record<string, unknown>;
-        try {
-          payload = JSON.parse(dataStr) as Record<string, unknown>;
-        } catch {
-          return;
-        }
-
-        if (eventName === 'meta') {
-          const bp = payload.blueprint as EntityBlueprint | undefined;
-          const meta = payload.meta as { name?: string } | undefined;
-          if (bp && effectiveMode === 'create') {
-            ensureEntity(bp);
-          }
-          setSpawnNote(`Streaming live · ${meta?.name || cleaned}...`);
-        } else if (eventName === 'part') {
-          const bp = payload.blueprint as EntityBlueprint | undefined;
-          const part = payload.part as { position?: [number, number, number] } | undefined;
-          const partCount = typeof payload.partCount === 'number' ? payload.partCount : 0;
-          if (!bp) return;
-          const id = ensureEntity(bp);
-          receivedAnyPart = true;
-          finalBlueprint = bp;
-          pendingPart = { id, bp, partPos: part?.position, partCount };
-          const elapsedSinceFlush = performance.now() - lastFlushAt;
-          if (elapsedSinceFlush >= 120 || partCount <= 2) {
-            flushPendingPart();
-          } else if (pendingTimer === null) {
-            pendingTimer = window.setTimeout(flushPendingPart, Math.max(20, 120 - elapsedSinceFlush));
-          }
-        } else if (eventName === 'done') {
-          if (pendingTimer !== null) {
-            window.clearTimeout(pendingTimer);
-            pendingTimer = null;
-          }
-          pendingPart = null;
-          const bp = payload.blueprint as EntityBlueprint | undefined;
-          const partCount = typeof payload.partCount === 'number' ? payload.partCount : (bp?.parts.length ?? 0);
-          if (!bp) return;
-          const id = ensureEntity(bp);
-          receivedAnyPart = true;
-          finalBlueprint = bp;
-          setStreamPartCount(partCount);
-          controllerRef.current?.updateStreamingEntity(id, bp, undefined, true);
-          if (effectiveMode === 'create') {
-            writeCachedBlueprint(cleaned, bp);
-          }
-          const latest = controllerRef.current?.getEntitiesSnapshot().find((e) => e.instanceId === id);
-          if (latest) {
-            if (effectiveMode === 'modify' || !createdPlaceholder) {
-              mpRef.current?.send({
-                type: 'entity:update',
-                instanceId: id,
-                patch: { blueprint: bp },
-              });
-            } else {
-              mpRef.current?.send({ type: 'entity:spawn', entity: latest });
-            }
-          }
-          refreshSelected(id);
-          setSpawnNote(`${effectiveMode === 'modify' ? 'Updated' : 'Built'} live: ${bp.name} (${partCount} parts)`);
-        } else if (eventName === 'error') {
-          if (pendingTimer !== null) {
-            window.clearTimeout(pendingTimer);
-            pendingTimer = null;
-          }
-          pendingPart = null;
-          const message = typeof payload.error === 'string' ? payload.error : 'Generation failed.';
-          setSpawnError(message);
-          setSpawnNote(null);
-          if (createdPlaceholder && !receivedAnyPart && activeId) {
-            controllerRef.current?.removeEntity(activeId);
-            if (liveEntityIdRef.current === activeId) liveEntityIdRef.current = null;
-            setSelectedId(null);
-            setSelectedEntity(null);
-          }
-        }
-      };
-
-      while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        sseBuffer += decoder.decode(value, { stream: true });
-        let sepIdx: number;
-        while ((sepIdx = sseBuffer.indexOf('\n\n')) >= 0) {
-          const rawBlock = sseBuffer.slice(0, sepIdx);
-          sseBuffer = sseBuffer.slice(sepIdx + 2);
-          const lines = rawBlock.split('\n');
-          let evName = 'message';
-          const dataLines: string[] = [];
-          for (const line of lines) {
-            if (line.startsWith('event:')) evName = line.slice(6).trim();
-            else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
-          }
-          if (dataLines.length > 0) {
-            handleEvent(evName, dataLines.join('\n'));
-          }
-        }
-      }
-
-      if (sseBuffer.trim()) {
-        const lines = sseBuffer.split('\n');
-        let evName = 'message';
-        const dataLines: string[] = [];
-        for (const line of lines) {
-          if (line.startsWith('event:')) evName = line.slice(6).trim();
-          else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
-        }
-        if (dataLines.length > 0) handleEvent(evName, dataLines.join('\n'));
-      }
-
-      if (!abort.signal.aborted && !finalBlueprint && !createdPlaceholder) {
-        setSpawnError((prev) => prev ?? 'No parts received from generator. Try another description.');
-      }
-    } catch (err: unknown) {
-      if ((err as { name?: string })?.name === 'AbortError' || abort.signal.aborted) {
-        return;
-      }
-      const message = err instanceof Error ? err.message : 'Streaming connection failed.';
-      setSpawnError(message);
-      setSpawnNote(null);
-      if (createdPlaceholder && !receivedAnyPart && activeId) {
-        controllerRef.current?.removeEntity(activeId);
-        if (liveEntityIdRef.current === activeId) liveEntityIdRef.current = null;
-        setSelectedId(null);
-        setSelectedEntity(null);
-      }
-    } finally {
-      if (streamAbortRef.current === abort) {
-        streamAbortRef.current = null;
-        setSpawning(false);
-      }
-    }
-  }, [detailMode, refreshSelected]);
-
-  const handlePromptChange = (val: string) => {
-    setPrompt(val);
-    setSpawnError(null);
-    if (liveTimerRef.current !== null) {
-      window.clearTimeout(liveTimerRef.current);
-      liveTimerRef.current = null;
-    }
-
-    const trimmed = val.trim();
-    if (trimmed.length === 0) {
-      // Clearing input releases the live slot so the next prompt spawns a new separate object
-      liveEntityIdRef.current = null;
-      return;
-    }
-
-    if (liveType && trimmed.length >= 6) {
-      const effectiveMode: 'create' | 'modify' = forgeMode === 'modify' && selectedEntity ? 'modify' : 'create';
-      const target = effectiveMode === 'modify' ? selectedEntity : null;
-      const reuse = effectiveMode === 'create' ? liveEntityIdRef.current : null;
-      liveTimerRef.current = window.setTimeout(() => {
-        liveTimerRef.current = null;
-        void startStreamForge(val, effectiveMode, target, reuse);
-      }, 950);
-    }
-  };
-
-  const handleSubmitPrompt = (e: React.FormEvent) => {
-    e.preventDefault();
-    const effectiveMode: 'create' | 'modify' = forgeMode === 'modify' && selectedEntity ? 'modify' : 'create';
-    const target = effectiveMode === 'modify' ? selectedEntity : null;
-    const reuse = effectiveMode === 'create' ? liveEntityIdRef.current : null;
-    void startStreamForge(prompt, effectiveMode, target, reuse);
-  };
 
   const handleUpdateRules = (patch: Partial<GameRules>) => {
     setRules((prev) => {
@@ -820,6 +532,7 @@ export default function App() {
   };
 
   const handleLoadWorld = (world: MarketplaceWorld) => {
+    remember();stopStream(true);setReport(null);
     const ents = world.entities.map((e) =>
       createEntityInstance(e.blueprint, e.position, e.rotation, selfIdRef.current, e.scale)
     );
@@ -898,9 +611,7 @@ export default function App() {
 
   const handleClearArena = () => {
     stopStream(true);
-    liveEntityIdRef.current = null;
-    activeSlotCountRef.current = 0;
-    setForgeMode('create');
+    setMode('scene');setReport(null);
     controllerRef.current?.clearAllEntities();
     controllerRef.current?.resetCamera();
     mpRef.current?.send({ type: 'world:load', entities: [], rules, worldTitle: 'Empty Proving Ground' });
@@ -925,9 +636,7 @@ export default function App() {
 
   const handleResetWorld = () => {
     stopStream(true);
-    liveEntityIdRef.current = null;
-    activeSlotCountRef.current = 0;
-    setForgeMode('create');
+    setMode('scene');setReport(null);
     const defRules = { ...DEFAULT_GAME_RULES };
     setRules(defRules);
     controllerRef.current?.setRules(defRules);
@@ -976,7 +685,7 @@ export default function App() {
       setScriptLogs([{ text: 'Select an object in the 3D viewport first.', isError: true }]);
       return;
     }
-    selectedEntity.scriptCode = scriptDraft;
+    controllerRef.current?.applyRemotePatch(selectedEntity.instanceId,{scriptCode:scriptDraft});
     controllerRef.current?.triggerEntityAction(selectedEntity.instanceId, 'run_script');
     mpRef.current?.send({
       type: 'entity:update',
@@ -988,7 +697,7 @@ export default function App() {
 
   const handleJoinRoom = (nextRoom: string, nextName: string, nextColor: string) => {
     const cleanRoom = nextRoom.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24) || 'lobby';
-    setRoomId(cleanRoom);
+    stopStream(true);setInRoom(true);setMpOpen(false);setMode('add');setRoomId(cleanRoom);
     setPlayerName(nextName);
     setPlayerColor(nextColor);
     const url = new URL(window.location.href);
@@ -1042,138 +751,86 @@ export default function App() {
         />
       )}
 
-      {/* Active Studio / Gameplay HUD */}
-      {appState === 'playing' && (
-        <div className="fixed inset-0 z-10 pointer-events-none">
-          {/* Top-Left Minimal Brand + Live Room Info */}
-          <div className="fixed top-4 left-4 flex items-center gap-2.5 px-3 py-2 bg-[#15181E]/88 border border-white/10 rounded-lg pointer-events-auto max-w-[calc(100vw-220px)] overflow-hidden">
-            <span className="font-display text-sm font-bold text-white whitespace-nowrap">AetherForge</span>
-            <span className="hidden sm:inline text-xs text-[#9BA3B2]" aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => setMpOpen(true)}
-              className="hidden sm:inline text-xs text-[#CBD2DE] hover:text-[#F59E0B] whitespace-nowrap cursor-pointer"
-            >
-              Room {roomId}
-            </button>
-            <span className="hidden md:inline text-xs text-[#9BA3B2]" aria-hidden="true">·</span>
-            <span
-              data-testid="entity-count"
-              className="hidden md:inline text-xs text-[#CBD2DE] tabular-nums whitespace-nowrap"
-            >
-              {telemetry.entityCount} objects
-            </span>
+      {appState==='playing' && <div className="studio">
+        <header>
+          <div className="brand"><svg viewBox="0 0 36 36" width="34" height="34" fill="currentColor" aria-hidden><path d="M1 30 16 4h8L9 30zm12 0L25 9l10 17-7 4-4-8-4 8z"/></svg>Dreamlab</div>
+          <button className="project" onClick={()=>toggle('objects')}><Layers3 size={16}/><span>{inRoom?roomId:'Freight Yard'}</span><ChevronDown size={14}/></button>
+          <div className="modes">
+            <button className={!play?'active':''} onClick={()=>setPlaying(false)}><Box/>Build</button>
+            <button className={play?'active':''} onClick={()=>setPlaying(true)}><Play fill="currentColor"/>Play</button>
           </div>
-
-          {/* Top-Center Boss Health Bar (only when Destroy Boss rule is active and a creature exists) */}
-          {rules.winCondition === 'destroy_boss' && telemetry.bossName && telemetry.bossMaxHp > 0 && (
-            <div className="fixed top-4 left-1/2 -translate-x-1/2 w-[min(360px,52vw)] px-4 py-2 bg-[#15181E]/90 border border-[#EF4444]/40 rounded-lg">
-              <div className="flex justify-between text-[11px] font-semibold text-white mb-1">
-                <span>{telemetry.bossName}</span>
-                <span className="tabular-nums text-[#FCA5A5]">
-                  {telemetry.bossHp}/{telemetry.bossMaxHp}
-                </span>
-              </div>
-              <div className="h-2 bg-[#2B1416] rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-[#EF4444] transition-all duration-150"
-                  style={{ width: `${Math.max(0, (telemetry.bossHp / telemetry.bossMaxHp) * 100)}%` }}
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Top-Right Compact Utility Controls */}
-          <div className="fixed top-4 right-4 flex items-center gap-1.5 pointer-events-auto">
-            <button
-              type="button"
-              aria-label="Open multiplayer"
-              title="Multiplayer & Chat"
-              onClick={(e) => { e.currentTarget.blur(); setMpOpen(true); }}
-              className="inline-flex items-center gap-1.5 h-9 px-3 bg-[#15181E]/88 hover:bg-[#232833] border border-white/10 rounded-lg text-xs text-[#ECEEF2] whitespace-nowrap cursor-pointer"
-            >
-              <Users className="w-4 h-4 text-[#F59E0B]" />
-              <span className="hidden md:inline tabular-nums">{peers.length || 1}</span>
-            </button>
-
-            <button
-              type="button"
-              aria-label="Open marketplace"
-              title="World Marketplace"
-              onClick={(e) => { e.currentTarget.blur(); setMarketOpen(true); }}
-              className="inline-flex items-center gap-1.5 h-9 px-3 bg-[#15181E]/88 hover:bg-[#232833] border border-white/10 rounded-lg text-xs text-[#ECEEF2] whitespace-nowrap cursor-pointer"
-            >
-              <Store className="w-4 h-4" />
-              <span className="hidden md:inline">Marketplace</span>
-            </button>
-
-            <button
-              type="button"
-              aria-label={stereoVR ? 'Exit VR mode' : 'Enter VR mode'}
-              title="WebXR / Stereo VR Preview"
-              onClick={(e) => { e.currentTarget.blur(); void handleToggleVR(); }}
-              className={`inline-flex items-center gap-1.5 h-9 px-3 border rounded-lg text-xs whitespace-nowrap cursor-pointer ${
-                stereoVR
-                  ? 'bg-[#F59E0B] text-[#111317] border-[#F59E0B] font-semibold'
-                  : 'bg-[#15181E]/88 hover:bg-[#232833] text-[#ECEEF2] border-white/10'
-              }`}
-            >
-              <Glasses className="w-4 h-4" />
-              <span className="hidden sm:inline">VR</span>
-            </button>
-
-            <button
-              type="button"
-              aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-              title="Mute [M]"
-              onClick={(e) => {
-                e.currentTarget.blur();
-                setMuted((prev) => {
-                  controllerRef.current?.setMuted(!prev);
-                  return !prev;
-                });
-              }}
-              className="flex items-center justify-center w-9 h-9 bg-[#15181E]/88 hover:bg-[#232833] border border-white/10 rounded-lg text-[#ECEEF2] cursor-pointer"
-            >
-              {muted ? <VolumeX className="w-4 h-4 text-[#FCA5A5]" /> : <Volume2 className="w-4 h-4" />}
-            </button>
-
-            <button
-              type="button"
-              aria-label="Pause simulation"
-              title="Pause [Esc]"
-              onClick={(e) => { e.currentTarget.blur(); setAppState('paused'); }}
-              className="flex items-center justify-center w-9 h-9 bg-[#15181E]/88 hover:bg-[#232833] border border-white/10 rounded-lg text-[#ECEEF2] cursor-pointer"
-            >
-              <Pause className="w-4 h-4" />
-            </button>
+          <div className="right">
+            <small className="save">{inRoom?mpStatus:saved?'Saved locally':'Local scene'}</small>
+            <button title="Multiplayer rooms" aria-label="Multiplayer rooms" onClick={()=>setMpOpen(true)}><Users/><span>Rooms</span></button>
+            <button title="Scene menu" aria-label="Scene menu" onClick={()=>toggle('more')}><Menu/></button>
           </div>
-
-          {/* Center Crosshair in First-Person Mode */}
-          {cameraMode === 'firstperson' && (
-            <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-              <div className="w-4 h-4 border border-[#F59E0B]/85 rounded-full flex items-center justify-center">
-                <div className="w-1 h-1 bg-[#F59E0B] rounded-full" />
-              </div>
+        </header>
+        {panel==='more' && <aside className="fly menu">
+          <button onClick={()=>{setPanel(null);setMarketOpen(true)}}><Store/>World library</button>
+          <button onClick={()=>{setPanel(null);setMpOpen(true)}}><Users/>Multiplayer rooms</button>
+          {inRoom&&<button onClick={()=>{location.search=''}}>Return to local scene</button>}
+          <button onClick={()=>{setMuted(!muted);controllerRef.current?.setMuted(!muted)}}>{muted?<VolumeX/>:<Volume2/>}{muted?'Unmute':'Mute'} sound</button>
+          <button onClick={()=>{setPanel(null);void handleToggleVR()}}><Glasses/>{nativeVRSupported?'Enter VR':'Stereo view'}</button>
+          <button onClick={()=>{setPanel(null);setAppState('paused')}}><Pause/>Pause</button>
+          <button onClick={()=>{setPanel(null);openTools('rules')}}><SlidersHorizontal/>World settings</button>
+          {!inRoom&&<button onClick={()=>{remember();handleClearArena();setPanel(null);setReport(null)}}><Trash2/>Clear scene</button>}
+        </aside>}
+        {panel==='objects' && <aside className="fly objects">
+          <strong>Scene objects · {telemetry.entityCount}</strong>
+          {controllerRef.current?.getEntitiesSnapshot().map(e=><button key={e.instanceId} className={selectedId===e.instanceId?'active':''} onClick={()=>{controllerRef.current?.selectEntity(e.instanceId);controllerRef.current?.frameEntity(e.instanceId);setPanel(null)}}><Box/>{e.blueprint.name}</button>)}
+          <button onClick={()=>{setPanel(null);setMarketOpen(true)}}><Store/>Browse worlds</button>
+        </aside>}
+        {!play && <nav>
+          {tool('Select',MousePointer2,()=>gizmo(null),!gizmoMode)}
+          {tool('Move',Move,()=>gizmo('translate'),gizmoMode==='translate',!selectedId)}
+          {tool('Rotate',Rotate3d,()=>gizmo('rotate'),gizmoMode==='rotate',!selectedId)}
+          {tool('Scale',Scaling,()=>gizmo('scale'),gizmoMode==='scale',!selectedId)}
+          <hr/>
+          {tool('Frame scene',Scan,()=>controllerRef.current?.frameEntities(controllerRef.current.getEntitiesSnapshot().map(e=>e.instanceId)))}
+          {tool('Inspector',SlidersHorizontal,()=>openTools('edit'),!dockCollapsed)}
+          {!inRoom&&<><hr/>{tool('Undo',Undo2,()=>travel(),false,!past.current.length||spawning)}{tool('Redo',Redo2,()=>travel(false),false,!future.current.length||spawning)}</>}
+        </nav>}
+        {play && <div className="playbar">
+          <b>{Math.round(telemetry.speedKmh)} km/h</b>
+          {selectedEntity?.blueprint.physics.isDrivable&&<button onClick={handleToggleDrive}>{drivingId?'Exit vehicle':'Drive'} · E</button>}
+          <button onClick={()=>controllerRef.current?.firePlayerPlasma()}>Fire · F</button>
+          <span>WASD move · Shift boost</span>
+          <button onClick={()=>setPlaying(false)}>Exit play</button>
+        </div>}
+        {telemetry.bossName&&rules.winCondition==='destroy_boss'&&<div className="boss">{telemetry.bossName} · {telemetry.bossHp}/{telemetry.bossMaxHp} HP</div>}
+        {!play && dockCollapsed && <>
+          {selectedEntity&&<div className="identity"><small>{selectedEntity.blueprint.category} / {String(telemetry.entityCount).padStart(2,'0')}</small>
+            <button onClick={()=>openTools('edit')}>{selectedEntity.blueprint.name}<ChevronRight/></button>
+            <span>{selectedEntity.blueprint.parts.length} parts</span></div>}
+          <div className="promptArea">
+          {panel==='ideas'&&<section className="fly ideas"><strong>Try a scene</strong>
+            {EXAMPLES.map(x=><button key={x} onClick={()=>{setMode(inRoom?'add':'scene');setPrompt(x);setPanel(null);promptRef.current?.focus()}}><ArrowUpLeft/>{x}</button>)}</section>}
+          {panel==='review' && report && <section className="fly review">
+            <div className="row"><strong>Build review</strong><button aria-label="Close review" onClick={()=>setPanel(null)}><X/></button></div>
+            <button className="repeat" onClick={()=>{setPrompt(report.prompt);setPanel(null);promptRef.current?.focus()}}>{report.prompt}<Pencil/></button>
+            <p>{report.source} · {report.ms.toFixed(1)} ms to assemble · {report.audit.matched}/{report.audit.total} checks matched</p>
+            {!!report.ids.length && <p>{frame?frame.visible+' of '+frame.total+' visible in the depth pass · '+(frame.coverage*100).toFixed(1)+'% frame coverage'+(frame.clipped.length?' · edge clipping':''):'Frame check pending or unavailable'}</p>}
+            {report.audit.checks.map((v,i)=><div className={'check '+v.status} key={i}><b>{v.status==='matched'?'✓':'!'} {v.phrase}</b><span>{v.evidence}</span></div>)}
+            <p>Checks use geometry, materials and visibility. Visual resemblance still needs your eye.</p>
+          </section>}
+          {(spawnError||spawnNote)&&<button className="notice" role="status" onClick={()=>{setSpawnError(null);setSpawnNote(null)}}>{spawnError||spawnNote} <X/></button>}
+          <form className="compose" onSubmit={e=>{e.preventDefault();void build(prompt)}}>
+            <div className="row input"><Sparkles/><input data-testid="prompt" ref={promptRef} maxLength={360} value={prompt}
+              aria-label="Describe your build" onChange={e=>{setPrompt(e.target.value);setSpawnError(null);setSpawnNote(null)}}
+              placeholder={mode==='edit'?'What should change? Try “make it blue”':mode==='add'?'Describe what to add to this scene…':'Describe a scene or object to build…'}/>
             </div>
-          )}
-
-          {/* Live Vehicle Speedometer (only when actively driving!) */}
-          {drivingId && (
-            <div className="fixed bottom-44 right-5 px-4 py-2.5 bg-[#15181E]/90 border border-white/12 rounded-lg text-right">
-              <div className="font-display text-3xl font-bold text-white tabular-nums leading-none" data-testid="speed-readout">
-                {telemetry.speedKmh}
-              </div>
-              <div className="text-[11px] text-[#9BA3B2] mt-0.5">
-                KM/H {telemetry.drifting ? '· DRIFT' : ''}
-              </div>
-              <div className="mt-2 h-1.5 w-24 bg-[#272C37] rounded-full overflow-hidden">
-                <div className="h-full bg-[#F59E0B]" style={{ width: `${telemetry.boost}%` }} />
-              </div>
+            <div className="row actions">
+              <select aria-label="Build mode" value={inRoom&&mode==='scene'?'add':mode} onChange={e=>setMode(e.target.value as typeof mode)}>
+                {!inRoom&&<option value="scene">New scene</option>}<option value="add">Add object</option><option disabled={!selectedId} value="edit">Edit selected</option>
+              </select>
+              <button type="button" aria-label="Examples" title="Examples" onClick={()=>toggle('ideas')}><Lightbulb/><span>Examples</span></button>
+              {canUseAI&&<button type="button" aria-label="Switch generator" onClick={()=>setRemote(!remote)}>{remote?'Gemini':'Local'}</button>}
+              {report&&<button aria-label="Build review" type="button" className={'audit '+(report.audit.complete&&(!frame||frame.total===frame.visible&&!frame.clipped.length)?'ok':'')} onClick={()=>toggle('review')}><ListChecks/>{report.audit.matched}/{report.audit.total}<span>checks</span></button>}
+              {spawning?<button type="button" className="cta" onClick={()=>stopStream()}>Stop · {streamPartCount}</button>:<button type="submit" className="cta" disabled={!prompt.trim()}>{mode==='edit'?'Apply':'Generate'}<ArrowUp/></button>}
             </div>
-          )}
-
-          {/* Collapsible Bottom Studio Dock with Docked Quick-Action Bar */}
+          </form>
+          </div></>}
+        {!play && !dockCollapsed && 
           <BottomDock
             collapsed={dockCollapsed}
             onToggleCollapse={() => setDockCollapsed((c) => !c)}
@@ -1188,124 +845,7 @@ export default function App() {
                 controllerRef.current?.setGizmoMode(null);
               }
             }}
-            prompt={prompt}
-            onPromptChange={handlePromptChange}
-            liveType={liveType}
-            onToggleLiveType={() => setLiveType((v) => !v)}
-            detailMode={detailMode}
-            onToggleDetailMode={() => setDetailMode((d) => (d === 'ultra' ? 'fast' : 'ultra'))}
-            forgeMode={forgeMode}
-            onForgeModeChange={(nextMode) => {
-              setForgeMode(nextMode);
-              if (nextMode === 'create') liveEntityIdRef.current = null;
-            }}
             spawning={spawning}
-            streamPartCount={streamPartCount}
-            spawnError={spawnError}
-            spawnNote={spawnNote}
-            onSubmitPrompt={handleSubmitPrompt}
-            onStopStream={() => stopStream(false)}
-            onClearArena={handleClearArena}
-            quickActionBar={selectedEntity ? (
-              <div
-                data-testid="quick-action-bar"
-                className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#15181E]/94 border border-white/14 rounded-lg shadow-xl max-w-[95vw] overflow-x-auto"
-              >
-                <span className="text-xs font-semibold text-white whitespace-nowrap px-1.5 max-w-[150px] truncate">
-                  {selectedEntity.blueprint.name}
-                </span>
-                <span className="text-[11px] text-[#9BA3B2] tabular-nums whitespace-nowrap pr-1">
-                  {telemetry.selectedHp}/{telemetry.selectedMaxHp}
-                </span>
-                <div className="h-4 w-px bg-white/12 shrink-0" />
-                {selectedEntity.blueprint.physics.isDrivable && (
-                  <button
-                    type="button"
-                    onClick={handleToggleDrive}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md whitespace-nowrap shrink-0 cursor-pointer ${
-                      drivingId === selectedEntity.instanceId
-                        ? 'bg-[#EF4444] text-white'
-                        : 'bg-[#F59E0B] hover:bg-[#FBBF24] text-[#111317]'
-                    }`}
-                  >
-                    <Car className="w-3.5 h-3.5" />
-                    {drivingId === selectedEntity.instanceId ? 'Exit [E]' : 'Drive [E]'}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    controllerRef.current?.triggerEntityAction(selectedEntity.instanceId, 'toggle_active');
-                    mpRef.current?.send({ type: 'entity:action', instanceId: selectedEntity.instanceId, action: 'toggle_active' });
-                  }}
-                  className="inline-flex items-center gap-1 px-2 py-1 text-xs text-[#E5E9F0] bg-[#1E222B] hover:bg-[#2A303D] rounded-md whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  {selectedEntity.state.active ? <Square className="w-3 h-3 text-[#F59E0B]" /> : <Play className="w-3 h-3 text-[#34D399]" />}
-                  {selectedEntity.state.active ? 'Pause' : 'Operate'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => controllerRef.current?.firePlayerPlasma()}
-                  className="inline-flex items-center gap-1 px-2 py-1 text-xs text-[#FBBF24] bg-[#1E222B] hover:bg-[#2A303D] rounded-md whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Crosshair className="w-3 h-3" /> Fire [F]
-                </button>
-                <button
-                  type="button"
-                  disabled={spawning}
-                  onClick={() =>
-                    void startStreamForge(
-                      `Upgrade "${selectedEntity.blueprint.prompt || selectedEntity.blueprint.name}" with ultra-detailed sculpted tubes, lathe barrels, bevels, suspension, trim, and tight attached alignment.`,
-                      'modify',
-                      selectedEntity,
-                      null,
-                      'ultra'
-                    )
-                  }
-                  className="inline-flex items-center gap-1 px-2 py-1 text-xs text-[#7DD3FC] bg-[#1E222B] hover:bg-[#2A303D] border border-[#38BDF8]/35 rounded-md whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
-                >
-                  <Sparkles className="w-3 h-3" /> {spawning ? 'CAD...' : 'Ultra Polish'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const dup = createEntityInstance(
-                      selectedEntity.blueprint,
-                      [selectedEntity.position[0] + 3.2, selectedEntity.position[1], selectedEntity.position[2] + 1.5],
-                      selectedEntity.rotation,
-                      selfIdRef.current,
-                      selectedEntity.scale
-                    );
-                    controllerRef.current?.addEntity(dup, true);
-                    mpRef.current?.send({ type: 'entity:spawn', entity: dup });
-                    refreshSelected(dup.instanceId);
-                  }}
-                  aria-label="Duplicate selected"
-                  title="Duplicate"
-                  className="p-1 text-[#CBD2DE] hover:text-white bg-[#1E222B] hover:bg-[#2A303D] rounded-md shrink-0 cursor-pointer"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    controllerRef.current?.removeEntity(selectedEntity.instanceId);
-                    mpRef.current?.send({ type: 'entity:delete', instanceId: selectedEntity.instanceId });
-                    setSelectedId(null);
-                    setSelectedEntity(null);
-                    if (drivingId === selectedEntity.instanceId) {
-                      setDrivingId(null);
-                      setCameraMode('orbit');
-                    }
-                  }}
-                  aria-label="Delete selected"
-                  title="Delete"
-                  className="p-1 text-[#FCA5A5] bg-[#450A0A]/70 hover:bg-[#7F1D1D] rounded-md shrink-0 cursor-pointer"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ) : undefined}
             selectedEntity={selectedEntity}
             telemetry={telemetry}
             gizmoMode={gizmoMode}
@@ -1325,6 +865,7 @@ export default function App() {
               setSelectedEntity({ ...selectedEntity });
             }}
             onDuplicateSelected={() => {
+              remember();
               if (!selectedEntity) return;
               const dup = createEntityInstance(
                 selectedEntity.blueprint,
@@ -1349,16 +890,14 @@ export default function App() {
               setSelectedEntity({ ...selectedEntity, position: nextPos });
             }}
             onDeleteSelected={() => {
+              remember();setReport(null);
               if (!selectedEntity) return;
               controllerRef.current?.removeEntity(selectedEntity.instanceId);
               mpRef.current?.send({ type: 'entity:delete', instanceId: selectedEntity.instanceId });
               setSelectedId(null);
               setSelectedEntity(null);
             }}
-            onUpgradeSelectedAI={() => {
-              if (!selectedEntity) return;
-              void refineEntityWithAI(selectedEntity.instanceId, selectedEntity.blueprint.prompt || selectedEntity.blueprint.name, true);
-            }}
+            onUpgradeSelectedAI={undefined}
             cameraMode={cameraMode}
             onCameraModeChange={(m) => {
               setCameraMode(m);
@@ -1378,11 +917,9 @@ export default function App() {
             scriptLogs={scriptLogs}
             rules={rules}
             onUpdateRules={handleUpdateRules}
-            onResetWorld={handleResetWorld}
-          />
-        </div>
-      )}
-
+            onResetWorld={()=>{remember();handleResetWorld();setDockCollapsed(true)}}
+          />}
+        </div>}
       {/* Marketplace Modal */}
       {marketOpen && (
         <MarketplaceModal

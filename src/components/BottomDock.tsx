@@ -19,29 +19,14 @@ import type { GameRules, WeatherMode, WinConditionMode, WorldEntityInstance } fr
 import type { CameraMode, GizmoMode, TelemetrySnapshot } from '../engine/sceneController';
 import { FORGESCRIPT_EXAMPLES } from '../engine/scriptEngine';
 
-export type DockTab = 'spawn' | 'edit' | 'operate' | 'script' | 'rules';
+export type DockTab = 'edit' | 'operate' | 'script' | 'rules';
 
 interface BottomDockProps {
   collapsed: boolean;
   onToggleCollapse: () => void;
   tab: DockTab;
   onTabChange: (t: DockTab) => void;
-  prompt: string;
-  onPromptChange: (val: string) => void;
-  liveType: boolean;
-  onToggleLiveType: () => void;
-  detailMode: 'fast' | 'ultra';
-  onToggleDetailMode: () => void;
-  forgeMode: 'create' | 'modify';
-  onForgeModeChange: (mode: 'create' | 'modify') => void;
   spawning: boolean;
-  streamPartCount: number;
-  spawnError: string | null;
-  spawnNote: string | null;
-  onSubmitPrompt: (e: React.FormEvent) => void;
-  onStopStream: () => void;
-  onClearArena: () => void;
-  quickActionBar?: React.ReactNode;
   selectedEntity: WorldEntityInstance | null;
   telemetry: TelemetrySnapshot;
   gizmoMode: GizmoMode | null;
@@ -67,7 +52,7 @@ interface BottomDockProps {
 }
 
 const TABS: Array<{ id: DockTab; label: string }> = [
-  { id: 'spawn', label: 'Spawn' },
+
   { id: 'edit', label: 'Edit' },
   { id: 'operate', label: 'Operate' },
   { id: 'script', label: 'Script' },
@@ -79,22 +64,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   onToggleCollapse,
   tab,
   onTabChange,
-  prompt,
-  onPromptChange,
-  liveType,
-  onToggleLiveType,
-  detailMode,
-  onToggleDetailMode,
-  forgeMode,
-  onForgeModeChange,
   spawning,
-  streamPartCount,
-  spawnError,
-  spawnNote,
-  onSubmitPrompt,
-  onStopStream,
-  onClearArena,
-  quickActionBar,
   selectedEntity,
   telemetry,
   gizmoMode,
@@ -120,13 +90,6 @@ export const BottomDock: React.FC<BottomDockProps> = ({
 }) => {
   return (
     <div className="fixed left-1/2 -translate-x-1/2 bottom-3 z-20 w-[min(940px,95vw)] flex flex-col items-center pointer-events-none">
-      {/* Contextual Quick-Action Bar docked cleanly above Hide Dock — mathematically impossible to overlap! */}
-      {quickActionBar && (
-        <div className="mb-1.5 max-w-full pointer-events-auto">
-          {quickActionBar}
-        </div>
-      )}
-
       {/* Top Collapse Toggle Tab */}
       <div className="flex justify-center pointer-events-auto">
         <button
@@ -136,7 +99,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
           className="inline-flex items-center gap-1.5 px-3.5 py-1 text-[11px] font-medium text-[#CBD2DE] hover:text-white bg-[#15181E]/92 border border-b-0 border-white/12 rounded-t-lg whitespace-nowrap shrink-0 cursor-pointer"
         >
           {collapsed ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-          {collapsed ? 'Show Dock' : 'Hide Dock'}
+          {collapsed ? 'Show Dock' : 'Back to build'}
         </button>
       </div>
 
@@ -182,138 +145,6 @@ export const BottomDock: React.FC<BottomDockProps> = ({
 
         {/* Tab Bodies */}
         <div className="p-3">
-          {tab === 'spawn' && (
-            <div className="space-y-2.5">
-              <form onSubmit={onSubmitPrompt} className="flex items-center gap-2">
-                <div className="flex items-center p-0.5 bg-[#0D1015] border border-white/12 rounded-lg shrink-0" role="group" aria-label="Generation mode">
-                  <button
-                    type="button"
-                    onClick={() => onForgeModeChange('create')}
-                    className={`px-2.5 py-1.5 text-xs font-medium rounded-md whitespace-nowrap cursor-pointer transition-colors ${
-                      forgeMode === 'create'
-                        ? 'bg-[#262B35] text-white'
-                        : 'text-[#8B95A7] hover:text-white'
-                    }`}
-                  >
-                    New
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!selectedEntity}
-                    title={selectedEntity ? `Modify ${selectedEntity.blueprint.name} in place` : 'Select an object to modify'}
-                    onClick={() => onForgeModeChange('modify')}
-                    className={`px-2.5 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors ${
-                      !selectedEntity
-                        ? 'text-[#4B5563] cursor-not-allowed'
-                        : forgeMode === 'modify'
-                          ? 'bg-[#262B35] text-[#FBBF24] cursor-pointer'
-                          : 'text-[#8B95A7] hover:text-white cursor-pointer'
-                    }`}
-                  >
-                    Modify
-                  </button>
-                </div>
-
-                <input
-                  type="text"
-                  aria-label="Describe anything to build live in 3D"
-                  value={prompt}
-                  onChange={(e) => onPromptChange(e.target.value)}
-                  placeholder={
-                    forgeMode === 'modify' && selectedEntity
-                      ? `Modify "${selectedEntity.blueprint.name}": add wings, swap wheels, make it gold...`
-                      : 'Type anything to build live in 3D — nothing is preset...'
-                  }
-                  className="flex-1 min-w-0 px-3.5 py-2 text-sm bg-[#0D1015] text-white border border-white/12 rounded-lg focus:outline-none focus:border-[#F59E0B] placeholder:text-[#6B7280]"
-                />
-
-                <button
-                  type="button"
-                  onClick={onToggleDetailMode}
-                  aria-pressed={detailMode === 'ultra'}
-                  title="Ultra uses deeper Gemini 3 Flash CAD reasoning with 50-90 mirrored/arrayed sculpted parts"
-                  className={`px-3 py-2 text-xs font-medium rounded-lg border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                    detailMode === 'ultra'
-                      ? 'border-[#38BDF8]/80 bg-[#38BDF8]/18 text-[#7DD3FC]'
-                      : 'border-white/12 bg-[#1E222B] text-[#9BA3B2] hover:text-white'
-                  }`}
-                >
-                  {detailMode === 'ultra' ? 'Ultra' : 'Fast'}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onToggleLiveType}
-                  aria-pressed={liveType}
-                  title="Automatically streams custom 3D parts live as you pause typing"
-                  className={`px-3 py-2 text-xs font-medium rounded-lg border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                    liveType
-                      ? 'border-[#F59E0B]/70 bg-[#F59E0B]/15 text-[#FBBF24]'
-                      : 'border-white/12 bg-[#1E222B] text-[#9BA3B2] hover:text-white'
-                  }`}
-                >
-                  Live
-                </button>
-
-                {spawning ? (
-                  <button
-                    type="button"
-                    onClick={onStopStream}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-[#DC2626] hover:bg-[#EF4444] text-white rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <Square className="w-3.5 h-3.5" />
-                    Stop
-                  </button>
-                ) : (
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-[#F59E0B] hover:bg-[#FBBF24] text-[#111317] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    {forgeMode === 'modify' && selectedEntity ? 'Apply' : 'Build'}
-                  </button>
-                )}
-              </form>
-
-              {(spawnError || spawnNote) && (
-                <div
-                  data-testid="spawn-status"
-                  className={`text-xs px-2.5 py-1.5 rounded-md flex items-center justify-between gap-2 ${
-                    spawnError
-                      ? 'text-[#FCA5A5] bg-[#450A0A]/55'
-                      : spawning
-                        ? 'text-[#FDE68A] bg-[#451A03]/55'
-                        : 'text-[#A7F3D0] bg-[#064E3B]/45'
-                  }`}
-                >
-                  <span className="truncate">{spawnError ?? spawnNote}</span>
-                  {spawning && streamPartCount > 0 && (
-                    <span className="tabular-nums shrink-0 font-medium">{streamPartCount} parts live</span>
-                  )}
-                </div>
-              )}
-
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] text-[#7E8796] truncate">
-                  {forgeMode === 'modify' && selectedEntity
-                    ? `Editing ${selectedEntity.blueprint.name} in place · Switch to New to build separately`
-                    : liveType
-                      ? 'Live streaming ON · Pause typing to materialize parts one by one in 3D · Clear input to start a new object'
-                      : 'Live streaming OFF · Press Enter or Build to stream your custom 3D model'}
-                </span>
-                {telemetry.entityCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={onClearArena}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs text-[#FCA5A5] bg-[#450A0A]/55 hover:bg-[#7F1D1D]/70 border border-[#EF4444]/25 rounded-md whitespace-nowrap shrink-0 cursor-pointer transition-colors"
-                  >
-                    <Trash2 className="w-3 h-3" /> Clear
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-
           {tab === 'edit' && (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-1.5">
