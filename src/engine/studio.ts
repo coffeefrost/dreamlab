@@ -4,7 +4,7 @@ import type {PromptAudit} from './intent';
 
 export const HERO = 'Weathered orange rescue VTOL with twin ducted rotors, a glass cockpit and landing gear';
 export const EXAMPLES = [
-  HERO, 'Two blue cars left of a red dragon at sunset', 'Crimson stealth fighter jet',
+  HERO, 'A wooden bed with wheels, two red flags and a rocket engine strapped to the back', 'A teal six-wheel rover', 'Two blue cars left of a red dragon at sunset', 'Crimson stealth fighter jet',
   'Giant emerald spider mech', 'Orange excavator beside a yellow truck',
   'Ice crystal dragon above a stone castle', 'Gold electric guitar', 'Blue car with four red wheels'
 ];

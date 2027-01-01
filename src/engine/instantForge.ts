@@ -1,3 +1,5 @@
+import {furnishing} from './composition.ts';
+import {drone,rover} from './fieldKit.ts';
 import { identifyArchetype } from './archetypes.ts';
 import { buildLiftcraft } from './liftcraft.ts';
 import type {
@@ -159,7 +161,7 @@ function titleFromPrompt(prompt: string): string {
     .trim();
   const words = cleaned.split(' ').filter(Boolean).slice(0, 4);
   if (words.length === 0) return 'Custom Forge Asset';
-  return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+  return words.map((w) => /^(vtol|uav|pc|suv)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
 }
 
 function part(
@@ -1190,14 +1192,21 @@ export function applyModularAttachments(promptLower: string, parts: BlueprintPar
  * Supports 25+ recognizable base silhouettes + modular keyword attachments + color/material extraction.
  */
 export function compileInstantBlueprint(rawPrompt: string): EntityBlueprint {
-  const prompt = rawPrompt.trim().slice(0, 240);
-  const p = prompt.toLowerCase();
-  const theme = extractTheme(prompt);
-  const name = titleFromPrompt(prompt);
+  const prompt = rawPrompt.trim().slice(0, 360);
+  const p = prompt.toLowerCase().replace(/\b(?:jet|rocket)[ -](?:engines?|boosters?|motors?)\b/g,'propulsion');
+  const theme = extractTheme(prompt.split(/\bwith\b/i)[0]);
+  const name = titleFromPrompt(prompt.split(/\b(?:with|featuring|equipped)\b/i)[0].replace(/\s+at\s*$/i,''));
 
   let built: ArchetypeBuildResult;
   const materialPalette = buildPalette(theme);
-  if (identifyArchetype(prompt) === 'vtol') {
+  const subject=identifyArchetype(prompt);
+  if (subject==='chair'||subject==='table'||subject==='padded') {
+    built = furnishing(p,materialPalette);
+  } else if(subject==='drone') {
+    built = drone(p);
+  } else if(subject==='rover') {
+    built = rover(p,materialPalette);
+  } else if (subject === 'vtol') {
     built = buildLiftcraft(prompt, materialPalette);
   } else if (/\b(formula\s*1|f1|indy\s*car|open\s*wheel|grand\s*prix)\b/.test(p)) {
     built = buildFormula1();

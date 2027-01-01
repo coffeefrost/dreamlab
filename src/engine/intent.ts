@@ -1,3 +1,4 @@
+import {fitModules} from './composition.ts';
 import type {BlueprintMaterialDef as Material, BlueprintPart as Part, EntityBlueprint, GameRules} from '../shared/types.ts';
 import {ARCHETYPES, identifyArchetype, type ArchetypeKey} from './archetypes.ts';
 import {compileInstantBlueprint, applyModularAttachments} from './instantForge.ts';
@@ -60,6 +61,7 @@ const settings: Record<string,Partial<GameRules>> = {
 };
 // Match only part metadata. Blueprint names and prompts often just echo the request.
 const features: Record<string,RegExp> = {
+  rocket:/rocket engine/, strap:/strap/, rear:/jet bell/, back:/jet bell/, booster:/jet bell/, pennant:/flag/,
   rotor:/\brotor\b/, ducted:/duct|shroud/, wing:/\bwing|airfoil/, winged:/\bwing|airfoil/,
   cockpit:/cockpit|canopy|windshield/, 'landing gear':/landing (?:gear|strut)|wheel|skid/,
   wheel:/\bwheel|\btire/, tire:/\bwheel|\btire/, headlight:/headlight|headlamp/,
@@ -106,7 +108,7 @@ interface Group {
 function parse(prompt:string, edit:boolean) {
   const rules: Partial<GameRules> = {};
   const environment: string[] = [];
-  const source = prompt.toLowerCase()
+  const source = prompt.toLowerCase().replace(/\bstrapped\b/g,'strap').replace(/\bjet engines?\b/g,'rocket engine')
     .replace(/\b(?:dust storm|sunset|dusk|sunrise|dawn|noon|day|night|midnight|overcast|cloudy)\b/g,word=>{
       Object.assign(rules,settings[word]); environment.push(word); return ' ';
     })
@@ -254,6 +256,10 @@ function inspect(t:Term,item:SceneItem,reference?:EntityBlueprint): [boolean,str
       (t.word==='glowing' || t.word==='neon') ? m.emissive ?? 'unlit' : (m.textureType ?? 'plain')+' · roughness '+m.roughness.toFixed(2));
     return [t.negative ? !ok : ok,label+' · '+(values.slice(0,2).join(', ') || 'no matching surface')];
   }
+  if (t.kind==='feature' && /^(back|rear)$/.test(t.word)) {
+    const aft=parts.some(p=>p.position[2]>0 && p.id.startsWith('jet_bell'));
+    return [aft,'Rear propulsion mount '+(aft?'at +Z':'missing')];
+  }
   if (t.kind==='feature') return [t.negative ? !parts.length : !!parts.length,
     parts.slice(0,2).map(p=>p.name).join(', ') || 'No matching parts'];
   if (/^(drivable|driveable)$/.test(t.word)) return [bp.physics.isDrivable,'Driving controls '+(bp.physics.isDrivable?'enabled':'unavailable')];
@@ -348,6 +354,7 @@ export function compileScene(prompt:string,options:SceneOptions={}) {
         bp.scale=ref.scale;
       }
       else if (bp.materialPalette.length>=7) bp.parts=applyModularAttachments(g.text,bp.parts);
+      fitModules(bp,g.text);
       apply(bp,g.terms);
       const changed=!options.target || JSON.stringify(bp)!==JSON.stringify(options.target);
       const count=Math.min(available,g.count);

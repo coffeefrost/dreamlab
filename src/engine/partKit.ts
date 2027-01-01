@@ -65,3 +65,25 @@ export class PartKit {
     });
   }
 }
+
+/** Use conservative footprint bounds for stable multi-object layout and driving. */
+export function assembly(k: PartKit, description: string, half: Vec3,
+    category: Assembly['category'] = 'prop', idle: Assembly['animation']['idleMode'] = 'none'): Assembly {
+  const drivable = category === 'vehicle';
+  const fixed = !drivable;
+  const radius = Math.max(half[0], half[2]);
+  return {
+    description, category, parts: k.parts,
+    maxHp: category === 'structure' ? 600 : drivable ? 230 : 110,
+    controlsHint: drivable ? 'E to drive · WASD to move · Shift to boost' : 'Select to modify or move',
+    physics: {
+      mass: Math.round(Math.min(45000, Math.max(8, half[0] * half[1] * half[2] * 520))),
+      restitution: .12, friction: .86, collider: 'box', halfExtents: half, radius,
+      isStatic: fixed, isDrivable: drivable, maxSpeed: drivable ? 24 : 0,
+      turnRate: drivable ? 2.05 : 0, jumpImpulse: drivable ? 9 : 0,
+    },
+    animation: { idleMode: idle, speed: 1, amplitude: idle === 'spin' ? .44 : .085 },
+    audio: { engineType: drivable ? 'turbine' : 'none', baseFreq: drivable ? 107 : 0, modRate: 6, volume: drivable ? .12 : 0 },
+    script: '',
+  };
+}
