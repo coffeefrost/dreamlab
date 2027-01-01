@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import {validateAssembly} from "./assembly-validator.mjs";
+const p=(id,parent=null)=>({id,parent,shape:"box",dims:[1,1,1],pose:{position:[0,0,0],rotation:[0,0,0,1]}});
+const fixture=()=>({schema:1,parts:[p("base"),p("lid","base")],joints:[{id:"hinge",type:"revolute",a:"base",b:"lid",anchorA:[0,.5,0],anchorB:[0,-.5,0],axis:[1,0,0],limits:[0,Math.PI/2]}]});
+assert.deepEqual(validateAssembly(fixture()),{ok:true,parts:2,joints:1});
+function rejects(change,code){const g=fixture();change(g);const a=validateAssembly(g);assert.equal(a.ok,false);assert.equal(a.code,code);assert.deepEqual(validateAssembly(g),a);}
+rejects(g=>g.parts[1].id="base","ID");
+rejects(g=>g.parts[0].parent="lid","CYCLE");
+rejects(g=>g.parts[1].parent="missing","DANGLING");
+rejects(g=>g.parts[1].dims[0]=Infinity,"DIMENSIONS");
+rejects(g=>g.parts[1].pose.rotation=[0,0,0,0],"POSE");
+rejects(g=>g.joints[0].b="missing","ENDPOINTS");
+rejects(g=>g.joints[0].axis=[0,0,0],"AXIS");
+rejects(g=>g.joints[0].limits=[1,0],"LIMITS");
+rejects(g=>g.parts[0].script="alert(1)","FIELDS");
+rejects(g=>g.parts=Array.from({length:129},(_,i)=>p("p"+i)),"COUNT");
+rejects(g=>g.joints.push({...g.joints[0],id:"other"}),"DUPLICATE_JOINT_PAIR");
+const fixed=fixture();fixed.joints=[{id:"mount",type:"fixed",a:"base",b:"lid",anchorA:[0,0,0],anchorB:[0,0,0]}];assert.equal(validateAssembly(fixed).ok,true);
+rejects(g=>g.parts[0].dims[0]=Number.MIN_VALUE,"DIMENSIONS");
+rejects(g=>{g.parts=Array.from({length:33},(_,i)=>p("p"+i,i?"p"+(i-1):null));g.joints=[]},"DEPTH");
+rejects(g=>{g.parts[0].pose.position=[60,0,0];g.parts[1].pose.position=[45,0,0]},"WORLD_BOUNDS");
+const depth32={schema:1,parts:Array.from({length:32},(_,i)=>p("p"+i,i?"p"+(i-1):null)),joints:[]};
+assert.equal(validateAssembly(depth32).ok,true);
+const small=fixture();small.parts[0].dims=[1e-5,1e-5,1e-5];assert.equal(validateAssembly(small).ok,true);
+const near=fixture();near.parts[0].pose.position=[48,0,0];near.parts[1].pose.position=[50,0,0];assert.equal(validateAssembly(near).ok,true);
+console.log("19 validator cases passed");
