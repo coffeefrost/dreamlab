@@ -24,10 +24,12 @@ const PORT = Number(process.env.PORT || 3000);
 const isProd = process.env.NODE_ENV === 'production';
 
 // Gemini API client (server-side only!)
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
+const apiKey = process.env.GEMINI_API_KEY?.trim();
+const ai = apiKey && apiKey !== 'MY_GEMINI_API_KEY' ? new GoogleGenAI({
+  apiKey,
   httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-});
+}): null;
+const modelOverride = process.env.GEMINI_MODEL?.trim();
 
 // Safe server-side marketplace persistence inside confined .data dir
 const DATA_DIR = path.resolve(process.cwd(), '.data');
@@ -284,7 +286,7 @@ app.use(express.json({ limit: '1mb' }));
 
 // Health check & live active rooms list
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, rooms: rooms.size, worlds: marketplaceWorlds.length });
+  res.json({ ok: true, aiAvailable: Boolean(ai), rooms: rooms.size, worlds: marketplaceWorlds.length });
 });
 
 app.get('/api/rooms', (_req, res) => {
@@ -344,9 +346,9 @@ app.post('/api/forge/stream', async (req, res) => {
   const detail = req.body?.detail === 'ultra' ? 'ultra' : 'fast';
   const currentModel = typeof req.body?.currentModel === 'string' ? req.body.currentModel.slice(0, 9600) : '';
 
-  if (!process.env.GEMINI_API_KEY) {
+  if (!ai) {
     res.status(503).json({
-      error: 'GEMINI_API_KEY is not configured in Settings > Secrets.',
+      error: 'AI generation needs a server GEMINI_API_KEY. The local builder is available offline.',
     });
     return;
   }
@@ -377,7 +379,7 @@ app.post('/api/forge/stream', async (req, res) => {
     : `Design and build this exact 3D configuration from scratch with maximum realism, coherence, and sculptural detail: "${prompt}".\nEmit ${targetCount}.`;
 
   try {
-    const modelOrder = detail === 'ultra'
+    const modelOrder = modelOverride ? [modelOverride] : detail === 'ultra'
       ? ['gemini-helium', 'gemini-3.5-flash-lite']
       : ['gemini-3.5-flash-lite', 'gemini-helium'];
 
@@ -491,9 +493,9 @@ app.post('/api/forge', async (req, res) => {
     return;
   }
 
-  if (!process.env.GEMINI_API_KEY) {
+  if (!ai) {
     res.status(503).json({
-      error: 'GEMINI_API_KEY is not configured in Settings > Secrets.',
+      error: 'AI generation needs a server GEMINI_API_KEY. The local builder is available offline.',
     });
     return;
   }
@@ -502,7 +504,7 @@ app.post('/api/forge', async (req, res) => {
   const timeoutId = setTimeout(() => controller.abort(), 16_000);
 
   try {
-    const forgeModels = ['gemini-helium', 'gemini-3.5-flash-lite'];
+    const forgeModels = modelOverride ? [modelOverride] : ['gemini-helium', 'gemini-3.5-flash-lite'];
     let interaction: { output_text?: string } | null = null;
     let lastErr: unknown = null;
     for (const model of forgeModels) {
@@ -1055,8 +1057,8 @@ async function start() {
     });
   }
 
-  server.listen(PORT, '0.0.0.0', () => {
-    console.log(`AetherForge 3D listening on http://localhost:${PORT}`);
+  server.listen(PORT, process.env.HOST || '0.0.0.0', () => {
+    console.log(`Dreamlab listening on http://localhost:${PORT}`);
   });
 }
 
