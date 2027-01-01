@@ -922,7 +922,14 @@ export function buildEntityRig(
 
   // Ensure bottom-center grounding flush to y = 0
   content.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(content);
+  // Sprites and decorative lights must not change where the wheels meet the road.
+  const box = new THREE.Box3();
+  content.traverse(child => {
+    if (!(child instanceof THREE.Mesh)) return;
+    const geometry = child.geometry as THREE.BufferGeometry;
+    if (!geometry.boundingBox) geometry.computeBoundingBox();
+    if(geometry.boundingBox) box.union(geometry.boundingBox.clone().applyMatrix4(child.matrixWorld));
+  });
   if (Number.isFinite(box.min.y) && Math.abs(box.min.y) > 0.01 && bp.animation.idleMode !== 'hover') {
     content.position.y -= box.min.y;
   }

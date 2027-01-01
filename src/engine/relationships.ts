@@ -47,10 +47,10 @@ export function articulate(bp:EntityBlueprint,phrase:string,carrier?:EntityBluep
   }
   const bounds=envelope({...bp,parts:bp.parts.filter(p=>!p.id.startsWith('ride_'))});
   const h=bounds.top-bounds.bottom;
-  const substantial=bounds.boxes.filter(b=>b.hx>=bounds.x*.48&&b.hz>=bounds.z*.42);
+  const substantial=bounds.boxes.filter(b=>b.hx>=bounds.x*.32&&b.hz>=bounds.z*.32);
   const face=(substantial.length?substantial:bounds.boxes).reduce((a,b)=>a.maxY>b.maxY?a:b);
-  const r=Math.min(face.hx*.27,h*.085);
-  const y=face.maxY-Math.min(face.hy,r*1.35);
+  const r=Math.min(face.hx*.405,h*.095);
+  const y=face.maxY-Math.min(face.hy,r*1.15);
   const front=face.minZ;
   const mouth:Vec3=[face.cx,y-r*1.54,front-.3*r];
   if(eyes){
@@ -72,10 +72,10 @@ export function articulate(bp:EntityBlueprint,phrase:string,carrier?:EntityBluep
     k.rod('bore',[x,my,tip],[x,my,tip-.045*r],1.29*r,1);
     k.add('flare_rim','torus',[r*1.42,.105*r,.1],[x,my,tip],brass);
     k.tube('tuning_slide',[[x,my,mz-r],[x,my-r*1.4,mz-r],[x,my-r*1.4,tip+r*2],[x,my,tip+2*r]],.145*r,brass);
-    for(let i=0;i<3;i++)k.rod('valve_'+i,[x,my-1.48*r,mz-r*(2+i)],[x,my+.85*r,mz-r*(2+i)],.215*r,brass);
+    for(let i=0;i<3;i++)k.rod('valve_'+i,[x,my-1.48*r,mz-r*(2+i)],[x,my+.85*r,mz-r*(2+i)],.215*r,brass).role='piston';
   }
   if(arms||horn){
-    const shoulder=bounds.boxes.reduce((a,b)=>a.hx+a.hy>b.hx+b.hy?a:b);
+    const shoulder=horn ? face : bounds.boxes.reduce((a,b)=>a.hx+a.hy>b.hx+b.hy?a:b);
     for(const [s,id] of sides){
       const a:Vec3=[shoulder.cx+s*shoulder.hx,shoulder.cy,shoulder.cz];
       const b:Vec3=[a[0]+s*2*r,a[1]-.15*h,a[2]-bounds.z];

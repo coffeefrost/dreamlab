@@ -971,9 +971,18 @@ function buildArchitecture(prompt: string): ArchetypeBuildResult {
       audio: { engineType: 'none', baseFreq: 80, modRate: 1, volume: 0 },
       script: `on interact { spawnSpark(12) }`,
       parts: [
+        ...Array.from({length:9},(_,i)=>{
+          const upper=i>=5;
+          const width=upper?2.97:3.76;
+          const y=upper?7.68+(i-5)*.99:2.28+i*.97;
+          return part('floor_'+i,'Floor slab '+(i+1),'box',[width,.16,width],[0,y,0],[0,0,0],2);
+        }),
+        ...[-1,1].flatMap(side=>[-1,0,1].map((line,i)=>
+          part('mullion_'+side+'_'+i,'Vertical mullion','box',[.065,5.18,.09],[side*1.81,4.4,line*.97],[0,0,0],1)
+        )),
         part('podium', 'Lobby Podium', 'extrude_bevel', [4.8, 1.8, 4.8], [0, 0.9, 0], [0, 0, 0], 2),
         part('shaft_1', 'Lower Curtain Wall', 'extrude_bevel', [3.6, 5.2, 3.6], [0, 4.4, 0], [0, 0, 0], 3),
-        part('band_1', 'Sky Lobby Band', 'armor_plate', [3.85, 0.35, 3.85], [0, 7.05, 0], [0, 0, 0], 6),
+        part('band_1', 'Sky Lobby Band', 'armor_plate', [3.85, 0.35, 3.85], [0, 7.05, 0], [0, 0, 0], 0),
         part('shaft_2', 'Upper Tower', 'extrude_bevel', [2.8, 4.4, 2.8], [0, 9.4, 0], [0, 0, 0], 3),
         part('crown', 'Mechanical Crown', 'armor_plate', [2.95, 0.8, 2.95], [0, 11.95, 0], [0, 0, 0], 1),
         part('spire', 'Antenna Spire', 'cylinder', [0.06, 0.18, 3.6], [0, 14.1, 0], [0, 0, 0], 5),

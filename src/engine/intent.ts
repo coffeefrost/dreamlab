@@ -271,10 +271,10 @@ function inspect(t:Term,item:SceneItem,reference?:EntityBlueprint): [boolean,str
   if(t.word==='top'){
     const eyes=bp.parts.filter(p=>p.id.startsWith('eye_'));
     const high=Math.max(...bp.parts.filter(p=>!p.parentId).map(p=>p.position[1]));
-    return [eyes.length>0 && eyes.every(p=>p.position[1]>=high*.55),'Eye height relative to the upper structure'];
+    return [eyes.length>0 && eyes.every(p=>p.position[1]>=high*.69),'Eye height relative to the upper structure'];
   }
   if(t.word==='trumpet')return [bp.parts.some(p=>p.id==='trumpet_bell'),'Bell, tuning slide and valves'];
-  if(t.word==='playing')return [false,'Playing pose only · sound and fingering unverified'];
+  if(t.word==='playing')return [false,'Playing pose with valve motion · audio unverified'];
   const found=bp.parts.find(p=>signal(p).split(' ').includes(t.word));
   return [false,found ? 'Named on '+found.name+' · appearance unverified' : 'No structural check for this word'];
 }

@@ -1376,6 +1376,14 @@ export class AetherSceneController {
       }
     }
 
+    for(const valve of rig.roleMap.piston ?? []) {
+      if (!valve.userData.partId?.startsWith('valve_')) continue;
+      const base = rig.basePositions.get(valve);
+      if(base && valve instanceof THREE.Mesh){
+        const phase = Number(valve.userData.partId.slice(-1));
+        valve.position.y = base.y - Math.max(0, Math.sin(t*5+phase*2.1))*.24*(valve.geometry.parameters?.height??.1);
+      }
+    }
     // 5. Living thruster pulse & gentle creature wing breathing
     for (const th of rig.roleMap['thruster'] ?? []) {
       const mesh = th as THREE.Mesh;
